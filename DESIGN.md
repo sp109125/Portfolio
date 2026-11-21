@@ -1,42 +1,39 @@
 ---
-name: Blueprint process flow
+name: A day in 3D
 ---
 
 # Design
 
-One blueprint sheet; one flow line from the title block to the contact terminator. The career reads top to bottom as a process flow chart.
+One Three.js scene sits behind the page. Each section has a model built in code; scrolling moves the camera between them while the sky colour passes through a day.
+
+## Story and stages
+
+| Stage | Section | Model | Sky |
+| --- | --- | --- | --- |
+| 0 | Hero | Gear whose edges draw in like a toolpath, then turns; drag to spin | `#17163a` dawn indigo |
+| 1 | Work | Tombstone fixture that indexes 90° like an HMC, spindle plunges | `#0f2d4a` steel blue |
+| 2 | Baja | Car 51: blue cage, gold arms, red shocks | `#5a2416` track dust |
+| 3 | Pentaview | 1,189 stars (one per chapter) on a globe, gold cross-reference arcs | `#1c1236` night violet |
+| 4 | Off the clock | Island: hiking trail with a walker, sailboat, plane with a blinking nav light | `#3d1d3f` sunset |
+| 5 | Skills + contact | Stars only | `#0b1430` night |
 
 ## Color
 
-| Token | Value | Use |
-| --- | --- | --- |
-| `--ground` | `#0d2c52` | Prussian-blue sheet |
-| `--ground-deep` | `#0a2443` | Active node fill, scrollbar track |
-| `--ink` | `#f2efe4` | Diazo-white line work and primary text (12.9:1) |
-| `--ink-2` | `#bccde2` | Body and secondary text (8.7:1) |
-| `--ink-3` | `#8ea8c8` | Org lines, tertiary labels (5.7:1) |
-| `--red` / `--red-ink` | `#ff8a75` / `#ff9f8c` | Red pencil: "after" values, active station, primary hover only (6.1 / 7.1:1) |
-
-Strategy: restrained. Blue ground and white ink everywhere; red only marks a change (a redline).
+- Text `#fff6e8` warm white; secondary at 80% and 64% alpha.
+- One accent, `--sun` `#ffc857`: numbers, active dots, primary buttons, the gear's toolpath, the hiker.
+- Panels: `rgb(10 10 30 / .4)` with backdrop blur, 18px radius, 1px warm-white hairline.
 
 ## Type
 
-- **Archivo** (variable, wdth 62–125): names and headings, set wide (112–120%), uppercase for the name and the end title.
-- **Martian Mono**: dates, labels, table headers, values and measurements only; never body prose.
-- Body 17px / 1.6, measure ≤ 68ch. Minimum label size 12px.
+Archivo (wide, 112–116%, heavy) for the name and headings; Martian Mono for tags, dates and labels only. Body 17px / 1.6.
 
-## Components
+## Interaction
 
-- **Title block**: drawing title block; name left, spec table right, sheet strip below.
-- **Station**: grid `when | node | body`; nodes are flowchart symbols (terminator, process, decision, small circle for detail).
-- **Dimension figure** (`.dim`): before line in ink-3, after line in red with arrowheads and extension lines, tick scale below; `--k` = after/before.
-- **Spec table**: 1.5px ink frame, hairline rules, mono right-aligned numbers.
-- **Buttons**: square, 1.5px ink border; primary is ink-filled, turning red on hover. Focus ring is 2px red, offset 3px.
-
-## Motion
-
-Plotter-pen grammar, linear and precise, no bounce. The rail draws with scroll (Motion `scroll`), each redline re-measures from full length to its after value once in view (registered `--k`, 1.6s ease-out), and the station at the reading line turns red. Everything is visible with no JS or reduced motion.
+- Pointer tilts every model; mouse drag on the model side spins it (touch scrolls normally).
+- Results count up when they enter view; Baja photos tilt toward the pointer.
+- Guitar: six playable strings (Karplus–Strong synthesis) and a strummed G chord.
+- Reduced motion: models hold still, no counters, no entrances. No WebGL: a CSS gradient of the same day stands in.
 
 ## Layout
 
-Sheet max 1160px with a 2px frame, an 8px offset hairline outline and zone ticks on the sides. Below 720px the rail moves to the left edge and dates sit above each station.
+Desktop: words on the left (max 34–52rem), the model on the right, a section-dot rail on the far right. Below 900px the model sits above the words, which get a blurred panel.

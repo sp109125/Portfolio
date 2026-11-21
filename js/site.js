@@ -1,65 +1,123 @@
 /* Prashanth Kathiresan · portfolio
-   1. The flow line draws itself as you scroll (plotter pen).
-   2. Each before/after dimension re-measures to its redline when it enters view.
-   3. The station nearest the reading line turns red.
-   Everything is visible without JavaScript; this only adds motion. */
+   Page behavior that is not 3D: section rail, entrances, counters,
+   tilting Baja cards and the playable guitar. Works without the 3D. */
 (function () {
   'use strict';
-
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var dims = document.querySelectorAll('.dim');
-  var stations = document.querySelectorAll('.station');
 
-  // ---- 2. Dimensions ----
-  if (reduce || !('IntersectionObserver' in window)) {
-    dims.forEach(function (d) { d.classList.add('is-measured'); });
-  } else {
-    var dimObs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) {
-          e.target.classList.add('is-measured');
-          dimObs.unobserve(e.target);
-        }
-      });
-    }, { rootMargin: '0px 0px -25% 0px', threshold: 0.6 });
-    dims.forEach(function (d) { dimObs.observe(d); });
+  // ---- Entrances + counters ----
+  var revealables = document.querySelectorAll('.copy, .result, .card, .hobby, .shot');
+  revealables.forEach(function (el) { el.classList.add('reveal'); });
+
+  function countUp(el) {
+    var to = parseFloat(el.dataset.count), pre = el.dataset.prefix || '', suf = el.dataset.suffix || '';
+    if (reduce) return;
+    var t0 = performance.now(), dur = 1400;
+    (function tick(now) {
+      var p = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - p, 4);
+      el.textContent = pre + Math.round(to * e) + suf;
+      if (p < 1) requestAnimationFrame(tick);
+    })(t0);
   }
 
-  // ---- 3. Active station ----
   if ('IntersectionObserver' in window) {
-    var stObs = new IntersectionObserver(function (entries) {
+    var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        e.target.classList.toggle('is-active', e.isIntersecting);
+        if (!e.isIntersecting) return;
+        e.target.classList.add('is-in');
+        e.target.querySelectorAll('[data-count]').forEach(countUp);
+        io.unobserve(e.target);
+      });
+    }, { threshold: 0.18 });
+    revealables.forEach(function (el) { io.observe(el); });
+
+    // Section rail
+    var links = {};
+    document.querySelectorAll('.rail a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    var railIo = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var id = e.target.id;
+        Object.keys(links).forEach(function (k) { links[k].classList.toggle('is-on', k === id); });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    stations.forEach(function (s) { stObs.observe(s); });
+    Object.keys(links).forEach(function (id) { var s = document.getElementById(id); if (s) railIo.observe(s); });
+  } else {
+    revealables.forEach(function (el) { el.classList.add('is-in'); });
   }
 
-  // ---- 1. Flow line ----
-  var ink = document.querySelector('.rail-ink');
-  var flow = document.querySelector('.flow');
-  if (!ink || !flow || reduce) return;
-
-  function drawWith(Motion) {
-    // Pen tip sits 60% down the viewport while the flow passes through it.
-    Motion.scroll(
-      Motion.animate(ink, { transform: ['scaleY(0)', 'scaleY(1)'] }, { ease: 'linear' }),
-      { target: flow, offset: ['start 60%', 'end 60%'] }
-    );
+  // ---- Baja cards tilt toward the pointer ----
+  if (!reduce && window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.card').forEach(function (card) {
+      card.addEventListener('pointermove', function (e) {
+        var r = card.getBoundingClientRect();
+        var x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+        card.classList.add('is-tilting');
+        card.style.transform = 'perspective(900px) rotateY(' + (x * 16) + 'deg) rotateX(' + (-y * 16) + 'deg) scale(1.06)';
+        card.style.zIndex = 2;
+      });
+      card.addEventListener('pointerleave', function () {
+        card.classList.remove('is-tilting');
+        card.style.transform = ''; card.style.zIndex = '';
+      });
+    });
   }
 
-  function fallback() {
-    function update() {
-      var r = flow.getBoundingClientRect();
-      var pen = window.innerHeight * 0.6;
-      var p = Math.min(1, Math.max(0, (pen - r.top) / r.height));
-      ink.style.transform = 'scaleY(' + p + ')';
+  // ---- Playable guitar (Karplus–Strong plucked string) ----
+  var ctx = null;
+  function audio() {
+    if (!ctx) {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return null;
+      ctx = new AC();
     }
-    window.addEventListener('scroll', update, { passive: true });
-    window.addEventListener('resize', update);
-    update();
+    if (ctx.state === 'suspended') ctx.resume();
+    return ctx;
+  }
+  function pluck(freq, when, gain) {
+    var ac = audio(); if (!ac) return;
+    var sr = ac.sampleRate, dur = 2.6, len = Math.floor(sr * dur);
+    var buf = ac.createBuffer(1, len, sr), d = buf.getChannelData(0);
+    var period = Math.round(sr / freq), ring = new Float32Array(period);
+    for (var i = 0; i < period; i++) ring[i] = Math.random() * 2 - 1;
+    var idx = 0, prev = 0;
+    for (var n = 0; n < len; n++) {
+      var cur = ring[idx];
+      var next = 0.996 * 0.5 * (cur + prev);
+      prev = cur; ring[idx] = next; d[n] = cur;
+      idx = (idx + 1) % period;
+    }
+    var src = ac.createBufferSource(), g = ac.createGain(), lp = ac.createBiquadFilter();
+    lp.type = 'lowpass'; lp.frequency.value = 3200;
+    g.gain.value = gain || 0.35;
+    src.buffer = buf; src.connect(lp); lp.connect(g); g.connect(ac.destination);
+    src.start(ac.currentTime + (when || 0));
+  }
+  function ring(btn) {
+    btn.classList.remove('is-ringing'); void btn.offsetWidth; btn.classList.add('is-ringing');
   }
 
-  if (window.Motion && window.Motion.scroll) drawWith(window.Motion);
-  else fallback();
+  var strings = Array.prototype.slice.call(document.querySelectorAll('.string'));
+  var board = document.querySelector('.fretboard');
+  var down = false, last = null;
+  strings.forEach(function (s) {
+    s.addEventListener('click', function () { pluck(parseFloat(s.dataset.f)); ring(s); });
+  });
+  if (board) {
+    board.addEventListener('pointerdown', function (e) { down = true; last = null; board.setPointerCapture && board.setPointerCapture(e.pointerId); });
+    window.addEventListener('pointerup', function () { down = false; last = null; });
+    board.addEventListener('pointermove', function (e) {
+      var hover = e.pointerType === 'mouse';
+      if (!down && !(hover && ctx)) return;      // mouse hover strums only after the first click unlocks audio
+      var el = document.elementFromPoint(e.clientX, e.clientY);
+      var s = el && el.closest ? el.closest('.string') : null;
+      if (s && s !== last) { last = s; pluck(parseFloat(s.dataset.f), 0, 0.28); ring(s); }
+    });
+  }
+  // G major, strummed low to high
+  var chord = [98.0, 123.47, 146.83, 196.0, 246.94, 392.0];
+  var strum = document.querySelector('.strum');
+  if (strum) strum.addEventListener('click', function () {
+    chord.forEach(function (f, i) { pluck(f, i * 0.035, 0.22); setTimeout(function () { ring(strings[i]); }, i * 35); });
+  });
 })();

@@ -1,6 +1,6 @@
 # Prashanth Kathiresan · Portfolio
 
-A one-page portfolio drawn as a process flow on a blueprint sheet. Plain HTML, CSS and JavaScript, with no build step.
+A one-page 3D portfolio. Scrolling flies the camera through models built in code (a gear, a machining fixture, the Baja car, Pentaview's star globe, and an island with a trail, a sailboat and a plane) while the sky moves through a day. Plain HTML, CSS and JavaScript, with no build step.
 
 Live (once GitHub Pages is on): https://sp109125.github.io/Portfolio/
 
@@ -8,12 +8,13 @@ Live (once GitHub Pages is on): https://sp109125.github.io/Portfolio/
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The whole site: title block, career flow, parts list, contact |
+| `index.html` | All the words: hero, work, Baja, Pentaview, hobbies, skills, contact. Each `<section data-stage="n">` shows 3D model n |
 | `css/site.css` | All styles. Colors are at the top under `:root` |
-| `js/site.js` | Scroll effects: the flow line drawing, the red before/after lines, the active station |
-| `js/vendor/motion.js` | Motion animation library (v14.14.0, MIT), stored locally |
+| `js/scene.js` | The 3D scene (Three.js). Sky colors are in `SKY`; each model is built in its own `stage(...)` block |
+| `js/site.js` | Non-3D behavior: section dots, entrances, number counters, tilting Baja photos, the playable guitar |
+| `js/vendor/three.min.js` | Three.js r187 (MIT), minified and stored locally |
 | `assets/fonts/` | Archivo and Martian Mono (SIL Open Font License), stored locally |
-| `images/og.png` | The preview picture shown when the link is pasted into LinkedIn, Slack or a text |
+| `images/` | Baja photos, the Pentaview screenshot, and the link preview picture |
 | `Prashanth-Kathiresan-Resume.pdf` | What every "Résumé (PDF)" button downloads |
 | `PRODUCT.md`, `DESIGN.md` | Notes for design tools and AI agents. They are not shown on the site |
 
@@ -29,17 +30,11 @@ Live (once GitHub Pages is on): https://sp109125.github.io/Portfolio/
 2. Press Ctrl+F (Cmd+F on a Mac) to find the sentence.
 3. Change it, then click **Commit changes**. The live site updates within a minute or two.
 
-Each career step is a `<section class="station">`. To add one, copy a whole section and paste it where it belongs in the timeline.
+The career timeline is the `<ol class="path">` list. Copy one `<li>` to add a step.
 
-## Changing a before/after line
+## Changing a result number
 
-A red dimension line looks like this:
-
-```html
-<figure class="dim" data-before="25" data-after="3" style="--k:0.12">
-```
-
-`--k` is after ÷ before (3 ÷ 25 = 0.12). Change the labels inside the figure to match.
+Each result card has `<b data-count="3">3</b>`. The page counts up to `data-count`, adding `data-prefix` and `data-suffix` (for example `$`, `%`). Change both the attribute and the text.
 
 ## Swapping the résumé
 
