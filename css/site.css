@@ -275,6 +275,17 @@ h3 { font-size: clamp(1.3rem, 1rem + 1vw, 1.75rem); font-stretch: 108%; line-hei
   background: repeating-linear-gradient(90deg, var(--hair) 0 1px, transparent 1px 10%);
 }
 
+/* ---------- Photo plates: framed like drawing views ---------- */
+.plates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin: 1.75rem 0 0; max-width: 44rem; }
+.plate { margin: 0; border: 1.5px solid var(--ink); padding: 6px; background: var(--ground-deep); }
+.plate img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.plate figcaption {
+  display: flex; flex-direction: column; gap: .1rem;
+  padding: .55rem .2rem .15rem;
+  font-family: var(--mono); font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; color: var(--ink-2);
+}
+.plate figcaption b { color: var(--ink); font-weight: 600; }
+
 /* ---------- Tables ---------- */
 .spec { width: 100%; max-width: 44rem; margin: 1.75rem 0 0; border-collapse: collapse; font-size: .92rem; border: 1.5px solid var(--ink); }
 .spec caption { caption-side: top; text-align: left; padding-bottom: .6rem; font-family: var(--mono); font-size: .7rem; letter-spacing: .05em; text-transform: uppercase; color: var(--ink-2); }
@@ -384,6 +395,8 @@ h3 { font-size: clamp(1.3rem, 1rem + 1vw, 1.75rem); font-stretch: 108%; line-hei
   .dim { --val-w: 6.5rem; }
   .dim-val { font-size: .75rem; padding-left: .6rem; }
   .btn { width: 100%; justify-content: center; }
+  .plates { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; margin-right: -1rem; }
+  .plate { scroll-snap-align: start; }
   .sys .sys-h { display: none; }
   .sys .sys-v { display: block; }
 }
