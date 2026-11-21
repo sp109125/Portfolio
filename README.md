@@ -1,6 +1,6 @@
 # Prashanth Kathiresan · Portfolio
 
-A one-page 3D portfolio. Scrolling flies the camera through models built in code (a gear, a machining fixture, the Baja car, Pentaview's star globe, and an island with a trail, a sailboat and a plane) while the sky moves through a day. Plain HTML, CSS and JavaScript, with no build step.
+A one-page, photo-real 3D portfolio. Scrolling crossfades between five real-scale scenes lit by real-world HDR photos: meshing steel gears, a tombstone fixture in a machine shop, the Baja car on a dirt road, Pentaview's star globe, and a sunset sea with a scanned cliff, a sailboat and a plane, where the sun sets as you reach the contact section. Plain HTML, CSS and JavaScript, with no build step.
 
 Live (once GitHub Pages is on): https://sp109125.github.io/Portfolio/
 
@@ -10,9 +10,12 @@ Live (once GitHub Pages is on): https://sp109125.github.io/Portfolio/
 | --- | --- |
 | `index.html` | All the words: hero, work, Baja, Pentaview, hobbies, skills, contact. Each `<section data-stage="n">` shows 3D model n |
 | `css/site.css` | All styles. Colors are at the top under `:root` |
-| `js/scene.js` | The 3D scene (Three.js). Sky colors are in `SKY`; each model is built in its own `stage(...)` block |
+| `js/scene.js` | The 3D scenes. Each `SET` block builds one scene; `shift` and `lift` move it right of the text (desktop) or up (phone) |
 | `js/site.js` | Non-3D behavior: section dots, entrances, number counters, tilting Baja photos, the playable guitar |
-| `js/vendor/three.min.js` | Three.js r187 (MIT), minified and stored locally |
+| `js/vendor/three.min.js`, `three-addons.min.js` | Three.js r187 and the add-ons used (loaders, sky, bloom), MIT, stored locally |
+| `js/vendor/ocean.mjs` | Realistic ocean module from mengto/skills (MIT) |
+| `assets/hdr/` | Lighting HDRs (1k) and background JPEGs (2k) from Poly Haven, CC0: `machine_shop_02`, `aarfontein_dirt_road` |
+| `assets/models/` | Poly Haven scans (CC0), simplified with gltf-transform: `coastal_cliff_02`, `boulder_01` |
 | `assets/fonts/` | Archivo and Martian Mono (SIL Open Font License), stored locally |
 | `images/` | Baja photos, the Pentaview screenshot, and the link preview picture |
 | `Prashanth-Kathiresan-Resume.pdf` | What every "Résumé (PDF)" button downloads |

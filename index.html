@@ -14,14 +14,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=3">
+<link rel="stylesheet" href="css/site.css?v=5">
 <script>document.documentElement.classList.add('js');</script>
 <script type="importmap">{ "imports": { "three": "./js/vendor/three.min.js" } }</script>
+<link rel="modulepreload" href="js/vendor/three.min.js">
 </head>
 <body>
 <a class="skip" href="#work">Skip to the work</a>
 
 <canvas id="scene" aria-hidden="true"></canvas>
+<div class="scrim" aria-hidden="true"></div>
 
 <nav class="rail" aria-label="Sections">
   <a href="#top"><span>Start</span></a>
@@ -49,7 +51,7 @@
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/prashanth-kathiresan/">LinkedIn</a>
       </div>
     </div>
-    <p class="hint hint-drag"><span class="dot"></span>Drag the gear · scroll to travel</p>
+    <p class="hint hint-drag"><span class="dot"></span>Drag to look around · scroll to travel</p>
   </section>
 
   <!-- 1 · WORK -->
@@ -180,7 +182,7 @@
   <section class="stage hobbies" id="hobbies" data-stage="4">
     <div class="copy">
       <h2>Off the clock</h2>
-      <p class="intro">Away from the shop floor you'll find me on a trail, on the water, working toward a cockpit, or holding a guitar. The island has most of it: a trail, a boat, and a plane overhead.</p>
+      <p class="intro">Away from the shop floor you'll find me on a trail, on the water, working toward a cockpit, or holding a guitar. Out there: a sloop on the water and a plane on its circuit overhead. Keep scrolling and the sun goes down.</p>
     </div>
   </section>
 
@@ -201,15 +203,15 @@
       </article>
       <article class="hobby">
         <h3>Hiking</h3>
-        <p>Trails and summits. Follow the little hiker up the mountain on the island.</p>
+        <p>Trails, summits and the quiet at the top.</p>
       </article>
       <article class="hobby">
         <h3>Sailing</h3>
-        <p>Wind, water and a tiller. The boat circling the lake is for this one.</p>
+        <p>Wind, water and a tiller. The sloop out on the bay is for this one.</p>
       </article>
       <article class="hobby">
         <h3>Flying</h3>
-        <p>Working toward my <strong>Private Pilot License</strong>. The plane overhead is the goal.</p>
+        <p>Working toward my <strong>Private Pilot License</strong>. The plane on its circuit overhead is the goal.</p>
       </article>
     </div>
   </section>
@@ -241,12 +243,12 @@
     </div>
     <footer class="foot">
       <span>© 2026 Prashanth Kathiresan</span>
-      <span>3D built by hand with Three.js</span>
+      <span>3D in Three.js · HDRIs and scans from Poly Haven (CC0)</span>
     </footer>
   </section>
 </main>
 
 <script src="js/site.js?v=3" defer></script>
-<script type="module" src="js/scene.js?v=3"></script>
+<script type="module" src="js/scene.js?v=10"></script>
 </body>
 </html>

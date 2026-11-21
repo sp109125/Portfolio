@@ -1,5 +1,5 @@
 ---
-name: A day in 3D
+name: A day in 3D, photo-real
 ---
 
 # Design
@@ -8,14 +8,15 @@ One Three.js scene sits behind the page. Each section has a model built in code;
 
 ## Story and stages
 
-| Stage | Section | Model | Sky |
-| --- | --- | --- | --- |
-| 0 | Hero | Gear whose edges draw in like a toolpath, then turns; drag to spin | `#17163a` dawn indigo |
-| 1 | Work | Tombstone fixture that indexes 90° like an HMC, spindle plunges | `#0f2d4a` steel blue |
-| 2 | Baja | Car 51: blue cage, gold arms, red shocks | `#5a2416` track dust |
-| 3 | Pentaview | 1,189 stars (one per chapter) on a globe, gold cross-reference arcs | `#1c1236` night violet |
-| 4 | Off the clock | Island: hiking trail with a walker, sailboat, plane with a blinking nav light | `#3d1d3f` sunset |
-| 5 | Skills + contact | Stars only | `#0b1430` night |
+Five real-scale sets (metres), each with its own environment light, rendered into half-float targets and crossfaded on scroll; then bloom (threshold 1.6), a light vignette and grain, and ACES tone mapping. HDR environments are capped at 6 so metals never reflect a 10,000× sun into the bloom.
+
+| Stage | Section | Set |
+| --- | --- | --- |
+| 0 | Hero | 36T + 14T meshing gears (8 mm module), brushed anisotropic steel and bronze, machine-shop reflections on a dark ground |
+| 1 | Work | Tombstone on an HMC pallet with 32 aluminum parts and toe clamps; indexes 90° every 3 s while the spindle plunges; ground-projected `machine_shop_02` |
+| 2 | Baja | Car 51: powder-coated blue 4130 frame, painted A-arms, red coil-overs, knobby tyres, engine and CVT; ground-projected `aarfontein_dirt_road` with matched sun shadow |
+| 3 | Pentaview | 1,189 HDR stars and 220 gold arcs on a 2.6 m globe |
+| 4–5 | Off the clock → contact | Preetham sky, ocean.mjs Gerstner sea with sky-cube haze and planar reflections, scanned cliff and boulders, a 12 m sloop riding the wave heights, a high-wing plane with nav lights; the sun drops from 5° to −7° |
 
 ## Color
 
