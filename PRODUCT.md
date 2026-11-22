@@ -12,12 +12,12 @@ Static HTML, CSS and vanilla JavaScript, hosted on GitHub Pages from `sp109125/P
 
 ## Users
 
-- **Primary:** hiring managers, recruiters and engineering leads at manufacturing companies (US Midwest focus) checking a candidate for Continuous Improvement, Manufacturing, Quality or Operational Excellence roles. They arrive from LinkedIn or a résumé link, often on a phone, and spend a minute or two deciding whether to call.
+- **Primary:** peers, engineering leads and others in manufacturing, Industry 4.0 and operational excellence who want to know who he is and what he has built. They arrive from LinkedIn, often on a phone, and spend a minute or two.
 - **Secondary:** peers and plant leaders who want proof of specific results (setup reduction, ISO certification, shop-floor data systems).
 
 ## Product Purpose
 
-A professional portfolio for Prashanth Kathiresan, MSIE: Continuous Improvement Engineer at Uniloy (Tecumseh, MI), based in Adrian, Michigan. It turns résumé bullets into evidence: what the problem was, what he did, and the measured result. Success means a visitor quickly understands he cuts setup and lead time, builds the data systems that prove it, and can run quality and capital projects. Then they contact him or download the résumé.
+A professional portfolio for Prashanth Kathiresan, MSIE: Continuous Improvement Engineer at Uniloy (Tecumseh, MI), based in Adrian, Michigan. It turns résumé bullets into evidence: what the problem was, what he did, and the measured result. Success means a visitor quickly understands he cuts setup and lead time, builds the data systems that prove it, and can run quality and capital projects. Then they connect by email or LinkedIn.
 
 ## Positioning
 
@@ -57,3 +57,7 @@ Machine shop and mold shop floors, CNC machining centers (Niigata, Haas 5-axis, 
 ## Accessibility & Inclusion
 
 WCAG 2.2 AA contrast, keyboard navigation, reduced-motion support; charts have text equivalents.
+
+## Tone
+
+Networking, not job-seeking: the site invites people to connect and never says he is looking for a new role.

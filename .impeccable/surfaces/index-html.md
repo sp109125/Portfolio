@@ -5,7 +5,7 @@ primary_target: "index.html"
 related_targets: []
 ---
 
-Scope: index.html, the whole portfolio as one continuous page. Visitor mode: Experience (portfolio). Audience: manufacturing hiring managers and engineering leads, often on a phone from LinkedIn. Action: email / download résumé.
+Scope: index.html, the whole portfolio as one continuous page. Visitor mode: Experience (portfolio). Audience: peers and engineering leads in manufacturing, often on a phone from LinkedIn. Action: connect by email or LinkedIn.
 
 ## Direction contract
 

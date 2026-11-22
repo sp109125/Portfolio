@@ -388,30 +388,44 @@ let sunsetT = 0; // 0 sunset, 1 night
     scene.environment = envRT.texture;
   }
 
-  // sailboat: a 12 m sloop at real scale
+  // beach catamaran (about 5 m, like the one in the sailing photo), sail in its blue, green and yellow
   const boat = new THREE.Group(); scene.add(boat);
   {
-    const L = 12, B = 1.9, D = 1.1, st = 24, sec = 10;
-    const pos = [], idx = [];
-    for (let i = 0; i <= st; i++) {
-      const z = -L / 2 + (i / st) * L, t = i / st;
-      const half = B * Math.pow(Math.sin(Math.PI * Math.min(1, t * 0.95 + 0.05)), 0.7) * (t > 0.85 ? (1 - (t - 0.85) / 0.15) * 0.9 + 0.1 : 1);
-      const sheer = 0.9 + 0.25 * Math.pow(t, 3);
-      for (let j = 0; j <= sec; j++) {
-        const a = (j / sec) * Math.PI;
-        pos.push(-Math.cos(a) * half, sheer - Math.sin(a) * D * (0.4 + 0.6 * Math.sin(Math.PI * t)), z);
+    function hullGeo(L, B, D) {
+      const st = 28, sec = 12, pos = [], idx = [];
+      for (let i = 0; i <= st; i++) {
+        const t = i / st, z = -L / 2 + t * L;
+        const half = B * Math.pow(Math.sin(Math.PI * Math.min(1, t * 0.92 + 0.08)), 0.55);
+        const sheer = 0.55 + 0.12 * Math.pow(t, 2.5);
+        for (let j = 0; j <= sec; j++) {
+          const ang = (j / sec) * Math.PI;
+          pos.push(-Math.cos(ang) * half, sheer - Math.sin(ang) * D * (0.35 + 0.65 * Math.sin(Math.PI * Math.min(1, t * 1.1))), z);
+        }
       }
+      for (let i = 0; i < st; i++) for (let j = 0; j < sec; j++) { const p = i * (sec + 1) + j, q = p + sec + 1; idx.push(p, q, p + 1, q, q + 1, p + 1); }
+      const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals();
+      return g;
     }
-    for (let i = 0; i < st; i++) for (let j = 0; j < sec; j++) { const a = i * (sec + 1) + j, b = a + sec + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
-    const hg = new THREE.BufferGeometry(); hg.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); hg.setIndex(idx); hg.computeVertexNormals();
-    const hull = new THREE.Mesh(hg, new THREE.MeshPhysicalMaterial({ color: '#f4f2ee', roughness: 0.25, clearcoat: 1, clearcoatRoughness: 0.08, side: THREE.DoubleSide }));
-    const deck = new THREE.Mesh(new THREE.PlaneGeometry(B * 1.5, L * 0.82), new THREE.MeshStandardMaterial({ color: '#a37b52', roughness: 0.7 }));
-    deck.rotation.x = -Math.PI / 2; deck.position.set(0, 0.92, -0.3);
-    const cabin = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.45, 3.2), new THREE.MeshPhysicalMaterial({ color: '#eeece7', roughness: 0.3, clearcoat: 0.8 })); cabin.position.set(0, 1.15, -0.2);
-    const mastMat = new THREE.MeshPhysicalMaterial({ color: '#c9ccd0', metalness: 1, roughness: 0.3 });
-    const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.09, 15, 16), mastMat); mast.position.set(0, 8.4, 1.2);
-    const boom = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 4.6, 12), mastMat); boom.rotation.x = Math.PI / 2; boom.position.set(0.25, 2.1, -1.1); boom.rotation.y = 0.12;
-    function sail(tack, head, clew, camber) {
+    const gel = new THREE.MeshPhysicalMaterial({ color: '#f3f3f1', roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.06, side: THREE.DoubleSide });
+    const hg = hullGeo(5.0, 0.24, 0.55);
+    const hullL = new THREE.Mesh(hg, gel); hullL.position.x = -1.15;
+    const hullR = new THREE.Mesh(hg, gel); hullR.position.x = 1.15;
+    const tramp = new THREE.Mesh(new THREE.PlaneGeometry(2.1, 2.3), new THREE.MeshStandardMaterial({ color: '#1f6e74', roughness: 0.8, side: THREE.DoubleSide }));
+    tramp.rotation.x = -Math.PI / 2; tramp.position.set(0, 0.6, -0.4);
+    const black = new THREE.MeshPhysicalMaterial({ color: '#16171a', metalness: 0.5, roughness: 0.4 });
+    const beamF = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 2.5, 12), black); beamF.rotation.z = Math.PI / 2; beamF.position.set(0, 0.62, 0.75);
+    const beamR = beamF.clone(); beamR.position.z = -1.55;
+    const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.06, 8.2, 14), black); mast.position.set(0, 4.7, 0.75);
+    // sail cloth: blue luff, green, yellow leech, clear window low in the middle
+    const cv = document.createElement('canvas'); cv.width = 256; cv.height = 512;
+    const g2 = cv.getContext('2d');
+    const grad = g2.createLinearGradient(0, 0, 256, 0);
+    grad.addColorStop(0, '#2e7fd4'); grad.addColorStop(0.5, '#2e7fd4'); grad.addColorStop(0.56, '#7cc440'); grad.addColorStop(0.76, '#7cc440'); grad.addColorStop(0.8, '#f2d633'); grad.addColorStop(1, '#f2d633');
+    g2.fillStyle = grad; g2.fillRect(0, 0, 256, 512);
+    g2.fillStyle = 'rgba(235,240,245,.85)'; g2.fillRect(70, 300, 70, 110);
+    g2.strokeStyle = 'rgba(0,0,0,.18)'; g2.lineWidth = 2; for (let y = 40; y < 512; y += 70) { g2.beginPath(); g2.moveTo(0, y); g2.lineTo(256, y + 20); g2.stroke(); }
+    const sailTex = new THREE.CanvasTexture(cv); sailTex.colorSpace = THREE.SRGBColorSpace; sailTex.anisotropy = 4;
+    function sail(tack, head, clew, camber, map) {
       const grid = new THREE.PlaneGeometry(1, 1, 18, 30), P = grid.attributes.position;
       for (let i = 0; i < P.count; i++) {
         const u = P.getX(i) + 0.5, v = P.getY(i) + 0.5, uu = u * (1 - v);
@@ -420,11 +434,11 @@ let sunsetT = 0; // 0 sunset, 1 night
         P.setXYZ(i, Math.sin(Math.PI * u) * camber * (1 - v * 0.6), y, z);
       }
       grid.computeVertexNormals();
-      return new THREE.Mesh(grid, new THREE.MeshPhysicalMaterial({ color: '#f6f1e7', roughness: 0.85, sheen: 0.6, sheenColor: new THREE.Color('#ffffff'), side: THREE.DoubleSide }));
+      return new THREE.Mesh(grid, new THREE.MeshPhysicalMaterial({ map, color: '#ffffff', roughness: 0.75, sheen: 0.4, sheenColor: new THREE.Color('#ffffff'), side: THREE.DoubleSide }));
     }
-    const main = sail([1.15, 2.2], [1.15, 15.6], [-3.3, 2.15], 0.55); main.position.x = 0.05;
-    const jib = sail([5.7, 1.2], [1.25, 13.8], [0.1, 1.5], 0.45);
-    boat.add(hull, deck, cabin, mast, boom, main, jib);
+    const main = sail([0.7, 0.85], [0.7, 8.7], [-1.75, 0.9], 0.35, sailTex);
+    const jib = sail([2.4, 0.75], [0.78, 6.6], [0.5, 0.8], 0.25, sailTex);
+    boat.add(hullL, hullR, tramp, beamF, beamR, mast, main, jib);
     boat.traverse(o => { if (o.isMesh) { o.castShadow = true; o.layers.enable(1); } });
   }
   // a high-wing four-seater on a wide circuit, nav lights on
@@ -473,15 +487,16 @@ let sunsetT = 0; // 0 sunset, 1 night
     S4.exposure = THREE.MathUtils.lerp(0.75, 1.5, sunsetT);
     refreshSky(false);
     waves.update(reduce ? 0 : dt);
-    const a = reduce ? 0.6 : t * 0.012 + 0.6;
-    const bx = Math.sin(a) * 34 - 4, bz = -46 + Math.cos(a * 0.7) * 6;
-    const heading = Math.atan2(Math.cos(a) * 34, -Math.sin(a * 0.7) * 4.2);
-    const h0 = waves.height(bx, bz), hf = waves.height(bx + Math.sin(heading) * 5, bz + Math.cos(heading) * 5), hs = waves.height(bx + Math.cos(heading) * 1.5, bz - Math.sin(heading) * 1.5);
-    boat.position.set(bx, h0 - 0.55, bz);
-    boat.rotation.set(-Math.atan2(hf - h0, 5) * 0.8, heading, 0.16 + Math.atan2(hs - h0, 1.5) * 0.4, 'YXZ');
+    // a broad reach back and forth across the bay; heeled so the windward hull flies
+    const a = reduce ? 0.6 : t * 0.03 + 0.6;
+    const bx = Math.sin(a) * 7 - 1, bz = -24 + Math.cos(a * 0.7) * 3;
+    const heading = Math.atan2(Math.cos(a) * 7, -Math.sin(a * 0.7) * 2.1);
+    const h0 = waves.height(bx, bz), hf = waves.height(bx + Math.sin(heading) * 2.5, bz + Math.cos(heading) * 2.5);
+    boat.position.set(bx, h0 - 0.35, bz);
+    boat.rotation.set(-Math.atan2(hf - h0, 2.5) * 0.8, heading, (Math.cos(a) > 0 ? 1 : -1) * 0.2, 'YXZ');
     const pa = reduce ? 1 : t * 0.05 + 1;
-    plane.position.set(Math.cos(pa) * 160, 62 + Math.sin(t * 0.3) * 2, -260 + Math.sin(pa) * 90);
-    plane.rotation.set(0, Math.atan2(-Math.sin(pa) * 160, Math.cos(pa) * 90), 0.28, 'YXZ');
+    plane.position.set(Math.cos(pa) * 110 + 20, 34 + Math.sin(t * 0.3) * 1.5, -230 + Math.sin(pa) * 60);
+    plane.rotation.set(0, Math.atan2(-Math.sin(pa) * 110, Math.cos(pa) * 60), 0.28, 'YXZ');
     plane.userData.strobe.visible = (t % 1.2) < 0.08;
     ocean.update({ time: t, camera: cam });
     reflection.render(scene, cam);
