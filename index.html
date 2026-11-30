@@ -14,7 +14,8 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=12">
+<link rel="stylesheet" href="css/site.css?v=13">
+<link rel="stylesheet" href="css/story.css?v=2">
 <script>document.documentElement.classList.add('js');</script>
 <script type="importmap">{ "imports": { "three": "./js/vendor/three.min.js" } }</script>
 <link rel="modulepreload" href="js/vendor/three.min.js">
@@ -24,6 +25,8 @@
 
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="scrim" aria-hidden="true"></div>
+
+<a class="quick-link" href="quick.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z M14 4v5h5 M8 13h8 M8 17h6"/></svg>Quick view</a>
 
 <nav class="rail" aria-label="Sections">
   <a href="#top"><span>Start</span></a>
@@ -114,6 +117,40 @@
           <p>Helped clear a <b>$320K</b> Material Review Board backlog by speeding up decisions and corrective actions. Moved NCR and RMA tracking from Excel into the ERP for <b>30% faster</b> resolution. Built the supplier assessment program from scratch, and validated reverse-engineered parts with GOM Inspect, Geomagic Design X and Cp/Cpk studies.</p>
         </details>
       </article>
+    </div>
+  </section>
+
+  <section class="story" data-stage="1" id="kaizen-story" aria-labelledby="kz-title">
+    <div class="story-pin">
+      <div class="story-inner">
+        <div class="story-head"><p class="tagline">One kaizen, step by step</p><h2 id="kz-title">How setup went from 18% to 7% of job hours</h2></div>
+        <div class="story-body">
+          <ol class="story-steps">
+            <li class="story-step"><span class="n">Step 1 of 4</span><h3>Nobody measured setup the same way</h3><p>The floor had no common definition of setup time, so it couldn't be measured, let alone improved.</p></li>
+            <li class="story-step"><span class="n">Step 2 of 4</span><h3>Measure it</h3><p>I standardized the setup procedure, trained operators and tracked prove-out time separately. Setup was <b>18% of all job hours</b>, and the data showed programs weren't being proved out in the CIMCO simulator.</p></li>
+            <li class="story-step"><span class="n">Step 3 of 4</span><h3>Fix the cause, not the symptom</h3><p>Prove-out moved off the machine and into the simulator, and every job got the information an operator needs to set up right the first time.</p></li>
+            <li class="story-step"><span class="n">Step 4 of 4</span><h3>The result</h3><p>Setup fell to <b>7% of job hours</b>. The hours it freed opened capacity for about <b>$1M in revenue</b>.</p></li>
+          </ol>
+          <div class="story-visual kz" data-step="0" aria-hidden="true">
+            <div class="kz-big"><b data-count-steps="18,18,18,7" data-suffix="%">18%</b><span>of job hours spent on setup</span></div>
+            <div>
+              <div class="kz-label"><span>One job's hours</span><span>setup · rest of the job</span></div>
+              <div class="kz-bar"><div class="kz-setup">setup</div><div class="kz-run">rest of the job</div><div class="kz-unknown">setup = ?</div></div>
+            </div>
+            <div class="kz-detail">
+            <p class="kz-note"><b>Finding:</b> prove-out was happening on the machine, not in the simulator.</p>
+            <ul class="kz-fix">
+              <li style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>One standard setup procedure, with operators trained on it</li>
+              <li style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>CIMCO prove-out before the program reaches the machine</li>
+              <li style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>Fixture setup with before and after photos for every operation in the CAM layout</li>
+              <li style="--i:3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>A sign-off sheet for every setup</li>
+            </ul>
+            </div>
+            <p class="kz-result">≈ <b>$1M</b> of revenue capacity opened</p>
+          </div>
+        </div>
+        <div class="story-progress" aria-hidden="true"><i></i></div>
+      </div>
     </div>
   </section>
 
@@ -358,6 +395,9 @@
   </section>
 </main>
 
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/story.js?v=1" defer></script>
 <script src="js/site.js?v=5" defer></script>
 <script type="module" src="js/scene.js?v=13"></script>
 </body>

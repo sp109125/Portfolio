@@ -14,6 +14,7 @@
 <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css?v=12">
 <link rel="stylesheet" href="css/case.css?v=7">
+<link rel="stylesheet" href="css/story.css?v=2">
 </head>
 <body class="case">
 <a class="skip" href="#main">Skip to the case study</a>
@@ -40,6 +41,31 @@
       <li><b>38</b><span>cross-site transfers</span></li>
       <li><b>59</b><span>harmonization requests</span></li>
     </ul>
+  </section>
+
+  <section class="case-sec story" id="story" aria-labelledby="dm-title">
+    <div class="story-pin">
+      <div class="story-inner">
+        <div class="story-head"><p class="tagline">The whole project, in four numbers</p><h2 id="dm-title">From scattered folders to one standard</h2></div>
+        <div class="story-body">
+          <ol class="story-steps">
+            <li class="story-step"><span class="n">Phase 1</span><h3>Name the processes</h3><p>Department-based flows became <b>31 ISO processes</b> across both sites (17 and 14), each with clauses, owners, inputs and outputs.</p></li>
+            <li class="story-step"><span class="n">Phase 2</span><h3>Read every procedure</h3><p><b>255 procedures</b> checked clause by clause. <b>330 gaps</b> logged, <b>45 of them high risk</b>, and ranked so revision starts where an auditor would look first.</p></li>
+            <li class="story-step"><span class="n">Phase 3</span><h3>Account for every file</h3><p><b>706 files</b> mapped to a process and clause: 457 QMS documents and 249 safety data sheets. None invented, none lost.</p></li>
+            <li class="story-step"><span class="n">Phases 4–5</span><h3>Make it usable, then make it one</h3><p>A searchable portal for each site, then <b>59 harmonization requests</b> and <b>38 good-practice transfers</b> to bring both sites into one company standard.</p></li>
+          </ol>
+          <div class="story-visual dm" data-step="0" aria-hidden="true">
+            <div class="dm-stack">
+              <div class="dm-layer" data-s="0"><div class="dm-num"><b>31</b><span>processes</span></div><div class="dots" data-n="31"></div></div>
+              <div class="dm-layer" data-s="1"><div class="dm-num"><b>330</b><span>gaps logged</span></div><div class="dots high" data-n="330"></div><p class="dm-legend"><span><i style="background:#dc3c3d"></i>High risk 45</span><span><i style="background:var(--sun)"></i>Medium and low 285</span></p></div>
+              <div class="dm-layer" data-s="2"><div class="dm-num"><b>706</b><span>files mapped</span></div><div class="dots sds" data-n="706"></div><p class="dm-legend"><span><i style="background:var(--sun)"></i>QMS documents 457</span><span><i style="background:rgb(255 246 232 / .35)"></i>Safety data sheets 249</span></p></div>
+              <div class="dm-layer" data-s="3"><div class="dm-num"><b>59</b><span>requests toward one standard</span></div><div class="dots" data-n="59"></div><p class="dm-legend"><span>Plus 38 transfers between sites and 2 portals</span></p></div>
+            </div>
+          </div>
+        </div>
+        <div class="story-progress" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
   </section>
 
   <section class="case-sec" id="problem">
@@ -227,6 +253,9 @@
   </section>
 </main>
 
+<script src="js/vendor/gsap.min.js" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="js/story.js?v=1" defer></script>
 <script>
 (function () {
   'use strict';

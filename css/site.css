@@ -70,6 +70,17 @@ html { scrollbar-color: rgb(255 246 232 / .35) #0b1430; }
   background: linear-gradient(90deg, rgb(6 6 16 / .72) 0, rgb(6 6 16 / .5) 34%, rgb(6 6 16 / .12) 52%, transparent 64%); }
 main { position: relative; z-index: 1; }
 
+/* ---------- Quick view link (one-page summary) ---------- */
+.quick-link {
+  position: fixed; z-index: 6; top: 1rem; left: var(--gutter);
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 40px; padding: .45rem .9rem;
+  border-radius: 999px; border: 1px solid var(--line); background: rgb(12 12 28 / .82);
+  color: var(--text); font-weight: 650; font-size: .88rem; text-decoration: none;
+  transition: border-color .25s, color .25s;
+}
+.quick-link svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.quick-link:hover { border-color: var(--sun); color: var(--sun); }
+
 /* ---------- Section rail ---------- */
 .rail {
   position: fixed; z-index: 5; right: clamp(.75rem, 2vw, 1.75rem); top: 50%; transform: translateY(-50%);
@@ -310,6 +321,7 @@ strong { color: var(--text); font-weight: 650; }
   .path li { grid-template-columns: 4.6rem 1fr; }
   .kit div { grid-template-columns: 1fr; gap: .2rem; }
   .hint { left: 1.25rem; bottom: 1.5rem; }
+  .quick-link { top: .75rem; left: auto; right: .75rem; }
   .actions .btn { flex: 1 1 auto; justify-content: center; }
   .final .foot { position: static; margin-top: 3rem; flex-direction: column; gap: .3rem; }
 }
