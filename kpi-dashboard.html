@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Operations KPI Dashboard · Prashanth Kathiresan</title>
+<meta name="description" content="Case study: a two-site Power BI KPI model with about 111 KPIs across 10 departments, two ERPs, and a monthly DAX snapshot that feeds the leadership review. Sample data only.">
+<meta name="theme-color" content="#0f1124">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Operations KPI Dashboard · case study">
+<meta property="og:description" content="About 111 KPIs, 10 departments, 2 sites and 2 ERPs in one Power BI model, reviewed monthly by leadership.">
+<meta property="og:image" content="https://sp109125.github.io/Portfolio/images/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=10">
+<link rel="stylesheet" href="css/case.css?v=3">
+</head>
+<body class="case">
+<a class="skip" href="#main">Skip to the case study</a>
+
+<header class="case-top">
+  <a class="back" href="./#work">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Portfolio</a>
+  <nav aria-label="On this page">
+    <a href="#dash">Dashboard</a><a href="#types">KPI rules</a><a href="#pipeline">Pipeline</a><a href="#model-sec">Model</a><a href="#catalog">Catalogue</a><a href="#monitoring">Machines</a><a href="#code">Code</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="case-hero">
+    <p class="tagline">Case study · Power BI</p>
+    <h1>One KPI model for two plants and two ERPs</h1>
+    <p class="intro">I built the operations dashboard the leadership team reviews every month: every department's KPIs from two sites, each with one definition, even though the two sites run different ERP systems.</p>
+    <ul class="scale" aria-label="Scale of the model">
+      <li><b>~111</b><span>KPI lines</span></li>
+      <li><b>10</b><span>departments</span></li>
+      <li><b>2</b><span>sites, 2 ERPs</span></li>
+      <li><b>59</b><span>tables</span></li>
+      <li><b>62</b><span>relationships</span></li>
+      <li><b>~130</b><span>DAX measures</span></li>
+    </ul>
+    <p class="sample-note"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5M12 16.5v.5"/></svg>
+      <span>Everything below uses <b>generated sample data</b>. KPI names, rules and the model structure match the real thing; no real values, customers, vendors or targets are shown.</span></p>
+  </section>
+
+  <!-- 1 · sample dashboard -->
+  <section class="case-sec" id="dash">
+    <h2>The monthly review, in miniature</h2>
+    <p class="lead">Pick a department, then a KPI. Each tile shows the month, the year to date computed by that KPI's own rule, and whether it's on target.</p>
+    <div class="kdash" id="kpi-dash">
+      <div class="dash-tabs" role="tablist" aria-label="Departments"></div>
+      <div class="dash-body"></div>
+    </div>
+    <p class="fine">In the real report these targets are gauges, one per quarter. Here they're a meter list: one row per ratio against its own target, which is quicker to compare.</p>
+  </section>
+
+  <!-- 2 · the four types -->
+  <section class="case-sec" id="types">
+    <h2>Four kinds of KPI, four ways to add up a year</h2>
+    <p class="lead">Most dashboards quietly get year-to-date wrong for anything that isn't a plain total. Every KPI in this model carries a <b>Type</b>, and the type decides the YTD math.</p>
+    <div class="types">
+      <article><span class="type type-total">Total</span><h3>Adds up</h3><p>Hours, dollars, counts. YTD is the sum of the months, plus an average per month.</p><p class="eg">Downtime: 110 + 95 + 120 = <b>325 hrs</b></p></article>
+      <article><span class="type type-level">Level</span><h3>Averages</h3><p>Headcount, open records. Adding months would double-count, so YTD is the average per month.</p><p class="eg">Open NCRs: (300 + 290 + 280) ÷ 3 = <b>290</b></p></article>
+      <article><span class="type type-rate">Rate</span><h3>Re-pools</h3><p>Percentages and averages. YTD is recalculated from the year's numerators and denominators, never an average of monthly percentages.</p><p class="eg">On-time: (18 + 9) ÷ (20 + 15) = <b>77%</b>, not (90% + 60%) ÷ 2 = 75%</p></article>
+      <article><span class="type type-snapshot">Snapshot</span><h3>As of today</h3><p>Open issues, long-lead items ordered. Only the current value means anything, so there is no YTD.</p><p class="eg">Open ECNs today: <b>38</b></p></article>
+    </div>
+    <p class="fine">Every KPI also carries a direction (higher, lower or neutral is better) and, where one exists, a target, so each number reads as good or bad without anyone having to interpret it.</p>
+  </section>
+
+  <!-- 3 · pipeline -->
+  <section class="case-sec" id="pipeline">
+    <h2>From two ERPs to one leadership review</h2>
+    <ol class="flow">
+      <li><b>Sources</b><span>Site A: Epicor ERP through its REST API and BAQs, plus tracker workbooks.<br>Site B: the E2 shop system's SQL database, a helpdesk and payroll.</span></li>
+      <li><b>Power BI model</b><span>Star and snowflake schema around one shared date table with working days and holidays, so one slicer filters both sites.</span></li>
+      <li><b>One definition per KPI</b><span>Where the two ERPs record the same thing differently, the measure absorbs the difference and the difference is documented.</span></li>
+      <li><b>Monthly DAX snapshot</b><span>A single DAX query exports every KPI with its month value, YTD by type, unit, direction and target.</span></li>
+      <li><b>Review pack</b><span>The snapshot feeds the PDF report and HTML/SVG infographics rendered at 1920×1080 for the monthly leadership review.</span></li>
+    </ol>
+  </section>
+
+  <!-- model explorer -->
+  <section class="case-sec" id="model-sec">
+    <h2>The model, table by table</h2>
+    <p class="lead">This is the real structure: every table and relationship, exported from the model with DAX INFO functions. Click a table to see what it connects to. One shared date table filters both sites; the role-playing dates (CAM start, MFG start) are inactive relationships switched on with USERELATIONSHIP.</p>
+    <div class="model" id="model">
+      <div class="model-stats"></div>
+      <div class="model-body">
+        <div class="model-canvas"></div>
+        <aside class="model-panel" aria-live="polite"></aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 · fixes -->
+  <section class="case-sec">
+    <h2>Problems worth solving</h2>
+    <div class="fixes">
+      <article><h3>Duplicated revenue from a join</h3><p>Invoice and order lines fanned out in a BAQ join, so totals came back inflated. I fixed the join grain, then corrected the margin calculation that depended on it.</p></article>
+      <article><h3>Connecting Power BI to cloud Epicor</h3><p>Found a working connection pattern for the SaaS ERP: basic authentication plus an API-key header from Power Query.</p></article>
+      <article><h3>Responses that change shape</h3><p>BAQ responses don't always return the same columns. The Power Query M tolerates a variable schema and parses dates without shifting them across time zones.</p></article>
+      <article><h3>The export must match the report</h3><p>Each version of the snapshot is reconciled against the report's visuals using Performance Analyzer exports. Anything not yet confirmed is flagged in the output rather than hidden.</p></article>
+      <article><h3>Slow pages</h3><p>Performance Analyzer timings separate slow visuals from slow DAX, so the fix goes where the time actually is.</p></article>
+      <article><h3>Early runs that look like good news</h3><p>Run the snapshot before every source is updated and blanks turn into "improvements". The query documents when to run it, and model changes get a regression check against last month's snapshot.</p></article>
+    </div>
+  </section>
+
+  <!-- 5 · catalogue -->
+  <section class="case-sec" id="catalog">
+    <h2>The KPI catalogue</h2>
+    <p class="lead">Names, units, types and directions from the real model. Values stay private.</p>
+    <div class="catalog" id="kpi-catalog">
+      <div class="filters">
+        <label>Site <select name="site"><option value="">Both</option><option>Site A</option><option>Site B</option></select></label>
+        <label>Type <select name="type"><option value="">All</option><option>Total</option><option>Level</option><option>Rate</option><option>Snapshot</option></select></label>
+        <label class="grow">Search <input name="q" type="search" placeholder="e.g. on-time, scrap, setup"></label>
+        <span class="cat-count" aria-live="polite"></span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>KPI</th><th>Department</th><th>Site</th><th>Unit</th><th>Type</th><th>Better</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 · machine monitoring -->
+  <section class="case-sec" id="monitoring">
+    <h2>Machine monitoring, straight from the controls</h2>
+    <p class="lead">A C# collector for the FANUC controls and a Python collector for Haas write daily telemetry files. Power Query turns them into hourly uptime, and DAX turns that into utilization and lights-out hours for seven CNCs.</p>
+    <div class="mon" id="mon">
+      <div class="chips" role="group" aria-label="Machines to show"></div>
+      <div class="vcard"><h4>Daily utilization <small>November · sample data</small></h4><div class="mon-line"></div></div>
+      <div class="mon-grid">
+        <div class="vcard"><h4>Lights-out hours by week <small>sample data</small></h4><div class="mon-bars"></div></div>
+        <div class="vcard"><h4>The lights-out rule</h4><p class="fine">Running time counts as lights-out on weekdays before 6:00 and after 15:00, and all day at weekends.</p><div id="lo-rule"></div>
+          <div class="legend"><span><i class="lo-key out"></i>Lights-out window</span><span><i class="lo-key"></i>Staffed</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 · code -->
+  <section class="case-sec" id="code">
+    <h2>The monthly snapshot query</h2>
+    <p class="lead">An excerpt of the DAX that exports every KPI for the review. One row per KPI; the YTD columns apply the type rules above. Table and column names are simplified here.</p>
+    <div class="code-block">
+      <button class="copy" type="button">Copy</button>
+<pre><code><span class="c">// MONTHLY KPI SNAPSHOT — run in Power BI DAX query view
+// One row per KPI: month value, YTD value, YTD avg/month, unit,
+// direction (Better) and target.
+//   Total    = additive (hours, $, counts) → YTD value + YTD avg/month
+//   Level    = monthly level (headcount, open records) → YTD avg/month
+//   Rate     = %, ratio, average → YTD pooled from January
+//   Snapshot = status as of run date → month value only
+// Run after ALL sources are updated for the month: running early
+// turns blanks into zeros that look like improvements.</span>
+<span class="k">DEFINE</span>
+    <span class="k">VAR</span> _MonthStart = <span class="f">EOMONTH</span> ( <span class="f">TODAY</span> (), -2 ) + 1   <span class="c">// last completed month</span>
+    <span class="k">VAR</span> _MonthEnd   = <span class="f">EOMONTH</span> ( _MonthStart, 0 )
+    <span class="k">VAR</span> _YearStart  = <span class="f">DATE</span> ( <span class="f">YEAR</span> ( _MonthStart ), 1, 1 )
+    <span class="k">VAR</span> _NMonths    = <span class="f">MONTH</span> ( _MonthStart )
+    <span class="k">VAR</span> _M = <span class="f">FILTER</span> ( <span class="f">ALL</span> ( Dim_Date[Date] ), Dim_Date[Date] &gt;= _MonthStart &amp;&amp; Dim_Date[Date] &lt;= _MonthEnd )
+    <span class="k">VAR</span> _Y = <span class="f">FILTER</span> ( <span class="f">ALL</span> ( Dim_Date[Date] ), Dim_Date[Date] &gt;= _YearStart  &amp;&amp; Dim_Date[Date] &lt;= _MonthEnd )
+
+<span class="k">EVALUATE</span>
+<span class="k">VAR</span> _Rows = <span class="f">UNION</span> (
+    <span class="f">ROW</span> ( <span class="s">"Department"</span>, <span class="s">"Quality"</span>, <span class="s">"Site"</span>, <span class="s">"Site A"</span>, <span class="s">"KPI"</span>, <span class="s">"COPQ % of Revenue"</span>,
+          <span class="s">"Unit"</span>, <span class="s">"%"</span>, <span class="s">"Type"</span>, <span class="s">"Rate"</span>, <span class="s">"Better"</span>, <span class="s">"Lower"</span>, <span class="s">"Target"</span>, <span class="f">BLANK</span> (),
+          <span class="s">"MonthValue"</span>, <span class="f">CALCULATE</span> ( <span class="f">DIVIDE</span> ( <span class="f">SUM</span> ( COPQ[COPQ] ), <span class="f">SUM</span> ( COPQ[Revenue] ) ), _M ),
+          <span class="s">"YTDValue"</span>,   <span class="f">CALCULATE</span> ( <span class="f">DIVIDE</span> ( <span class="f">SUM</span> ( COPQ[COPQ] ), <span class="f">SUM</span> ( COPQ[Revenue] ) ), _Y ) ),
+    <span class="f">ROW</span> ( <span class="s">"Department"</span>, <span class="s">"Engineering"</span>, <span class="s">"Site"</span>, <span class="s">"Site A"</span>, <span class="s">"KPI"</span>, <span class="s">"Avg ECN Processing Time"</span>,
+          <span class="s">"Unit"</span>, <span class="s">"days"</span>, <span class="s">"Type"</span>, <span class="s">"Rate"</span>, <span class="s">"Better"</span>, <span class="s">"Lower"</span>, <span class="s">"Target"</span>, <span class="f">BLANK</span> (),
+          <span class="c">// average per ECN, not per ECN line, so multi-line ECNs aren't over-weighted</span>
+          <span class="s">"MonthValue"</span>, <span class="f">CALCULATE</span> ( <span class="f">AVERAGEX</span> ( <span class="f">VALUES</span> ( ECN[ECN#] ), <span class="f">CALCULATE</span> ( <span class="f">MAX</span> ( ECN[Aging] ) ) ),
+                            ECN[Date Processed] &gt;= _MonthStart, ECN[Date Processed] &lt;= _MonthEnd ),
+          <span class="s">"YTDValue"</span>,   <span class="f">CALCULATE</span> ( <span class="f">AVERAGEX</span> ( <span class="f">VALUES</span> ( ECN[ECN#] ), <span class="f">CALCULATE</span> ( <span class="f">MAX</span> ( ECN[Aging] ) ) ),
+                            ECN[Date Processed] &gt;= _YearStart, ECN[Date Processed] &lt;= _MonthEnd ) ),
+    <span class="c">// … about 110 more rows across 10 departments and both sites</span>
+)
+<span class="k">RETURN</span>
+<span class="f">SELECTCOLUMNS</span> ( _Rows,
+    <span class="s">"Data Month"</span>, <span class="f">FORMAT</span> ( _MonthStart, <span class="s">"YYYY-MM"</span> ),
+    <span class="s">"Department"</span>, [Department], <span class="s">"Site"</span>, [Site], <span class="s">"KPI"</span>, [KPI],
+    <span class="s">"Unit"</span>, [Unit], <span class="s">"Type"</span>, [Type], <span class="s">"Better"</span>, [Better], <span class="s">"Target"</span>, [Target],
+    <span class="s">"Month Value"</span>, [MonthValue],
+    <span class="s">"YTD Value"</span>, <span class="f">IF</span> ( [Type] <span class="k">IN</span> { <span class="s">"Total"</span>, <span class="s">"Rate"</span> }, [YTDValue] ),
+    <span class="s">"YTD Avg per Month"</span>, <span class="f">IF</span> ( [Type] <span class="k">IN</span> { <span class="s">"Total"</span>, <span class="s">"Level"</span> }, <span class="f">DIVIDE</span> ( [YTDValue], _NMonths ) )
+)
+<span class="k">ORDER BY</span> [Site], [Department], [KPI]</code></pre>
+    </div>
+    <p class="fine">The model is maintained in TMDL, so fixes are reviewable text changes, and the measures are documented by name, usage and definition.</p>
+  </section>
+
+  <section class="case-sec case-end">
+    <h2>Tools</h2>
+    <p class="tools">Power BI · DAX · Power Query M · TMDL · Epicor REST API and BAQ (SQL) · SQL Server (E2) · Python · C# · Playwright · HTML/SVG</p>
+    <div class="actions">
+      <a class="btn btn-sun" href="./#work">Back to the portfolio</a>
+      <a class="btn" href="mailto:prashanthkathiresan@gmail.com">Email me</a>
+    </div>
+  </section>
+</main>
+
+<script src="js/kpi-data.js?v=2" defer></script>
+<script src="js/kpi-model.js?v=1" defer></script>
+<script src="js/kpi.js?v=2" defer></script>
+</body>
+</html>
