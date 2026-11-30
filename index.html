@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=6">
+<link rel="stylesheet" href="css/site.css?v=9">
 <script>document.documentElement.classList.add('js');</script>
 <script type="importmap">{ "imports": { "three": "./js/vendor/three.min.js" } }</script>
 <link rel="modulepreload" href="js/vendor/three.min.js">
@@ -67,57 +67,143 @@
       <article class="result">
         <p class="tag">Fixturing kaizen</p>
         <p class="ba"><s>25</s> <b data-count="3">3</b><small>min setup</small></p>
-        <p>Redesigned pallet and tombstone fixturing on five machines. Setup down 88%, about <strong>$120K a year</strong> in labor.</p>
+        <p>Redesigned pallet and tombstone fixturing. Setup down 88%, now standard on five machines, about <strong>$120K a year</strong> in labor.</p>
+        <details class="how"><summary>How I did it</summary>
+          <p>I redesigned the fixturing for pallet and tombstone loading, which took setup from 25 minutes to 3. The design became the standard and now runs on five machines.</p>
+        </details>
       </article>
       <article class="result">
         <p class="tag">Setup kaizen</p>
         <p class="ba"><s>18%</s> <b data-count="7" data-suffix="%">7%</b><small>of job hours</small></p>
-        <p>Standard setup definition, operator training, CIMCO prove-out and CAM setup sheets with photos. Opened capacity for about <strong>$1M in revenue</strong>.</p>
+        <p>Setup fell from 18% to 7% of total job hours, opening capacity for about <strong>$1M in revenue</strong>.</p>
+        <details class="how"><summary>How I did it</summary>
+          <p><b>Problem:</b> the floor had no common definition of setup time, so nobody could measure it.</p>
+          <p><b>Measure:</b> I standardized the setup procedure, trained operators, and tracked prove-out time separately. The data showed programs weren't being proved out in the CIMCO simulator.</p>
+          <p><b>Fix:</b> CIMCO prove-out before the machine, fixture setup with before and after photos for every operation in the CAM layout, and a sign-off sheet.</p>
+        </details>
       </article>
       <article class="result">
         <p class="tag">Time study</p>
         <p class="ba"><b data-count="44" data-prefix="−" data-suffix="%">−44%</b><small>machining time</small></p>
-        <p>A Haas time study cut 9.65 hours from a job, about <strong>$90K a year</strong> in labor.</p>
+        <p>9.65 hours cut from a Haas job, about <strong>$90K a year</strong> in labor.</p>
+        <details class="how"><summary>How I did it</summary>
+          <p>I compared the old and new Haas processes in a time study, which showed a 9.65-hour (44%) cut in machining time on the job.</p>
+        </details>
       </article>
       <article class="result">
         <p class="tag">Built, not bought</p>
         <p class="ba"><b data-count="7">7</b><small>CNCs monitored</small></p>
-        <p>My own collectors, C# for FANUC and Python for Haas, track utilization and lights-out hours. Commercial systems were quoted at <strong>$40K a year</strong>.</p>
+        <p>An in-house machine-monitoring dashboard instead of commercial systems quoted at <strong>$40K a year</strong>.</p>
+        <details class="how"><summary>How I did it</summary>
+          <p>I wrote data collectors in C# for the FANUC controls and Python for the Haas machines. They log utilization and lights-out hours on seven CNCs and feed the Operational Excellence dashboard.</p>
+        </details>
       </article>
       <article class="result">
         <p class="tag">Quality system</p>
         <p class="ba"><b data-count="8">8</b><small>months to ISO 9001</small></p>
-        <p>Project-managed ISO 9001:2015 certification: gap analysis, procedures, the QMS, document control and the TrainTrack training system.</p>
+        <p>Project-managed Uniloy's ISO 9001:2015 certification from gap analysis to certificate.</p>
+        <details class="how"><summary>How I did it</summary>
+          <p>I evaluated the current processes, ran the gap analysis, wrote and reviewed the procedures, and built the QMS: procedure and form templates, the Document Change Request process, and training in TrainTrack so everyone learned the new procedures. As CI Engineer I later closed the audit findings that helped Uniloy pass its first external ISO audit.</p>
+        </details>
       </article>
       <article class="result">
-        <p class="tag">Capital project</p>
-        <p class="ba"><b data-count="3" data-prefix="$" data-suffix="M">$3M</b><small>mold shop upgrade</small></p>
-        <p>Niigata machining centers and a Haas 5-axis, run to a charter: weekly meetings and <strong>58 action items</strong> across CAD, CAM and production.</p>
+        <p class="tag">Quality fixes</p>
+        <p class="ba"><b data-count="165" data-prefix="−$" data-suffix="K">−$165K</b><small>rework cost</small></p>
+        <p>Traced recurring supplier defects to wrong ERP master data and fixed the data.</p>
+        <details class="how"><summary>Also in quality</summary>
+          <p>Helped clear a <b>$320K</b> Material Review Board backlog by speeding up decisions and corrective actions. Moved NCR and RMA tracking from Excel into the ERP for <b>30% faster</b> resolution. Built the supplier assessment program from scratch, and validated reverse-engineered parts with GOM Inspect, Geomagic Design X and Cp/Cpk studies.</p>
+        </details>
       </article>
     </div>
   </section>
 
   <section class="stage work" data-stage="1">
     <div class="copy wide">
-      <h2>More in the toolbox</h2>
+      <h2>Projects I've run</h2>
+      <p class="intro">Capital equipment, new-product builds and cross-site process changes, each run with a charter, a schedule and tracked action items.</p>
+      <div class="pm">
+        <article>
+          <h3>$3M mold shop upgrade</h3>
+          <p class="meta">Niigata machining centers + Haas 5-axis</p>
+          <p>Wrote the charter and timeline, ran weekly meetings, and tracked <b>58 action items</b> across CAD, CAM and production. Before the machines arrived I found the crane vendor, collected layouts, verified floor space, confirmed the quote, and kept space and electrical ready until installation was scheduled.</p>
+        </article>
+        <article>
+          <h3>Open-house machine build</h3>
+          <p class="meta">New product, built and commissioned to a fixed date</p>
+          <p>Planned the layout, assigned space, water, air and electrical work to each department, supervised two builders, tracked parts to the schedule and expedited the late ones. <b>Commissioned on time with zero faults.</b></p>
+        </article>
+        <article>
+          <h3>ISO 9001:2015 in 8 months</h3>
+          <p class="meta">Uniloy's first certification</p>
+          <p>Gap analysis, procedures, document control, training and audit readiness, run as one project with a fixed deadline.</p>
+        </article>
+        <article>
+          <h3>Stage-gate for new products</h3>
+          <p class="meta">Gates 0–7 across six functions</p>
+          <p>Built an eight-gate framework with milestones and KPIs for Quality, Engineering, Planning, Purchasing, Cost and Build, plus 2D drawing reviews that caught missing drawings and GD&amp;T gaps before release.</p>
+        </article>
+        <article>
+          <h3>Fremont work-order flow</h3>
+          <p class="meta">Two sites, one process</p>
+          <p>Interviewed operators to map how work orders really moved, redesigned the flow into five signed-off stages from Sales to Production Manager, and standardized the Job Traveler across Tecumseh and Fremont.</p>
+        </article>
+        <article>
+          <h3>350X build schedule</h3>
+          <p class="meta">Planned backward from the factory acceptance test</p>
+          <p>Scheduled the build backward from the FAT date with weekend and overtime what-if scenarios, automated daily BOM releases and executive status emails, and tracked FAT readiness.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage work" data-stage="1">
+    <div class="copy wide">
+      <h2>Dashboards and data</h2>
+      <p class="intro">Dashboards that show where the time goes, built from the machine controls, Epicor and E2.</p>
+      <div class="dash">
+        <article>
+          <h3>Operational Excellence dashboard</h3>
+          <p>Machine data straight from the controls: C# collectors for FANUC, Python for Haas, tracking utilization and lights-out hours on 7 CNCs.</p>
+          <p class="kpis"><span>Utilization</span><span>Lights-out hours</span></p>
+        </article>
+        <article>
+          <h3>Plant KPI dashboard</h3>
+          <p>About <b>50 KPIs</b> in Power BI across Machine Shop, Assembly and Aftersales, built from Epicor and E2 data, plus hand-off KPIs for the Fremont site.</p>
+          <p class="kpis"><span>Out of Sequence %</span><span>True Queue Hours</span></p>
+        </article>
+        <article>
+          <h3>Project tracker</h3>
+          <p>A Power BI project tracker with automated reminders in Power Automate cut missed deadlines by <b>40%</b>.</p>
+          <p class="kpis"><span>Power BI</span><span>Power Automate</span></p>
+        </article>
+        <article>
+          <h3>Capacity board</h3>
+          <p>A visual capacity board with daily stand-ups to track jobs and WIP on the floor, alongside first-piece inspection with in-process probing and a final CMM check.</p>
+          <p class="kpis"><span>Jobs</span><span>WIP</span></p>
+        </article>
+      </div>
+      <p class="tools"><b>Tools:</b> Power BI (DAX), Power Query, Power Automate, SQL, Python, C#, Excel VBA, Minitab, FANUC and Haas controller data.</p>
+    </div>
+  </section>
+
+  <section class="stage work" data-stage="1">
+    <div class="copy wide">
+      <h2>More on the floor</h2>
       <ul class="ticks">
-        <li><b>−$165K</b> rework, after tracing supplier defects to wrong ERP master data</li>
-        <li><b>$320K</b> Material Review Board backlog cleared</li>
-        <li><b>30%</b> faster NCR and RMA resolution, moved from Excel into the ERP</li>
-        <li><b>−40%</b> missed deadlines with a Power BI tracker and Power Automate reminders</li>
-        <li><b>~50</b> KPIs in Power BI from Epicor and E2</li>
-        <li><b>8-gate</b> stage-gate for new products, and one Job Traveler across two sites</li>
+        <li><b>$25K</b> Industry 4.0 grant, plus state TechCred funding to train employees</li>
         <li><b>−11%</b> operating cost from 5S, visual boards and Gemba walks</li>
-        <li><b>$25K</b> Industry 4.0 and TechCred funding secured</li>
+        <li><b>−12%</b> warranty claims through corrective and preventive actions</li>
+        <li><b>OSHA</b> safety audits, and cross-training SOPs that cut training time 10%</li>
       </ul>
 
       <h3 class="path-title">The path here</h3>
       <ol class="path">
         <li><span>2012–16</span><p><b>PSG Polytechnic</b> · diploma and 1,900 hours on lathes, mills, foundry and FANUC CNC</p></li>
+        <li><span>2014–17</span><p><b>Internships</b> · RAMM Precision (collets, wire EDM), Flow Link Systems (value stream mapping, +7%), UTM Malaysia (CFD)</p></li>
         <li><span>2016–19</span><p><b>KPR Institute</b> · BE Mechanical, Baja SAE captain, SAE club president</p></li>
-        <li><span>2019–21</span><p><b>Harvest Hi-Tech</b> · Product Engineer: cycle time −20%, CAD errors −31%</p></li>
-        <li><span>2022–24</span><p><b>Western Michigan University</b> · MS Industrial Engineering</p></li>
-        <li><span>2023–24</span><p><b>Uniloy</b> · Quality Engineer</p></li>
+        <li><span>2019–21</span><p><b>Harvest Hi-Tech</b> · Product Engineer: cycle time −20%, CAD errors −31%, reliability +9%</p></li>
+        <li><span>2022–24</span><p><b>Western Michigan University</b> · MS Industrial Engineering, and student supervisor at the dining center</p></li>
+        <li><span>2023–24</span><p><b>Uniloy</b> (blow-molding machinery) · Quality Engineer</p></li>
         <li><span>2024–now</span><p><b>Uniloy</b> · Continuous Improvement Engineer</p></li>
       </ol>
     </div>
@@ -136,7 +222,7 @@
           <tr><th scope="row">2020 · Mentor</th><td>Guided the next team</td></tr>
         </tbody>
       </table>
-      <p class="small-print">Also published: <a href="https://doi.org/10.1063/5.0000044">steering knuckle design and optimization for all-terrain vehicles</a>, AIP Conference Proceedings, 2020.</p>
+      <p class="small-print">Also published: <a href="https://doi.org/10.1063/5.0000044">steering knuckle design and optimization for all-terrain vehicles</a>, AIP Conference Proceedings, 2020. That knuckle ran on our Baja car.</p>
     </div>
   </section>
 
@@ -237,7 +323,8 @@
     <div class="copy wide">
       <h2>What I work with</h2>
       <dl class="kit">
-        <div><dt>Shop floor</dt><dd>CNC machining, fixturing, setup reduction, DFM, layout and capacity planning, TIG welding</dd></div>
+        <div><dt>Shop floor</dt><dd>CNC machining, fixturing, setup reduction, DFM, layout and capacity planning, Mastercam, CIMCO, TIG welding</dd></div>
+        <div><dt>Projects</dt><dd>Charters, schedules and action tracking, capital equipment, stage-gate NPD, facility layout, cross-site process design</dd></div>
         <div><dt>Improvement</dt><dd>Lean Six Sigma Green Belt, kaizen, VSM, 5S, Gemba, FMEA, 8D, SPC, Cp/Cpk</dd></div>
         <div><dt>Quality</dt><dd>ISO 9001:2015 Internal Auditor, QMS, CAPA, MRB, supplier audits, OSHA 30</dd></div>
         <div><dt>Data</dt><dd>Power BI, Power Query, Power Automate, SQL, Python, C#, Excel VBA, Minitab</dd></div>
@@ -264,7 +351,7 @@
   </section>
 </main>
 
-<script src="js/site.js?v=4" defer></script>
-<script type="module" src="js/scene.js?v=11"></script>
+<script src="js/site.js?v=5" defer></script>
+<script type="module" src="js/scene.js?v=12"></script>
 </body>
 </html>

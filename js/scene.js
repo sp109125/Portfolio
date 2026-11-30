@@ -28,7 +28,8 @@ try {
   document.documentElement.classList.add('no-webgl');
   throw e;
 }
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, small ? 1.5 : 1.6));
+// phones: fewer pixels, no MSAA, no bloom, smaller reflections — keeps scrolling smooth and memory low on iOS Safari
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, small ? 1.25 : 1.6));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1;
 renderer.shadowMap.enabled = true;
@@ -73,7 +74,7 @@ const rubber = new THREE.MeshStandardMaterial({ color: '#141414', roughness: 0.9
 // SET 0 · Two meshing gears in a photo studio
 // =====================================================================
 const S0 = makeSet({ fov: 30, target: [0, 0.02, 0], dist: 1.4, yaw: 0.55, pitch: 0.42, exposure: 0.8 });
-S0.shift = 0.3; S0.lift = 0.3;
+S0.shift = 0.3; S0.lift = 0.34;
 {
   const { scene } = S0;
   scene.background = new THREE.Color('#0c0b20');
@@ -468,7 +469,7 @@ let sunsetT = 0; // 0 sunset, 1 night
       geometry: small ? createOceanGeometry(THREE, { rings: 150, segments: 256 }) : undefined,
     });
     scene.add(ocean.mesh);
-    reflection = createPlanarReflection(THREE, renderer, { layer: 1, resolutionScale: small ? 0.35 : 0.5 });
+    reflection = createPlanarReflection(THREE, renderer, { layer: 1, resolutionScale: small ? 0.25 : 0.5 });
     ocean.setReflection(reflection);
     S4.resize(innerWidth, innerHeight);
     setSun(3.5);
@@ -513,7 +514,7 @@ function mulberry(a) { return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Ma
 // =====================================================================
 // MSAA on half-float targets needs EXT_color_buffer_float; without it (or in software GL) skip MSAA rather than band the skies
 const msaa = renderer.extensions.has('EXT_color_buffer_float') && !/SwiftShader|llvmpipe/i.test(renderer.getContext().getParameter(renderer.getContext().getExtension('WEBGL_debug_renderer_info')?.UNMASKED_RENDERER_WEBGL ?? 0x1F01) || '');
-const rtOpts = { type: THREE.HalfFloatType, samples: msaa && !/nomsaa/.test(location.search) ? 4 : 0, depthBuffer: true };
+const rtOpts = { type: THREE.HalfFloatType, samples: msaa && !small && !/nomsaa/.test(location.search) ? 4 : 0, depthBuffer: true };
 const rtA = new THREE.WebGLRenderTarget(1, 1, rtOpts), rtB = new THREE.WebGLRenderTarget(1, 1, rtOpts);
 const composer = new EffectComposer(renderer, new THREE.WebGLRenderTarget(1, 1, { type: THREE.HalfFloatType }));
 const mix = new ShaderPass({
@@ -530,7 +531,7 @@ const mix = new ShaderPass({
 });
 composer.addPass(mix);
 const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.3, 0.5, 1.6);
-if (!/nobloom/.test(location.search)) composer.addPass(bloom);
+if (!small && !/nobloom/.test(location.search)) composer.addPass(bloom);
 composer.addPass(new OutputPass());
 
 // =====================================================================
@@ -569,8 +570,15 @@ window.addEventListener('pointermove', e => {
 });
 window.addEventListener('pointerup', () => { dragging = false; document.body.style.cursor = ''; });
 
+let lastW = 0, lastH = 0;
 function resize() {
-  const w = innerWidth, h = innerHeight;
+  const w = innerWidth;
+  // Mobile browsers fire resize when the address bar slides in or out. Rebuilding every
+  // render target mid-scroll causes a hitch, so ignore height-only changes there and
+  // render at the taller of the two heights (the canvas is 100lvh tall in CSS).
+  if (w === lastW && w < 900) { lastH = Math.max(lastH, innerHeight); measure(); return; }
+  const h = Math.max(innerHeight, w === lastW ? lastH : 0);
+  lastW = w; lastH = h;
   narrow = w < 900;
   renderer.setSize(w, h, false);
   const pr = renderer.getPixelRatio();

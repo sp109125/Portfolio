@@ -31,17 +31,16 @@
     }, { threshold: 0.18 });
     revealables.forEach(function (el) { io.observe(el); });
 
-    // Section rail
-    var links = {};
-    document.querySelectorAll('.rail a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+    // Section rail: every section carries data-stage, and each stage maps to one dot
+    var dots = Array.prototype.slice.call(document.querySelectorAll('.rail a'));
     var railIo = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
-        var id = e.target.id;
-        Object.keys(links).forEach(function (k) { links[k].classList.toggle('is-on', k === id); });
+        var s = +e.target.getAttribute('data-stage');
+        dots.forEach(function (d, i) { d.classList.toggle('is-on', i === s); });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    Object.keys(links).forEach(function (id) { var s = document.getElementById(id); if (s) railIo.observe(s); });
+    document.querySelectorAll('[data-stage]').forEach(function (s) { railIo.observe(s); });
   } else {
     revealables.forEach(function (el) { el.classList.add('is-in'); });
   }

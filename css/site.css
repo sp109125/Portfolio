@@ -61,7 +61,7 @@ html { scrollbar-color: rgb(255 246 232 / .35) #0b1430; }
 .skip:focus { top: 1rem; }
 
 /* ---------- The 3D canvas ---------- */
-#scene { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 0; }
+#scene { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; height: 100lvh; display: block; z-index: 0; }
 .no-webgl #scene { display: none; }
 .no-webgl body { background: linear-gradient(#17163a, #0f2d4a 25%, #5a2416 45%, #1c1236 62%, #3d1d3f 80%, #0b1430); }
 
@@ -94,7 +94,7 @@ main { position: relative; z-index: 1; }
   padding: clamp(5rem, 10vh, 8rem) var(--gutter);
 }
 .copy { max-width: 34rem; }
-.copy.wide { max-width: 44rem; }
+.copy.wide { max-width: 46rem; padding: 2rem 2.2rem 2.2rem; border-radius: 22px; background: rgb(10 10 26 / .72); border: 1px solid var(--line); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
 .copy.center { max-width: 50rem; margin: 0 auto; text-align: center; }
 
 h1, h2, h3 { margin: 0; text-wrap: balance; }
@@ -173,6 +173,27 @@ strong { color: var(--text); font-weight: 650; }
 .path span { font-family: var(--mono); font-size: .8rem; color: var(--text-3); padding-top: .2rem; }
 .path p { margin: 0; color: var(--text-2); }
 .path b { color: var(--text); }
+
+/* ---------- Expandable detail on result cards ---------- */
+.how { margin-top: .9rem; border-top: 1px solid var(--line); padding-top: .7rem; }
+.how summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; gap: .5rem; min-height: 32px; font-family: var(--mono); font-size: .78rem; color: var(--sun); }
+.how summary::-webkit-details-marker { display: none; }
+.how summary::before { content: ""; width: 8px; height: 8px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .3s var(--ease); }
+.how[open] summary::before { transform: rotate(45deg); }
+.how p { margin: .55rem 0 0; color: var(--text-2); font-size: .95rem; }
+.how b { color: var(--text); font-weight: 650; }
+
+/* ---------- Projects + dashboards ---------- */
+.pm, .dash { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.6rem 2rem; margin-top: 2rem; }
+.pm article, .dash article { border-top: 2px solid var(--sun); padding-top: .9rem; }
+.pm h3, .dash h3 { font-size: 1.2rem; }
+.pm .meta { margin: .3rem 0 0; font-family: var(--mono); font-size: .75rem; color: var(--text-3); }
+.pm p:last-child, .dash p { margin: .6rem 0 0; color: var(--text-2); font-size: .98rem; }
+.pm b, .dash b { color: var(--text); }
+.kpis { display: flex; flex-wrap: wrap; gap: .4rem; }
+.kpis span { font-family: var(--mono); font-size: .75rem; color: var(--text); padding: .25rem .6rem; border: 1px solid var(--line); border-radius: 999px; }
+.tools { margin: 2rem 0 0; color: var(--text-2); }
+.tools b { color: var(--sun); font-weight: 600; }
 
 /* ---------- Baja ---------- */
 .mini { margin: 1.8rem 0 0; border-collapse: collapse; width: 100%; max-width: 30rem; }
@@ -262,12 +283,26 @@ strong { color: var(--text); font-weight: 650; }
 /* ---------- Narrow screens: the 3D sits behind the words ---------- */
 @media (max-width: 900px) {
   .stage { padding: 6rem 1.25rem 4rem; align-items: flex-end; }
-  .hero { padding-bottom: 6rem; }
-  .copy, .copy.wide { max-width: none; }
-  .copy:not(.center) { padding: 1.4rem 1.3rem 1.6rem; margin: 0 -.3rem; border-radius: 20px; background: rgb(10 10 30 / .55); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .copy, .copy.wide { max-width: none; border: 0; }
+  /* no backdrop blur on phones: blurring over a live 3D canvas is what makes iOS scrolling stutter */
+  .copy:not(.center), .result, .hobby { background: rgb(10 10 26 / .8); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .copy:not(.center) { padding: 1.4rem 1.3rem 1.6rem; margin: 0 -.3rem; border-radius: 20px; }
+  .btn { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(10 10 26 / .6); }
+  .btn-sun { background: var(--sun); }
   .stage:not(.hero):not(.final) > .copy:first-child { margin-top: 42vh; }
-  .hero .copy { background: none; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0; margin: 0; }
-  .results, .hobby-grid { grid-template-columns: 1fr; }
+
+  /* hero: gear in the top third, name and actions below it on a soft shade */
+  .hero { min-height: 100svh; padding-bottom: 2.5rem; }
+  .hero::before { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 28%, rgb(6 6 16 / .75) 55%, rgb(6 6 16 / .9)); pointer-events: none; }
+  .hero .copy { position: relative; background: none; padding: 0; margin: 0; }
+  .hero h1 { font-size: clamp(2.5rem, 11.5vw, 3.6rem); }
+  .hero .lede { margin-top: 1.1rem; font-size: 1.25rem; }
+  .hero .sub { font-size: .95rem; }
+  .hero .actions { flex-wrap: nowrap; margin-top: 1.6rem; gap: .5rem; }
+  .hero .actions .btn { flex: 1 1 0; min-width: 0; padding: .6rem .5rem; font-size: .9rem; }
+  .hero .actions .btn svg { display: none; }
+
+  .results, .hobby-grid, .pm, .dash { grid-template-columns: 1fr; }
   .hobby.guitar { grid-template-columns: 1fr; }
   .cards { flex-direction: column; align-items: stretch; gap: 1.25rem; }
   .card:nth-child(n) { transform: none; }
@@ -278,4 +313,5 @@ strong { color: var(--text); font-weight: 650; }
   .kit div { grid-template-columns: 1fr; gap: .2rem; }
   .hint { left: 1.25rem; bottom: 1.5rem; }
   .actions .btn { flex: 1 1 auto; justify-content: center; }
+  .final .foot { position: static; margin-top: 3rem; flex-direction: column; gap: .3rem; }
 }
