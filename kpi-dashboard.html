@@ -13,7 +13,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css?v=10">
-<link rel="stylesheet" href="css/case.css?v=3">
+<link rel="stylesheet" href="css/case.css?v=4">
 </head>
 <body class="case">
 <a class="skip" href="#main">Skip to the case study</a>
@@ -83,7 +83,7 @@
   <!-- model explorer -->
   <section class="case-sec" id="model-sec">
     <h2>The model, table by table</h2>
-    <p class="lead">This is the real structure: every table and relationship, exported from the model with DAX INFO functions. Click a table to see what it connects to. One shared date table filters both sites; the role-playing dates (CAM start, MFG start) are inactive relationships switched on with USERELATIONSHIP.</p>
+    <p class="lead">This is the real structure, exported from the model with DAX INFO functions, with every table renamed to a generic label. Click a table to see what it connects to. One shared date table filters both sites; the role-playing dates (CAM start, MFG start) are inactive relationships switched on with USERELATIONSHIP.</p>
     <div class="model" id="model">
       <div class="model-stats"></div>
       <div class="model-body">
@@ -144,7 +144,7 @@
   <!-- 7 · code -->
   <section class="case-sec" id="code">
     <h2>The monthly snapshot query</h2>
-    <p class="lead">An excerpt of the DAX that exports every KPI for the review. One row per KPI; the YTD columns apply the type rules above. Table and column names are simplified here.</p>
+    <p class="lead">An excerpt of the DAX that exports every KPI for the review. One row per KPI; the YTD columns apply the type rules above. Table and column names are generic here.</p>
     <div class="code-block">
       <button class="copy" type="button">Copy</button>
 <pre><code><span class="c">// MONTHLY KPI SNAPSHOT — run in Power BI DAX query view
@@ -161,22 +161,22 @@
     <span class="k">VAR</span> _MonthEnd   = <span class="f">EOMONTH</span> ( _MonthStart, 0 )
     <span class="k">VAR</span> _YearStart  = <span class="f">DATE</span> ( <span class="f">YEAR</span> ( _MonthStart ), 1, 1 )
     <span class="k">VAR</span> _NMonths    = <span class="f">MONTH</span> ( _MonthStart )
-    <span class="k">VAR</span> _M = <span class="f">FILTER</span> ( <span class="f">ALL</span> ( Dim_Date[Date] ), Dim_Date[Date] &gt;= _MonthStart &amp;&amp; Dim_Date[Date] &lt;= _MonthEnd )
-    <span class="k">VAR</span> _Y = <span class="f">FILTER</span> ( <span class="f">ALL</span> ( Dim_Date[Date] ), Dim_Date[Date] &gt;= _YearStart  &amp;&amp; Dim_Date[Date] &lt;= _MonthEnd )
+    <span class="k">VAR</span> _M = <span class="f">FILTER</span> ( <span class="f">ALL</span> ( 'Date'[Date] ), 'Date'[Date] &gt;= _MonthStart &amp;&amp; 'Date'[Date] &lt;= _MonthEnd )
+    <span class="k">VAR</span> _Y = <span class="f">FILTER</span> ( <span class="f">ALL</span> ( 'Date'[Date] ), 'Date'[Date] &gt;= _YearStart  &amp;&amp; 'Date'[Date] &lt;= _MonthEnd )
 
 <span class="k">EVALUATE</span>
 <span class="k">VAR</span> _Rows = <span class="f">UNION</span> (
     <span class="f">ROW</span> ( <span class="s">"Department"</span>, <span class="s">"Quality"</span>, <span class="s">"Site"</span>, <span class="s">"Site A"</span>, <span class="s">"KPI"</span>, <span class="s">"COPQ % of Revenue"</span>,
           <span class="s">"Unit"</span>, <span class="s">"%"</span>, <span class="s">"Type"</span>, <span class="s">"Rate"</span>, <span class="s">"Better"</span>, <span class="s">"Lower"</span>, <span class="s">"Target"</span>, <span class="f">BLANK</span> (),
-          <span class="s">"MonthValue"</span>, <span class="f">CALCULATE</span> ( <span class="f">DIVIDE</span> ( <span class="f">SUM</span> ( COPQ[COPQ] ), <span class="f">SUM</span> ( COPQ[Revenue] ) ), _M ),
-          <span class="s">"YTDValue"</span>,   <span class="f">CALCULATE</span> ( <span class="f">DIVIDE</span> ( <span class="f">SUM</span> ( COPQ[COPQ] ), <span class="f">SUM</span> ( COPQ[Revenue] ) ), _Y ) ),
+          <span class="s">"MonthValue"</span>, <span class="f">CALCULATE</span> ( <span class="f">DIVIDE</span> ( <span class="f">SUM</span> ( QualityCost[Cost] ), <span class="f">SUM</span> ( QualityCost[Revenue] ) ), _M ),
+          <span class="s">"YTDValue"</span>,   <span class="f">CALCULATE</span> ( <span class="f">DIVIDE</span> ( <span class="f">SUM</span> ( QualityCost[Cost] ), <span class="f">SUM</span> ( QualityCost[Revenue] ) ), _Y ) ),
     <span class="f">ROW</span> ( <span class="s">"Department"</span>, <span class="s">"Engineering"</span>, <span class="s">"Site"</span>, <span class="s">"Site A"</span>, <span class="s">"KPI"</span>, <span class="s">"Avg ECN Processing Time"</span>,
           <span class="s">"Unit"</span>, <span class="s">"days"</span>, <span class="s">"Type"</span>, <span class="s">"Rate"</span>, <span class="s">"Better"</span>, <span class="s">"Lower"</span>, <span class="s">"Target"</span>, <span class="f">BLANK</span> (),
-          <span class="c">// average per ECN, not per ECN line, so multi-line ECNs aren't over-weighted</span>
-          <span class="s">"MonthValue"</span>, <span class="f">CALCULATE</span> ( <span class="f">AVERAGEX</span> ( <span class="f">VALUES</span> ( ECN[ECN#] ), <span class="f">CALCULATE</span> ( <span class="f">MAX</span> ( ECN[Aging] ) ) ),
-                            ECN[Date Processed] &gt;= _MonthStart, ECN[Date Processed] &lt;= _MonthEnd ),
-          <span class="s">"YTDValue"</span>,   <span class="f">CALCULATE</span> ( <span class="f">AVERAGEX</span> ( <span class="f">VALUES</span> ( ECN[ECN#] ), <span class="f">CALCULATE</span> ( <span class="f">MAX</span> ( ECN[Aging] ) ) ),
-                            ECN[Date Processed] &gt;= _YearStart, ECN[Date Processed] &lt;= _MonthEnd ) ),
+          <span class="c">// average per change, not per line, so multi-line changes aren't over-weighted</span>
+          <span class="s">"MonthValue"</span>, <span class="f">CALCULATE</span> ( <span class="f">AVERAGEX</span> ( <span class="f">VALUES</span> ( EngChange[ChangeID] ), <span class="f">CALCULATE</span> ( <span class="f">MAX</span> ( EngChange[AgeDays] ) ) ),
+                            EngChange[ProcessedDate] &gt;= _MonthStart, EngChange[ProcessedDate] &lt;= _MonthEnd ),
+          <span class="s">"YTDValue"</span>,   <span class="f">CALCULATE</span> ( <span class="f">AVERAGEX</span> ( <span class="f">VALUES</span> ( EngChange[ChangeID] ), <span class="f">CALCULATE</span> ( <span class="f">MAX</span> ( EngChange[AgeDays] ) ) ),
+                            EngChange[ProcessedDate] &gt;= _YearStart, EngChange[ProcessedDate] &lt;= _MonthEnd ) ),
     <span class="c">// … about 110 more rows across 10 departments and both sites</span>
 )
 <span class="k">RETURN</span>
@@ -204,7 +204,7 @@
 </main>
 
 <script src="js/kpi-data.js?v=2" defer></script>
-<script src="js/kpi-model.js?v=1" defer></script>
-<script src="js/kpi.js?v=2" defer></script>
+<script src="js/kpi-model.js?v=2" defer></script>
+<script src="js/kpi.js?v=3" defer></script>
 </body>
 </html>

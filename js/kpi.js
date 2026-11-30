@@ -279,7 +279,8 @@
   var host = document.getElementById('model');
   if (!host || !window.KPI_MODEL) return;
   var NS = 'http://www.w3.org/2000/svg', MD = window.KPI_MODEL;
-  function nice(n) { return n.replace(/^Fremont_/, '').replace(/_/g, ' ').replace('Feild', 'Field').replace(/\s+/g, ' ').trim(); }
+  var byId = {}; MD.tables.forEach(function (t) { byId[t.id] = t; });
+  function nice(id) { return byId[id] ? byId[id].n : id; }
   function el(tag, a, p) { var e = document.createElementNS(NS, tag); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
   var SITE = { A: 'Site A · Epicor + trackers', B: 'Site B · E2', S: 'Shared', X: 'Both sites' };
 
@@ -289,11 +290,11 @@
   var S = MD.tables.filter(function (t) { return t.s === 'S' || t.s === 'X'; });
   var rowsA = Math.ceil(A.length / 2), H = Math.max(rowsA, Math.ceil(B.length / 2)) * rowH + 60;
   var pos = {};
-  function place(list, x0, x1, top) { list.forEach(function (t, i) { var col = i < Math.ceil(list.length / 2) ? 0 : 1, row = col ? i - Math.ceil(list.length / 2) : i; pos[t.n] = { x: col ? x1 : x0, y: top + row * rowH }; }); }
+  function place(list, x0, x1, top) { list.forEach(function (t, i) { var col = i < Math.ceil(list.length / 2) ? 0 : 1, row = col ? i - Math.ceil(list.length / 2) : i; pos[t.id] = { x: col ? x1 : x0, y: top + row * rowH }; }); }
   place(A, 8, 8 + nodeW + 14, 40);
   place(B, W - 8 - nodeW * 2 - 14, W - 8 - nodeW, 40);
   var midX = W / 2 - nodeW / 2, midTop = H / 2 - (S.length * 44) / 2;
-  S.forEach(function (t, i) { pos[t.n] = { x: midX, y: midTop + i * 44 }; });
+  S.forEach(function (t, i) { pos[t.id] = { x: midX, y: midTop + i * 44 }; });
 
   var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, class: 'viz model-svg', role: 'img', 'aria-label': 'Data model: ' + MD.tables.length + ' tables and ' + MD.rels.length + ' relationships' }, host.querySelector('.model-canvas'));
   [['Site A · Epicor + trackers', 8], ['Shared calendar', midX], ['Site B · E2', W - 8 - nodeW * 2 - 14]].forEach(function (h) {
@@ -312,16 +313,16 @@
   var deg = {}; MD.rels.forEach(function (r) { deg[r.f] = (deg[r.f] || 0) + 1; deg[r.t] = (deg[r.t] || 0) + 1; });
   var nodes = {};
   MD.tables.forEach(function (t) {
-    var p = pos[t.n], g = el('g', { class: 'node node-' + t.s + (deg[t.n] ? '' : ' lonely'), tabindex: 0, role: 'button', 'aria-label': nice(t.n) }, nodeLayer);
+    var p = pos[t.id], g = el('g', { class: 'node node-' + t.s + (deg[t.id] ? '' : ' lonely'), tabindex: 0, role: 'button', 'aria-label': t.n }, nodeLayer);
     el('rect', { x: p.x, y: p.y, width: nodeW, height: nodeH, rx: 5 }, g);
-    var tx = el('text', { x: p.x + 8, y: p.y + 15 }, g); tx.textContent = nice(t.n).length > 24 ? nice(t.n).slice(0, 23) + '…' : nice(t.n);
+    var tx = el('text', { x: p.x + 8, y: p.y + 15 }, g); tx.textContent = t.n.length > 24 ? t.n.slice(0, 23) + '…' : t.n;
     g.addEventListener('click', function () { select(t); });
     g.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); select(t); } });
-    g.addEventListener('pointerenter', function () { focus(t.n); });
+    g.addEventListener('pointerenter', function () { focus(t.id); });
     g.addEventListener('pointerleave', function () { focus(current); });
-    nodes[t.n] = g;
+    nodes[t.id] = g;
   });
-  var panel = host.querySelector('.model-panel'), current = 'Dim_Date';
+  var panel = host.querySelector('.model-panel'), current = 't18';
   function focus(name) {
     var linked = {}; linked[name] = 1;
     edges.forEach(function (e) {
@@ -332,18 +333,18 @@
     Object.keys(nodes).forEach(function (n) { nodes[n].classList.toggle('dim', !linked[n]); nodes[n].classList.toggle('sel', n === name); });
   }
   function select(t) {
-    current = t.n; focus(t.n);
-    var rs = MD.rels.filter(function (r) { return r.f === t.n || r.t === t.n; });
-    panel.innerHTML = '<p class="mp-site">' + SITE[t.s] + (t.h ? ' · hidden' : '') + '</p><h3>' + nice(t.n) + '</h3>' +
+    current = t.id; focus(t.id);
+    var rs = MD.rels.filter(function (r) { return r.f === t.id || r.t === t.id; });
+    panel.innerHTML = '<p class="mp-site">' + SITE[t.s] + (t.h ? ' · hidden' : '') + '</p><h3>' + t.n + '</h3>' +
       '<p class="mp-meta">' + t.src + ' · ' + t.c + ' columns · ' + rs.length + ' relationship' + (rs.length === 1 ? '' : 's') + '</p>' +
       (rs.length ? '<ul>' + rs.map(function (r) {
-        var other = r.f === t.n ? r.t : r.f, mine = r.f === t.n ? r.fc : r.tc, theirs = r.f === t.n ? r.tc : r.fc;
+        var other = r.f === t.id ? r.t : r.f, mine = r.f === t.id ? r.fc : r.tc, theirs = r.f === t.id ? r.tc : r.fc;
         return '<li><b>' + nice(other) + '</b><span>' + mine + ' → ' + theirs + ' · ' + r.card + (r.both ? ' · both directions' : '') + (r.inactive ? ' · <em>inactive, used with USERELATIONSHIP</em>' : '') + '</span></li>';
       }).join('') + '</ul>' : '<p class="mp-meta">Not related to any table: its measures filter dates inside DAX, so the shared date slicer doesn\'t reach it.</p>');
   }
-  select(MD.tables.filter(function (t) { return t.n === 'Dim_Date'; })[0]);
+  select(byId.t18);
 
-  var lonely = MD.tables.filter(function (t) { return !deg[t.n]; }).length;
+  var lonely = MD.tables.filter(function (t) { return !deg[t.id]; }).length;
   var inactive = MD.rels.filter(function (r) { return r.inactive; }).length, both = MD.rels.filter(function (r) { return r.both; }).length;
   host.querySelector('.model-stats').innerHTML = '<span><b>' + MD.tables.length + '</b> tables</span><span><b>' + MD.rels.length + '</b> relationships listed</span><span><b>' + inactive + '</b> inactive (USERELATIONSHIP)</span><span><b>' + both + '</b> bidirectional</span><span><b>' + lonely + '</b> filtered in DAX</span>';
 })();
