@@ -27,7 +27,7 @@
   --text-3: rgb(255 246 232 / .64);
   --line: rgb(255 246 232 / .22);
   --sun: #ffc857;              /* the one accent: the sun moving through the day */
-  --panel: rgb(10 10 30 / .4);
+  --panel: rgb(12 12 28 / .78);
 
   --sans: "Archivo", ui-sans-serif, system-ui, sans-serif;
   --mono: "Martian Mono", ui-monospace, Menlo, monospace;
@@ -94,7 +94,7 @@ main { position: relative; z-index: 1; }
   padding: clamp(5rem, 10vh, 8rem) var(--gutter);
 }
 .copy { max-width: 34rem; }
-.copy.wide { max-width: 46rem; padding: 2rem 2.2rem 2.2rem; border-radius: 22px; background: rgb(10 10 26 / .72); border: 1px solid var(--line); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.copy.wide { max-width: 46rem; padding: 2rem 2.2rem 2.2rem; border-radius: 22px; background: rgb(10 10 26 / .84); border: 1px solid var(--line);  }
 .copy.center { max-width: 50rem; margin: 0 auto; text-align: center; }
 
 h1, h2, h3 { margin: 0; text-wrap: balance; }
@@ -124,8 +124,7 @@ strong { color: var(--text); font-weight: 650; }
   min-height: 48px; padding: .7rem 1.25rem;
   border-radius: 999px;
   border: 1.5px solid var(--line);
-  background: rgb(255 246 232 / .08);
-  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  background: rgb(16 16 34 / .62); 
   color: var(--text); font: inherit; font-weight: 650; font-size: .98rem; text-decoration: none;
   transition: transform .35s var(--ease), background-color .25s, border-color .25s, color .25s;
   cursor: pointer;
@@ -135,7 +134,7 @@ strong { color: var(--text); font-weight: 650; }
 .btn:active { transform: translateY(0); }
 .btn-sun { background: var(--sun); border-color: var(--sun); color: #1a1230; }
 .btn-sun:hover { background: #ffd57a; border-color: #ffd57a; color: #1a1230; }
-.btn-ghost { background: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.btn-ghost { background: transparent;  }
 .btn-small { min-height: 42px; padding: .45rem 1rem; font-size: .9rem; }
 
 .hint { position: absolute; left: var(--gutter); bottom: 2rem; margin: 0; display: flex; align-items: center; gap: .6rem; font-family: var(--mono); font-size: .75rem; color: var(--text-3); }
@@ -149,9 +148,8 @@ strong { color: var(--text); font-weight: 650; }
   padding: 1.4rem 1.5rem 1.5rem;
   border-radius: 18px;
   background: var(--panel);
-  border: 1px solid var(--line);
-  -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2);
-  transition: transform .5s var(--ease), border-color .3s, opacity .9s var(--ease), filter .9s var(--ease);
+  border: 1px solid var(--line); 
+  transition: transform .5s var(--ease), border-color .3s, opacity .8s var(--ease);
 }
 .result:hover { transform: translateY(-4px); border-color: rgb(255 200 87 / .6); }
 .result .tag { margin: 0; font-family: var(--mono); font-size: .75rem; color: var(--sun); }
@@ -207,7 +205,7 @@ strong { color: var(--text); font-weight: 650; }
   margin: 0; flex: 1 1 0; position: relative;
   border-radius: 16px; overflow: hidden;
   box-shadow: 0 30px 60px -20px rgb(0 0 0 / .6);
-  transition: transform .6s var(--ease), opacity .9s var(--ease), filter .9s var(--ease);
+  transition: transform .6s var(--ease), opacity .8s var(--ease);
   will-change: transform;
 }
 .card:nth-child(1) { transform: rotate(-5deg) translateY(14px); }
@@ -235,7 +233,7 @@ strong { color: var(--text); font-weight: 650; }
 
 /* ---------- Hobbies ---------- */
 .hobby-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; max-width: 52rem; width: 100%; }
-.hobby { padding: 1.4rem 1.5rem; border-radius: 18px; background: var(--panel); border: 1px solid var(--line); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.hobby { padding: 1.4rem 1.5rem; border-radius: 18px; background: var(--panel); border: 1px solid var(--line);  }
 .hobby p { margin: .6rem 0 0; color: var(--text-2); font-size: .98rem; }
 .hobby.guitar { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 1.5rem; align-items: center; }
 .hobby-photo { display: block; width: 100%; height: auto; border-radius: 12px; }
@@ -276,18 +274,18 @@ strong { color: var(--text); font-weight: 650; }
 .foot { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 1.5rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; font-family: var(--mono); font-size: .75rem; color: var(--text-3); }
 
 /* ---------- Entrances (only when JS runs; content is visible otherwise) ---------- */
-.js .reveal:not(.is-in) { opacity: 0; transform: translateY(28px); filter: blur(6px); }
-.reveal { transition: opacity .9s var(--ease), transform .9s var(--ease), filter .9s var(--ease); }
-@media (prefers-reduced-motion: reduce) { .js .reveal:not(.is-in) { opacity: 1; transform: none; filter: none; } }
+.js .reveal:not(.is-in) { opacity: 0; transform: translateY(28px); }
+.reveal { transition: opacity .8s var(--ease), transform .8s var(--ease); }
+@media (prefers-reduced-motion: reduce) { .js .reveal:not(.is-in) { opacity: 1; transform: none; } }
 
 /* ---------- Narrow screens: the 3D sits behind the words ---------- */
 @media (max-width: 900px) {
   .stage { padding: 6rem 1.25rem 4rem; align-items: flex-end; }
   .copy, .copy.wide { max-width: none; border: 0; }
   /* no backdrop blur on phones: blurring over a live 3D canvas is what makes iOS scrolling stutter */
-  .copy:not(.center), .result, .hobby { background: rgb(10 10 26 / .8); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  .copy:not(.center), .result, .hobby { background: rgb(10 10 26 / .8);  }
   .copy:not(.center) { padding: 1.4rem 1.3rem 1.6rem; margin: 0 -.3rem; border-radius: 20px; }
-  .btn { -webkit-backdrop-filter: none; backdrop-filter: none; background: rgb(10 10 26 / .6); }
+  .btn {  background: rgb(10 10 26 / .6); }
   .btn-sun { background: var(--sun); }
   .stage:not(.hero):not(.final) > .copy:first-child { margin-top: 42vh; }
 

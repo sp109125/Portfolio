@@ -380,13 +380,14 @@ let sunsetT = 0; // 0 sunset, 1 night
   }
   let lastKey = -1;
   function refreshSky(force) {
-    const key = Math.round(sunsetT * 40);
+    // The sky cube (what the water reflects) follows the sun in 16 steps; the lighting
+    // environment is built once and dimmed, because rebuilding it per step stalls the frame.
+    const key = Math.round(sunsetT * 16);
     if (!force && key === lastKey) return;
     lastKey = key;
     cubeCam.update(renderer, skyScene);
-    if (envRT) envRT.dispose();
-    envRT = pmrem.fromCubemap(cubeRT.texture);
-    scene.environment = envRT.texture;
+    if (!envRT) { envRT = pmrem.fromCubemap(cubeRT.texture); scene.environment = envRT.texture; }
+    scene.environmentIntensity = 1 - 0.85 * sunsetT;
   }
 
   // beach catamaran (about 5 m, like the one in the sailing photo), sail in its blue, green and yellow
@@ -618,11 +619,16 @@ function ensure(i) {
   const s = SETS[i];
   if (!s || s.loaded || loading.has(i)) return;
   loading.add(i);
-  s.load().then(() => { s.loaded = true; }).catch(err => { console.warn('set', i, err); s.loaded = true; });
+  s.load().then(() => prewarm(s)).then(() => { s.loaded = true; }).catch(err => { console.warn('set', i, err); s.loaded = true; });
+}
+const warmRT = new THREE.WebGLRenderTarget(64, 64, { type: THREE.HalfFloatType });
+function prewarm(s) {
+  const done = () => { placeCamera(s, 0, false); renderer.setRenderTarget(warmRT); renderer.render(s.scene, s.camera); renderer.setRenderTarget(null); };
+  return (renderer.compileAsync ? renderer.compileAsync(s.scene, s.camera) : Promise.resolve()).then(done, done);
 }
 ensure(stageToSet(Math.round(stageF)));
 let warm = 0;
-(function warmUp() { if (warm < SETS.length) { const i = warm++; setTimeout(() => { ensure(i); warmUp(); }, 900); } })();
+(function warmUp() { if (warm < SETS.length) { const i = warm++; setTimeout(() => { ensure(i); warmUp(); }, 600); } })();
 
 // =====================================================================
 // Loop
@@ -640,11 +646,24 @@ function renderSet(i, rt, dt, t, active) {
   return s.exposure;
 }
 
+const maxPR = renderer.getPixelRatio(), minPR = Math.min(maxPR, 0.85);
+let frameAvg = 16, sinceScale = 0;
+function adapt(rawDt) {
+  frameAvg += (rawDt * 1000 - frameAvg) * 0.05;
+  sinceScale += rawDt;
+  if (sinceScale < 2) return;                       // re-scale at most every 2 s (resizing targets has a cost)
+  const pr = renderer.getPixelRatio();
+  let next = pr;
+  if (frameAvg > 24 && pr > minPR) next = Math.max(minPR, pr - 0.2);
+  else if (frameAvg < 13 && pr < maxPR) next = Math.min(maxPR, pr + 0.1);
+  if (next !== pr) { renderer.setPixelRatio(next); lastW = 0; resize(); sinceScale = 0; }
+}
 function loop() {
   if (!running) return;
   timer.update();
-  const dt = Math.min(0.05, timer.getDelta()), t = timer.getElapsed();
-  stageF += (stageTarget - stageF) * (reduce ? 1 : Math.min(1, dt * 3.5));
+  const rawDt = timer.getDelta(), dt = Math.min(0.05, rawDt), t = timer.getElapsed();
+  if (!document.hidden && rawDt < 0.5) adapt(rawDt);
+  stageF += (stageTarget - stageF) * (reduce ? 1 : Math.min(1, dt * 5));
   sunsetT = THREE.MathUtils.clamp(stageF - 4, 0, 1);
   const f = Math.min(stageF, 4);
   const a = Math.floor(f), b = Math.min(4, a + 1), k = smooth((f - a - 0.15) / 0.7);
