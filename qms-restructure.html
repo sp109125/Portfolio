@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QMS Restructure · Prashanth Kathiresan</title>
+<meta name="description" content="Case study: restructuring two sites' quality management systems around ISO 9001:2015 and aligning them into one company standard, with 255 procedures reviewed, 330 gaps logged, 706 files mapped and two data-driven QMS portals.">
+<meta name="theme-color" content="#0f1124">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Two sites, one ISO 9001 QMS · case study">
+<meta property="og:description" content="255 procedures reviewed, 330 gaps logged, 706 files mapped, two portals, and one company standard.">
+<meta property="og:image" content="https://sp109125.github.io/Portfolio/images/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=12">
+<link rel="stylesheet" href="css/case.css?v=7">
+</head>
+<body class="case">
+<a class="skip" href="#main">Skip to the case study</a>
+
+<header class="case-top">
+  <a class="back" href="./#work">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Portfolio</a>
+  <nav aria-label="On this page">
+    <a href="#problem">Problem</a><a href="#method">Method</a><a href="#map">Process map</a><a href="#gaps">Gaps</a><a href="#files">Files</a><a href="#portal">Portal</a><a href="#align">Two sites</a><a href="#lessons">Lessons</a>
+  </nav>
+</header>
+
+<main id="main">
+
+  <section class="case-hero">
+    <p class="tagline">Case study · Quality systems</p>
+    <h1>Two sites, one ISO 9001 quality system</h1>
+    <p class="intro">As project lead, I restructured the quality management system at both of our sites so every process, procedure and file traces to an ISO 9001:2015 clause. I built a searchable portal for each site, then aligned the two into one company standard.</p>
+    <ul class="scale" aria-label="Project scale, both sites">
+      <li><b>255</b><span>procedures reviewed</span></li>
+      <li><b>330</b><span>gaps logged and ranked</span></li>
+      <li><b>706</b><span>files mapped, none lost</span></li>
+      <li><b>2</b><span>QMS portals built</span></li>
+      <li><b>38</b><span>cross-site transfers</span></li>
+      <li><b>59</b><span>harmonization requests</span></li>
+    </ul>
+  </section>
+
+  <section class="case-sec" id="problem">
+    <h2>Where it started</h2>
+    <div class="before-after">
+      <article><h3>Process flows</h3><p>Organized by department names, not ISO processes. Sequence and interaction (clause 4.4) weren't clear, one drawing mixed both sites, and one site's flow showed processes it doesn't even run.</p></article>
+      <article><h3>Procedures</h3><p>Never checked as a set against ISO 9001. Missing or invalid dates, undefined roles, no record requirements, and some documents copied from the other site still named its systems and roles.</p></article>
+      <article><h3>Documents</h3><p>Hundreds of files in folders by type, with no link to the process or clause they support. Some names broke the numbering convention or contained characters that break links.</p></article>
+      <article><h3>Portals</h3><p>Each site had one basic page of folder links. You had to know where a file lived to find it, and an auditor couldn't easily see which document covers which requirement.</p></article>
+    </div>
+  </section>
+
+  <section class="case-sec" id="method">
+    <h2>The method: phases, gates and written rules</h2>
+    <p class="lead">Each phase needed approval before the next began, and big phases ran in batches. Every batch ended with a hand-off workbook, a summary report and a count of done, flagged and total, so nothing was lost between sessions.</p>
+    <ol class="flow">
+      <li><b>Process structure</b><span>ISO-named processes with sequence, inputs, outputs, owners and decision points.</span><em class="gate">Both sites</em></li>
+      <li><b>Procedure review</b><span>Every procedure checked clause by clause: Met, Partial or Missing, with a risk and an action.</span><em class="gate">Both sites</em></li>
+      <li><b>Document mapping</b><span>Every file linked to a process and clause, or flagged with the reason.</span><em class="gate">Both sites</em></li>
+      <li><b>QMS portal</b><span>A data-driven portal per site, tested on a prototype copy of the share.</span><em class="gate">B approved · A in testing</em></li>
+      <li><b>Cross-site alignment</b><span>Compare the two systems and propose one company standard.</span><em class="gate gate-open">Approval pending</em></li>
+    </ol>
+    <div class="rules">
+      <h3>Rules I set before starting</h3>
+      <ul class="ticks">
+        <li><b>Same activity</b> at both sites gets the same process name, header and clause.</li>
+        <li><b>Site-only</b> activities get their own header, marked and explained, instead of being hidden.</li>
+        <li><b>Written only:</b> an unconfirmed practice is "practice not documented", the same standard an auditor uses.</li>
+        <li><b>Never invent a file:</b> the share's inventory export is the master list; every file is mapped or flagged.</li>
+        <li><b>Look, don't touch:</b> no renames or edits to live documents during the assessment.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="case-sec" id="map">
+    <h2>The process structures</h2>
+    <p class="lead">ISO process names, each mapped to its clauses, with clauses 4–6 (context, leadership, planning) as the frame. Pick a site, then a process.</p>
+    <div class="site-toggle" role="tablist" aria-label="Site">
+      <button role="tab" aria-selected="true" data-site="A">Site A · 17 processes</button>
+      <button role="tab" aria-selected="false" data-site="B">Site B · 14 processes</button>
+    </div>
+    <div class="pmap" id="pmap">
+      <div class="pmap-frame">
+        <p class="pmap-frame-label">Context · Leadership · Planning <small>clauses 4–6</small></p>
+        <div class="pmap-groups"></div>
+      </div>
+      <aside class="pmap-detail" aria-live="polite"></aside>
+    </div>
+    <p class="fine">Every old process was accounted for in a side-by-side comparison (kept, renamed, merged, split, moved, new or removed, with a reason), so nothing in the old flow was lost.</p>
+    <div class="arrows">
+      <div><b>31</b><span>arrows on Site B's map, each traced to a written document and section</span></div>
+      <div><b>10</b><span>old arrows removed or corrected because no document supported them</span></div>
+      <div><b>26</b><span>decision points on Site A's map, like where an inspection reject goes</span></div>
+    </div>
+  </section>
+
+  <section class="case-sec" id="gaps">
+    <h2>Gap analysis, site by site</h2>
+    <p class="lead">Gaps were judged only from what the documents say, and every gap was ranked High, Medium or Low so revision work starts with what an auditor would find first.</p>
+    <div class="compare-wrap">
+      <table class="compare">
+        <thead><tr><th scope="col"></th><th scope="col">Site A</th><th scope="col">Site B</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Processes in the new structure</th><td>17</td><td>14</td></tr>
+          <tr><th scope="row">Procedures, policies and manuals reviewed</th><td>125</td><td>130</td></tr>
+          <tr><th scope="row">Gaps in the register</th><td>156</td><td>174</td></tr>
+          <tr><th scope="row">High-risk gaps</th><td>14</td><td>31</td></tr>
+          <tr><th scope="row">Overlaps or conflicts between procedures</th><td>20</td><td>—</td></tr>
+          <tr><th scope="row">Cross-process themes</th><td>—</td><td>15</td></tr>
+          <tr><th scope="row">Open items and decisions logged</th><td>35</td><td>~180</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="gap-grid">
+      <div class="vcard">
+        <h4>Site A · 156 gaps by risk</h4>
+        <div class="stackbar" role="img" aria-label="156 gaps: 14 high, 88 medium, 54 low risk"><span style="flex:14" class="r-high"></span><span style="flex:88" class="r-med"></span><span style="flex:54" class="r-low"></span></div>
+        <ul class="stack-legend"><li><i class="r-high"></i>High <b>14</b></li><li><i class="r-med"></i>Medium <b>88</b></li><li><i class="r-low"></i>Low <b>54</b></li></ul>
+      </div>
+      <div class="vcard">
+        <h4>Site B · 496 clause checks</h4>
+        <div class="stackbar" role="img" aria-label="Clause checks: 108 met, 300 partial, 88 missing"><span style="flex:108" class="c-met"></span><span style="flex:300" class="c-part"></span><span style="flex:88" class="c-miss"></span></div>
+        <ul class="stack-legend"><li><i class="c-met"></i>Met <b>108</b> · 22%</li><li><i class="c-part"></i>Partial <b>300</b> · 60%</li><li><i class="c-miss"></i>Missing <b>88</b> · 18%</li></ul>
+      </div>
+    </div>
+
+    <h3 class="sub-h">Fix once, close many</h3>
+    <p class="lead">Site B's 174 gaps grouped into 15 themes that repeat across processes. Fixing the theme closes every gap it covers. Some examples:</p>
+    <div class="themes">
+      <article><span class="clause">8.7</span><h4>No fail path outside corrective action</h4><p>One standard route, hold and tag → NCR → disposition, added to the procedure template and every process flow.</p></article>
+      <article><span class="clause">8.6</span><h4>Release authority split across documents</h4><p>One owner procedure for product release; the rest cite it.</p></article>
+      <article><span class="clause">7.5.3.2</span><h4>Record location and retention undefined</h4><p>One record table: record, system, owner, retention and protection.</p></article>
+      <article><span class="clause">7.5.2</span><h4>Same rule, two different texts</h4><p>One owner document per rule; the other cites it or is retired.</p></article>
+      <article><span class="clause">7.1.5</span><h4>Gauges not tied to calibration</h4><p>The calibration procedure lists every gauge type and requires a product-impact check.</p></article>
+      <article><span class="clause">8.4</span><h4>No single approved supplier list</h4><p>One list, including outsourced machining, the calibration lab and the IT provider.</p></article>
+    </div>
+  </section>
+
+  <section class="case-sec" id="files">
+    <h2>Every file, accounted for</h2>
+    <p class="lead">Each file name was decoded with the company numbering convention, <code>[Department]-[Type]-[Number]</code>, and linked to a process, clause, department and parent procedure. Sign-off sheets with formula-based counts make the workbooks check themselves.</p>
+    <div class="files-pair">
+      <div class="files">
+        <p class="files-site">Site A</p>
+        <div class="files-total"><b>326</b><span>files mapped</span></div>
+        <div class="files-split"><div style="flex:240"><b>240</b><span>QMS documents</span></div><div style="flex:86" class="sds"><b>86</b><span>safety data sheets</span></div></div>
+        <ul class="ticks"><li><b>46</b> forms no procedure references</li><li><b>29</b> files to rename, 8 because they break links</li><li><b>43</b> low-confidence rows sent to owners</li></ul>
+      </div>
+      <div class="files">
+        <p class="files-site">Site B</p>
+        <div class="files-total"><b>380</b><span>files mapped, 0 invented, 0 duplicates</span></div>
+        <div class="files-split"><div style="flex:217"><b>217</b><span>QMS documents</span></div><div style="flex:163" class="sds"><b>163</b><span>safety data sheets</span></div></div>
+        <ul class="ticks"><li><b>107</b> files flagged: naming, code mismatch, unreferenced, special characters</li><li><b>52</b> documents with the same number and revision as the other site</li><li><b>30</b> forms no procedure references</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="case-sec" id="portal">
+    <h2>A portal people want to use</h2>
+    <p class="lead">Each site's six-folder page became a portal built from the approved mapping. Updating the QMS means editing data, not layout, and both portals share one design.</p>
+    <div class="portal">
+      <div class="portal-mock" aria-hidden="true">
+        <div class="pm-side"><b>QMS</b><span class="on">Process map</span><span>Search</span><span>By department</span><span>By type</span><span>Safety data sheets</span></div>
+        <div class="pm-main">
+          <div class="pm-search">Search documents by name, number, department or type</div>
+          <div class="pm-iso">
+            <span style="--x:0;--y:0">Requirements</span><span style="--x:1;--y:0">Planning</span><span style="--x:2;--y:0">Design</span>
+            <span style="--x:0;--y:1">Purchasing</span><span style="--x:1;--y:1" class="hot">Production</span><span style="--x:2;--y:1">Release</span>
+            <span style="--x:0;--y:2">Delivery</span><span style="--x:1;--y:2">Post-delivery</span><span style="--x:2;--y:2">Nonconformity</span>
+          </div>
+          <p class="pm-note">A sketch of the layout, not a screenshot.</p>
+        </div>
+      </div>
+      <ul class="feats">
+        <li><b>2.5D isometric process map</b> on the home page, with a flat toggle; every process is clickable</li>
+        <li><b>Process pages</b> with clause, purpose, owner, flow and procedures</li>
+        <li><b>Direct links to every file</b>, plus search, browse by department or type, and a safety data sheet library</li>
+        <li><b>One self-contained HTML file</b> with no outside dependencies, working straight from a network share</li>
+        <li><b>One switch to go live:</b> a single base-path setting, with every link built and encoded in code. When IT moved a server mid-project, only that line changed</li>
+        <li><b>Tested with real file names:</b> at Site B, 8 of 8 link tests passed in Edge and Chrome with the four special characters found in file names (&amp;, #, comma, apostrophe)</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="case-sec" id="align">
+    <h2>Two systems into one company standard</h2>
+    <p class="lead">With both sites mapped, I compared them header by header and document by document, and proposed changes in both directions. Nothing at the other site was edited; its owner got a separate list of requests.</p>
+    <div class="align">
+      <div class="align-flow">
+        <div class="side"><b>Site B</b><span>14 processes</span></div>
+        <div class="mid">
+          <p><b>20</b> good practices Site B → Site A</p>
+          <p><b>18</b> good practices Site A → Site B</p>
+        </div>
+        <div class="side"><b>Site A</b><span>17 processes</span></div>
+      </div>
+      <ul class="ticks">
+        <li><b>59</b> process and sub-process headers compared: both sites, or one site only</li>
+        <li><b>21</b> document pairs with the same text under two numbers</li>
+        <li><b>4</b> documents where each site uses a revision the other has replaced, a likely audit finding</li>
+        <li><b>59</b> harmonization requests: numbering 25, clause alignment 12, document type 7, names 7, structure 7, portal 1</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="case-sec" id="lessons">
+    <h2>What I'd tell the next person</h2>
+    <div class="fixes">
+      <article><h3>Write the rules first</h3><p>A clear numbering convention and grouping rules made over 700 files mappable with few arguments.</p></article>
+      <article><h3>Approval gates save rework</h3><p>Fixing the structure before reviewing procedures meant each gap landed on the right process the first time.</p></article>
+      <article><h3>Separate written from practiced</h3><p>Many gaps were practices that work but aren't documented, the most common kind of audit finding.</p></article>
+      <article><h3>Plan for infrastructure change</h3><p>Keeping the server path in one setting turned an unplanned server move into a one-line fix.</p></article>
+      <article><h3>Design matters for adoption</h3><p>The first portal was correct but looked dated, so I redesigned it. People have to want to use it.</p></article>
+      <article><h3>AI as an assistant, with rules</h3><p>I used Claude to read documents, fill trackers and generate the portal code and reports, inside a project I designed: I set the rules, phases and gates, reviewed every batch and made every decision.</p></article>
+    </div>
+  </section>
+
+  <section class="case-sec case-end">
+    <h2>Tools</h2>
+    <p class="tools">ISO 9001:2015 · process approach (4.4) · gap analysis and risk ranking · document control (7.5) · Excel trackers with formula checks · CSV → Excel → JSON · HTML/CSS/JavaScript · isometric SVG · Claude</p>
+    <div class="actions">
+      <a class="btn btn-sun" href="./#work">Back to the portfolio</a>
+      <a class="btn" href="kpi-dashboard.html">KPI dashboard case study</a>
+    </div>
+  </section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  // the approved process structures: [ISO process name, clauses, note from the project]
+  var SITES = {
+    A: [
+      { g: 'Management', c: 'clauses 9–10', p: [['Management Review', '9.3'], ['Internal Audit', '9.2'], ['Nonconformity, Corrective Action & Continual Improvement', '8.7 · 9.1.2 · 10']] },
+      { g: 'Support', c: 'clause 7', p: [['People, Competence & Awareness', '7.1.2 · 7.2 · 7.3 · 7.1.4', 'Safety items are mapped here, since the system is certified to ISO 9001 only.'], ['Monitoring & Measuring Resources', '7.1.5'], ['Infrastructure', '7.1.3'], ['Documented Information', '7.5']] },
+      { g: 'Operation', c: 'clause 8 · main flow', flow: true, p: [['Requirements · Molds', '8.2', 'Two requirement paths: one for molds, one for new machine lines.'], ['Requirements · New Machine Line', '8.2', 'Two requirement paths: one for molds, one for new machine lines.'], ['Design & Development', '8.3'], ['Operational Planning & Control', '8.1'], ['External Providers', '8.4', 'Inspection rejects route to both nonconformity and supplier control.'], ['Machining & Die Making', '8.5.1'], ['Machine Assembly', '8.5.1 · 8.6'], ['Release of Products', '8.6'], ['Preservation, Handling & Delivery', '8.5.4'], ['Post-Delivery Activities', '8.5.5']] }
+    ],
+    B: [
+      { g: 'Management', c: 'clauses 9–10', p: [['F1 · Management Review', '9.3 (4, 5, 6)'], ['F2 · Internal Audit', '9.2'], ['F3 · Nonconformity, Corrective Action & Continual Improvement', '8.7 · 9.1.2 · 10']] },
+      { g: 'Operation', c: 'clause 8 · main flow', flow: true, p: [['F4 · Requirements · Molds', '8.2'], ['F5 · Operational Planning & Control', '8.1', 'New: the old flow had no planning process.'], ['F6 · Design & Development', '8.3 · 8.5.6'], ['F7 · External Providers', '8.4'], ['F8 · Machining & Die Making', '8.5.1', 'Coating and refurbishment moved in as sub-processes.'], ['F9 · Release of Products', '8.6'], ['F10 · Preservation, Handling & Delivery', '8.5.4']] },
+      { g: 'Support', c: 'clause 7', p: [['F11 · People, Competence & Awareness', '7.1.2 · 7.2 · 7.3 · 7.1.4'], ['F12 · Monitoring & Measuring Resources', '7.1.5'], ['F13 · Infrastructure', '7.1.3', 'Maintenance and IT merged under one process.'], ['F14 · Documented Information', '7.5']] }
+    ]
+  };
+  var groups = document.querySelector('.pmap-groups'), detail = document.querySelector('.pmap-detail'), btns = [];
+  function show(p, g, b, site) {
+    btns.forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+    detail.innerHTML = '<p class="mp-site">Site ' + site + ' · ' + g.g + ' · ' + g.c + '</p><h3>' + p[0] + '</h3><p class="clauses">ISO 9001 ' + p[1] + '</p>' + (p[2] ? '<p>' + p[2] + '</p>' : '');
+  }
+  function draw(site) {
+    groups.innerHTML = ''; btns = []; var first = null;
+    SITES[site].forEach(function (g) {
+      var col = document.createElement('div'); col.className = 'pmap-group' + (g.flow ? ' is-flow' : '');
+      col.innerHTML = '<h4>' + g.g + ' <small>' + g.c + '</small></h4>';
+      var list = document.createElement(g.flow ? 'ol' : 'ul');
+      g.p.forEach(function (p) {
+        var li = document.createElement('li'), b = document.createElement('button');
+        b.type = 'button'; b.innerHTML = p[0] + '<small>' + p[1] + '</small>';
+        b.addEventListener('click', function () { show(p, g, b, site); });
+        btns.push(b); li.appendChild(b); list.appendChild(li);
+        if (g.flow && !first) first = [p, g, b];
+      });
+      col.appendChild(list); groups.appendChild(col);
+    });
+    show(first[0], first[1], first[2], site);
+  }
+  document.querySelectorAll('.site-toggle button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('.site-toggle button').forEach(function (x) { x.setAttribute('aria-selected', x === b); });
+      draw(b.dataset.site);
+    });
+  });
+  draw('A');
+})();
+</script>
+</body>
+</html>
