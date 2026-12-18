@@ -234,34 +234,24 @@ S2.shift = 0.22;
   const num = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.225), new THREE.MeshPhysicalMaterial({ map: tex, roughness: 0.45, clearcoat: 0.6 }));
   num.position.set(0, 0.62, 0.975); num.rotation.x = -0.2; car.add(num);
 
-  function tyre(R = 0.29, W = 0.2) {
-    const g = new THREE.Group();
-    const prof = [];
-    for (let i = 0; i <= 16; i++) { const a = -Math.PI / 2 + (i / 16) * Math.PI; prof.push(new THREE.Vector2(R - 0.07 + Math.cos(a) * 0.07, Math.sin(a) * W / 2)); }
-    const carcass = new THREE.Mesh(new THREE.LatheGeometry(prof, 64), rubber); carcass.rotation.z = Math.PI / 2; g.add(carcass);
-    const lugs = new THREE.InstancedMesh(new THREE.BoxGeometry(0.04, 0.016, 0.035), rubber, 44);
-    const d = new THREE.Object3D();
-    for (let i = 0; i < 44; i++) {
-      const a = (i / 22) * Math.PI * 2 + (i % 2) * 0.14, side = (i % 2 ? 1 : -1) * W * 0.24;
-      d.position.set(side, Math.cos(a) * (R + 0.004), Math.sin(a) * (R + 0.004));
-      d.rotation.set(-a, 0, 0); d.updateMatrix(); lugs.setMatrixAt(i, d.matrix);
-    }
-    g.add(lugs);
-    const rim = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.17, W * 0.82, 40), new THREE.MeshPhysicalMaterial({ color: '#1a1a1c', metalness: 0.5, roughness: 0.55 })); rim.rotation.z = Math.PI / 2; g.add(rim);
-    const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, W * 0.9, 24), rubber); hub.rotation.z = Math.PI / 2; g.add(hub);
-    return g;
-  }
+  // The wheels are Blender models (assets/models/baja-tyre.glb, baja-rim.glb), filled in by S2.load: a 23x8-12 knobby
+  // with alternating long and short chevron lugs on a 12" aluminium wheel with four windows, 4/110 studs and lug nuts.
+  // The wheel's centre disc sits on the +x face, so left wheels are mirrored to put it outboard.
+  function tyre(side) { const g = new THREE.Group(); g.scale.x = side; return g; }
   function coil(len, r = 0.035, turns = 7) {
     const pts = []; for (let i = 0; i <= turns * 24; i++) { const t = i / (turns * 24); pts.push(new THREE.Vector3(Math.cos(t * turns * Math.PI * 2) * r, t * len, Math.sin(t * turns * Math.PI * 2) * r)); }
     return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), turns * 24, 0.006, 8);
   }
+  const corners = [];
   // [hub x, hub z, lower-arm pivot on the frame, upper-arm pivot, shock top]; lower arms have a second leg 0.2 m inboard along z
   [[-0.66, 0.72, [-0.17, 0.3, 0.8], [-0.17, 0.55, 0.72], [-0.17, 0.98, 0.7]], [0.66, 0.72, [0.17, 0.3, 0.8], [0.17, 0.55, 0.72], [0.17, 0.98, 0.7]],
    [-0.64, -0.78, [-0.09, 0.29, -0.78], [-0.11, 0.53, -0.78], [-0.37, 0.72, -0.7]], [0.64, -0.78, [0.09, 0.29, -0.78], [0.11, 0.53, -0.78], [0.37, 0.72, -0.7]]].forEach(([x, z, lo, up, st]) => {
-    const w = tyre(); w.position.set(x, 0.29, z); car.add(w);
-    const hubIn = [x * 0.82, 0.29, z];
-    tube(lo, hubIn, 0.011, silver); tube([lo[0], lo[1], lo[2] + (z > 0 ? -0.2 : 0.2)], hubIn, 0.011, silver);
-    tube(up, [x * 0.78, 0.4, z], 0.011, silver);
+    const sd = Math.sign(x), w = tyre(sd); w.position.set(x, 0.29, z); car.add(w);
+    corners.push({ x, z, sd, w });
+    // arms end at the knuckle's ball-joint holes, 0.08 m inboard of the wheel centre and ±0.1 m from the axle
+    const kx = x - sd * 0.08, lowIn = [kx, 0.2, z];
+    tube(lo, lowIn, 0.011, silver); tube([lo[0], lo[1], lo[2] + (z > 0 ? -0.2 : 0.2)], lowIn, 0.011, silver);
+    tube(up, [kx, 0.39, z], 0.011, silver);
     const top = new THREE.Vector3(...st), bot = new THREE.Vector3(x * 0.72, 0.36, z);
     const len = top.distanceTo(bot);
     const shock = new THREE.Group();
@@ -283,14 +273,46 @@ S2.shift = 0.22;
   const catcher = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), new THREE.ShadowMaterial({ opacity: 0.6 }));
   catcher.rotation.x = -Math.PI / 2; catcher.position.y = 0.002; catcher.receiveShadow = true; scene.add(catcher);
   S2.update = (dt, t) => { car.position.y = reduce ? 0 : Math.sin(t * 2.2) * 0.003; };
+  // ambient occlusion baked in Blender (Cycles, 0.12 m reach) onto each model's own UVs; glTF UVs are not flipped
+  const loadAO = url => texLoader.loadAsync(url).then(t => { t.flipY = false; t.anisotropy = 4; return t; });
   S2.load = () => Promise.all([
     loadEnv('assets/hdr/dirt-road.hdr', S2),
-    gltf.loadAsync('assets/models/baja-chassis.glb').then(g => {
+    Promise.all([gltf.loadAsync('assets/models/baja-chassis.glb'), loadAO('assets/models/baja-chassis-ao.webp')]).then(([g, ao]) => {
       const frame = g.scene;
+      // the frame plus 122 TIG weld beads at the tube joints, found from the CAD tube axes and baked into the same AO
+      const framePowder = powder.clone(); framePowder.aoMap = ao; framePowder.aoMapIntensity = 1;
       // SolidWorks axes: x along the car (nose at −x), y up from the lower rails; turn it nose-forward and lift to ride height
       frame.rotation.y = Math.PI / 2; frame.position.set(0, 0.28, -0.33);
-      frame.traverse(o => { if (o.isMesh) { o.material = powder; o.castShadow = true; o.receiveShadow = true; } });
+      frame.traverse(o => { if (o.isMesh) { o.material = framePowder; o.castShadow = true; o.receiveShadow = true; } });
       car.add(frame);
+    }),
+    // the team's own upright (left_rear_knuckle.SLDPRT, the knuckle from the published paper) and brake disc at every wheel.
+    // In the files the axle runs along z with the hub flange at z = 0; turn that flange outboard.
+    Promise.all([gltf.loadAsync('assets/models/baja-knuckle.glb'), gltf.loadAsync('assets/models/baja-disc.glb'),
+      loadAO('assets/models/baja-knuckle-ao.webp'), loadAO('assets/models/baja-disc-ao.webp')]).then(([k, d, kAO, dAO]) => {
+      // plain (isotropic) metals: the Blender UVs are packed islands with no common grain direction, so brushed anisotropy would streak at random
+      const alu7075 = new THREE.MeshPhysicalMaterial({ color: '#c9ccd0', metalness: 0.9, roughness: 0.35, aoMap: kAO });
+      const discSteel = new THREE.MeshPhysicalMaterial({ color: '#a9adb2', metalness: 1, roughness: 0.3, aoMap: dAO });
+      for (const { x, z, sd } of corners) {
+        const knuckle = k.scene.clone(), disc = d.scene.clone();
+        knuckle.traverse(o => { if (o.isMesh) { o.material = alu7075; o.castShadow = true; } });
+        disc.traverse(o => { if (o.isMesh) { o.material = discSteel; o.castShadow = true; } });
+        knuckle.rotation.y = disc.rotation.y = -sd * Math.PI / 2;
+        knuckle.position.set(x - sd * 0.03, 0.29, z);
+        disc.position.set(x - sd * 0.012, 0.29, z);
+        car.add(knuckle, disc);
+      }
+    }),
+    Promise.all([gltf.loadAsync('assets/models/baja-tyre.glb'), gltf.loadAsync('assets/models/baja-rim.glb'),
+      loadAO('assets/models/baja-tyre-ao.webp'), loadAO('assets/models/baja-rim-ao.webp')]).then(([t, r, tAO, rAO]) => {
+      const tyreRubber = new THREE.MeshStandardMaterial({ color: '#161616', roughness: 0.9, metalness: 0, aoMap: tAO });
+      const rimAlu = new THREE.MeshPhysicalMaterial({ color: '#c3c6ca', metalness: 0.9, roughness: 0.32, aoMap: rAO });
+      for (const { w } of corners) {
+        const ty = t.scene.clone(), ri = r.scene.clone();
+        ty.traverse(o => { if (o.isMesh) { o.material = tyreRubber; o.castShadow = o.receiveShadow = true; } });
+        ri.traverse(o => { if (o.isMesh) { o.material = rimAlu; o.castShadow = o.receiveShadow = true; } });
+        w.add(ty, ri);
+      }
     }),
     loadBackground('assets/hdr/dirt-road-bg.jpg').then(bg => {
       const sky = new GroundedSkybox(bg, 1.6, 40, 96); sky.position.y = 1.6 - 0.001; scene.add(sky);
