@@ -15,7 +15,7 @@ Live (once GitHub Pages is on): https://sp109125.github.io/Portfolio/
 | `js/vendor/three.min.js`, `three-addons.min.js` | Three.js r187 and the add-ons used (loaders, sky, bloom), MIT, stored locally |
 | `js/vendor/ocean.mjs` | Realistic ocean module from mengto/skills (MIT) |
 | `assets/hdr/` | Lighting HDRs (1k) and background JPEGs (2k) from Poly Haven, CC0: `machine_shop_02`, `aarfontein_dirt_road` |
-| `assets/models/` | Poly Haven scans (CC0), simplified with gltf-transform: `coastal_cliff_02`, `boulder_01` |
+| `assets/models/` | Poly Haven scans (CC0), simplified with gltf-transform: `coastal_cliff_02`, `boulder_01`. `baja-chassis.glb` is the team's 2019 SolidWorks frame (display mesh from `Chassis.SLDPRT`, meshopt-compressed) |
 | `assets/fonts/` | Archivo and Martian Mono (SIL Open Font License), stored locally |
 | `images/` | Baja photos, the Pentaview screenshot, and the link preview picture |
 | `Prashanth-Kathiresan-Resume.pdf` | What every "Résumé (PDF)" button downloads |

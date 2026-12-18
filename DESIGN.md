@@ -14,7 +14,7 @@ Five real-scale sets (metres), each with its own environment light, rendered int
 | --- | --- | --- |
 | 0 | Hero | 36T + 14T meshing gears (8 mm module), brushed anisotropic steel and bronze, machine-shop reflections on a dark ground |
 | 1 | Work | Tombstone on an HMC pallet with 32 aluminum parts and toe clamps; indexes 90° every 3 s while the spindle plunges; ground-projected `machine_shop_02` |
-| 2 | Baja | Car 51: powder-coated blue 4130 frame, painted A-arms, red coil-overs, knobby tyres, engine and CVT; ground-projected `aarfontein_dirt_road` with matched sun shadow |
+| 2 | Baja | Car 51: the real 2019 frame from SolidWorks (`baja-chassis.glb`) in powder-coated blue 4130, painted A-arms, red coil-overs, knobby tyres, engine and CVT; ground-projected `aarfontein_dirt_road` with matched sun shadow |
 | 3 | Pentaview | 1,189 HDR stars and 220 gold arcs on a 2.6 m globe |
 | 4–5 | Off the clock → contact | Preetham sky, ocean.mjs Gerstner sea with sky-cube haze and planar reflections, scanned cliff and boulders, a 12 m sloop riding the wave heights, a high-wing plane with nav lights; the sun drops from 5° to −7° |
 

@@ -195,7 +195,7 @@ S1.shift = 0.24;
 // =====================================================================
 // SET 2 · Baja SAE car 51 on a dirt road
 // =====================================================================
-const S2 = makeSet({ fov: 32, target: [0, 0.62, 0], dist: 4.8, yaw: 0.75, pitch: 0.08, exposure: 0.9 });
+const S2 = makeSet({ fov: 32, target: [0, 0.74, 0], dist: 5.4, yaw: 0.75, pitch: 0.08, exposure: 0.9 });
 S2.shift = 0.22;
 {
   const { scene } = S2;
@@ -213,37 +213,26 @@ S2.shift = 0.22;
     mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), B.clone().sub(A).normalize());
     car.add(mesh); return mesh;
   };
-  const n = {
-    RRH_bl: [-0.36, 0.3, -0.55], RRH_br: [0.36, 0.3, -0.55], RRH_tl: [-0.34, 1.25, -0.42], RRH_tr: [0.34, 1.25, -0.42],
-    LFS_l: [-0.3, 1.18, 0.3], LFS_r: [0.3, 1.18, 0.3], FBM_l: [-0.24, 0.58, 0.82], FBM_r: [0.24, 0.58, 0.82],
-    LBD_fl: [-0.22, 0.28, 0.95], LBD_fr: [0.22, 0.28, 0.95], LBD_rl: [-0.36, 0.28, -0.55], LBD_rr: [0.36, 0.28, -0.55],
-    SIM_l: [-0.38, 0.62, -0.5], SIM_r: [0.38, 0.62, -0.5], SIM_fl: [-0.33, 0.62, 0.55], SIM_fr: [0.33, 0.62, 0.55],
-    RR_bl: [-0.28, 0.32, -1.05], RR_br: [0.28, 0.32, -1.05], RR_tl: [-0.26, 0.72, -0.98], RR_tr: [0.26, 0.72, -0.98],
-  };
-  [['RRH_bl','RRH_br'],['RRH_tl','RRH_tr'],['RRH_bl','RRH_tl'],['RRH_br','RRH_tr'],
-   ['RRH_tl','LFS_l'],['RRH_tr','LFS_r'],['LFS_l','LFS_r'],['LFS_l','FBM_l'],['LFS_r','FBM_r'],['FBM_l','FBM_r'],
-   ['FBM_l','LBD_fl'],['FBM_r','LBD_fr'],['LBD_fl','LBD_fr'],['LBD_fl','LBD_rl'],['LBD_fr','LBD_rr'],
-   ['SIM_l','SIM_fl'],['SIM_r','SIM_fr'],['SIM_fl','FBM_l'],['SIM_fr','FBM_r'],['SIM_l','RRH_bl'],['SIM_r','RRH_br'],
-   ['RRH_bl','RR_bl'],['RRH_br','RR_br'],['RR_bl','RR_br'],['RR_bl','RR_tl'],['RR_br','RR_tr'],['RR_tl','RR_tr'],['RR_tl','SIM_l'],['RR_tr','SIM_r'],
-   ['RRH_tl','RRH_br'],['SIM_fl','LBD_fl'],['SIM_fr','LBD_fr']].forEach(([a, b]) => tube(n[a], n[b]));
-  const floorPan = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.006, 1.45), panel); floorPan.position.set(0, 0.285, 0.2); car.add(floorPan);
-  const seatBase = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.06, 0.42), panel); seatBase.position.set(0, 0.36, -0.2); car.add(seatBase);
-  const seatBack = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.62, 0.05), panel); seatBack.position.set(0, 0.68, -0.44); seatBack.rotation.x = -0.18; car.add(seatBack);
-  const fw = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.95), new THREE.MeshPhysicalMaterial({ color: '#d7dade', metalness: 0.9, roughness: 0.35, side: THREE.DoubleSide }));
-  fw.position.set(0, 0.78, -0.5); fw.rotation.x = -0.14; car.add(fw);
-  const wheelS = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.014, 12, 40), panel); wheelS.position.set(0, 0.82, 0.32); wheelS.rotation.x = 1.2; car.add(wheelS);
-  tube([0, 0.82, 0.32], [0, 0.6, 0.72], 0.01, silver);
+  // The frame itself is the team's 2019 SolidWorks chassis (assets/models/baja-chassis.glb), loaded in S2.load.
+  // In car space: nose toward +z, main roll hoop at z ≈ −0.40, lower rails at y ≈ 0.28. Everything below mounts to real tubes.
+  const floorPan = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.006, 1.25), panel); floorPan.position.set(0, 0.29, 0.27); car.add(floorPan);
+  const seatBase = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.06, 0.4), panel); seatBase.position.set(0, 0.34, -0.12); car.add(seatBase);
+  const seatBack = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.62, 0.05), panel); seatBack.position.set(0, 0.66, -0.31); seatBack.rotation.x = -0.18; car.add(seatBack);
+  const fw = new THREE.Mesh(new THREE.PlaneGeometry(0.8, 0.85), new THREE.MeshPhysicalMaterial({ color: '#d7dade', metalness: 0.9, roughness: 0.35, side: THREE.DoubleSide }));
+  fw.position.set(0, 0.78, -0.43); car.add(fw);
+  const wheelS = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.014, 12, 40), panel); wheelS.position.set(0, 0.86, 0.22); wheelS.rotation.x = 1.2; car.add(wheelS);
+  tube([0, 0.86, 0.22], [0, 0.6, 0.66], 0.01, silver);
   const finMat = new THREE.MeshPhysicalMaterial({ color: '#8a8e93', metalness: 0.7, roughness: 0.45 });
-  const block = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.26, 0.24), new THREE.MeshPhysicalMaterial({ color: '#6e7277', metalness: 0.6, roughness: 0.5 })); block.position.set(0.05, 0.5, -0.78); car.add(block);
-  for (let i = 0; i < 7; i++) { const fin = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.008, 0.2), finMat); fin.position.set(0.05, 0.66 + i * 0.02, -0.78); car.add(fin); }
-  const filter = new THREE.Mesh(new THREE.CylinderGeometry(0.07, 0.07, 0.1, 32), panel); filter.rotation.z = Math.PI / 2; filter.position.set(0.25, 0.62, -0.78); car.add(filter);
-  const cvt = new THREE.Mesh(new THREE.CylinderGeometry(0.16, 0.16, 0.08, 40), red); cvt.rotation.z = Math.PI / 2; cvt.position.set(-0.2, 0.5, -0.82); car.add(cvt);
+  const block = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.24, 0.22), new THREE.MeshPhysicalMaterial({ color: '#6e7277', metalness: 0.6, roughness: 0.5 })); block.position.set(0.02, 0.7, -0.7); car.add(block);
+  for (let i = 0; i < 7; i++) { const fin = new THREE.Mesh(new THREE.BoxGeometry(0.2, 0.008, 0.18), finMat); fin.position.set(0.02, 0.85 + i * 0.02, -0.7); car.add(fin); }
+  const filter = new THREE.Mesh(new THREE.CylinderGeometry(0.06, 0.06, 0.09, 32), panel); filter.rotation.z = Math.PI / 2; filter.position.set(0.2, 0.78, -0.7); car.add(filter);
+  const cvt = new THREE.Mesh(new THREE.CylinderGeometry(0.15, 0.15, 0.07, 40), red); cvt.rotation.z = Math.PI / 2; cvt.position.set(-0.2, 0.68, -0.74); car.add(cvt);
   const plate = document.createElement('canvas'); plate.width = 512; plate.height = 384;
   const p = plate.getContext('2d'); p.fillStyle = '#0d0d0d'; p.fillRect(0, 0, 512, 384);
   p.fillStyle = '#e8e8e8'; p.font = '700 300px Arial, Helvetica, sans-serif'; p.textAlign = 'center'; p.textBaseline = 'middle'; p.fillText('51', 256, 205);
   const tex = new THREE.CanvasTexture(plate); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
   const num = new THREE.Mesh(new THREE.PlaneGeometry(0.3, 0.225), new THREE.MeshPhysicalMaterial({ map: tex, roughness: 0.45, clearcoat: 0.6 }));
-  num.position.set(0, 0.5, 0.93); num.rotation.x = -0.35; car.add(num);
+  num.position.set(0, 0.62, 0.975); num.rotation.x = -0.2; car.add(num);
 
   function tyre(R = 0.29, W = 0.2) {
     const g = new THREE.Group();
@@ -266,12 +255,14 @@ S2.shift = 0.22;
     const pts = []; for (let i = 0; i <= turns * 24; i++) { const t = i / (turns * 24); pts.push(new THREE.Vector3(Math.cos(t * turns * Math.PI * 2) * r, t * len, Math.sin(t * turns * Math.PI * 2) * r)); }
     return new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), turns * 24, 0.006, 8);
   }
-  [[-0.66, 0.78, 'SIM_fl', 'LBD_fl'], [0.66, 0.78, 'SIM_fr', 'LBD_fr'], [-0.64, -0.78, 'SIM_l', 'RRH_bl'], [0.64, -0.78, 'SIM_r', 'RRH_br']].forEach(([x, z, up, lo]) => {
+  // [hub x, hub z, lower-arm pivot on the frame, upper-arm pivot, shock top]; lower arms have a second leg 0.2 m inboard along z
+  [[-0.66, 0.72, [-0.17, 0.3, 0.8], [-0.17, 0.55, 0.72], [-0.17, 0.98, 0.7]], [0.66, 0.72, [0.17, 0.3, 0.8], [0.17, 0.55, 0.72], [0.17, 0.98, 0.7]],
+   [-0.64, -0.78, [-0.09, 0.29, -0.78], [-0.11, 0.53, -0.78], [-0.37, 0.72, -0.7]], [0.64, -0.78, [0.09, 0.29, -0.78], [0.11, 0.53, -0.78], [0.37, 0.72, -0.7]]].forEach(([x, z, lo, up, st]) => {
     const w = tyre(); w.position.set(x, 0.29, z); car.add(w);
     const hubIn = [x * 0.82, 0.29, z];
-    tube(n[lo], hubIn, 0.011, silver); tube([n[lo][0], n[lo][1], n[lo][2] + (z > 0 ? -0.2 : 0.2)], hubIn, 0.011, silver);
-    tube([n[up][0], n[up][1] - 0.15, n[up][2]], [x * 0.78, 0.4, z], 0.011, silver);
-    const top = new THREE.Vector3(n[up][0] * 1.05, n[up][1] + 0.05, n[up][2]), bot = new THREE.Vector3(x * 0.72, 0.36, z);
+    tube(lo, hubIn, 0.011, silver); tube([lo[0], lo[1], lo[2] + (z > 0 ? -0.2 : 0.2)], hubIn, 0.011, silver);
+    tube(up, [x * 0.78, 0.4, z], 0.011, silver);
+    const top = new THREE.Vector3(...st), bot = new THREE.Vector3(x * 0.72, 0.36, z);
     const len = top.distanceTo(bot);
     const shock = new THREE.Group();
     const bodyS = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, len * 0.6, 20), gold); bodyS.position.y = len * 0.7; shock.add(bodyS);
@@ -294,6 +285,13 @@ S2.shift = 0.22;
   S2.update = (dt, t) => { car.position.y = reduce ? 0 : Math.sin(t * 2.2) * 0.003; };
   S2.load = () => Promise.all([
     loadEnv('assets/hdr/dirt-road.hdr', S2),
+    gltf.loadAsync('assets/models/baja-chassis.glb').then(g => {
+      const frame = g.scene;
+      // SolidWorks axes: x along the car (nose at −x), y up from the lower rails; turn it nose-forward and lift to ride height
+      frame.rotation.y = Math.PI / 2; frame.position.set(0, 0.28, -0.33);
+      frame.traverse(o => { if (o.isMesh) { o.material = powder; o.castShadow = true; o.receiveShadow = true; } });
+      car.add(frame);
+    }),
     loadBackground('assets/hdr/dirt-road-bg.jpg').then(bg => {
       const sky = new GroundedSkybox(bg, 1.6, 40, 96); sky.position.y = 1.6 - 0.001; scene.add(sky);
       scene.background = null;
