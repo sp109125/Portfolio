@@ -33,11 +33,17 @@
 
     // Section rail: every section carries data-stage, and each stage maps to one dot
     var dots = Array.prototype.slice.call(document.querySelectorAll('.rail a'));
+    var navLinks = Array.prototype.slice.call(document.querySelectorAll('.topnav [data-nav]'));
     var railIo = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
         var s = +e.target.getAttribute('data-stage');
         dots.forEach(function (d, i) { d.classList.toggle('is-on', i === s); });
+        // top bar: Work covers the shop-floor stage; About and Contact are their own sections
+        var here = s === 1 ? 'work' : (e.target.id === 'about' || e.target.id === 'contact') ? e.target.id : '';
+        navLinks.forEach(function (a) {
+          if (a.getAttribute('data-nav') === here) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        });
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
     document.querySelectorAll('[data-stage]').forEach(function (s) { railIo.observe(s); });

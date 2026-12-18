@@ -14,7 +14,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=13">
+<link rel="stylesheet" href="css/site.css?v=14">
 <link rel="stylesheet" href="css/story.css?v=2">
 <script>document.documentElement.classList.add('js');</script>
 <script type="importmap">{ "imports": { "three": "./js/vendor/three.min.js" } }</script>
@@ -26,7 +26,15 @@
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="scrim" aria-hidden="true"></div>
 
-<a class="quick-link" href="quick.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z M14 4v5h5 M8 13h8 M8 17h6"/></svg>Quick view</a>
+<header class="topbar">
+  <a class="mark" href="#top" aria-label="Prashanth Kathiresan, back to the top"><span class="mark-full">Prashanth Kathiresan</span><span class="mark-short" aria-hidden="true">PK</span></a>
+  <nav class="topnav" aria-label="Main">
+    <a href="#work" data-nav="work">Work</a>
+    <a href="#about" data-nav="about">About</a>
+    <a href="#contact" data-nav="contact">Contact</a>
+    <a class="quick-link" href="quick.html" aria-label="Quick view: the whole portfolio on one page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z M14 4v5h5 M8 13h8 M8 17h6"/></svg><span>Quick view</span></a>
+  </nav>
+</header>
 
 <nav class="rail" aria-label="Sections">
   <a href="#top"><span>Start</span></a>
@@ -47,7 +55,9 @@
       <p class="lede">I make factories faster, then build the data that proves it.</p>
       <p class="sub">Continuous Improvement Engineer at Uniloy · MS Industrial Engineering · Adrian, Michigan</p>
       <div class="actions">
-        <a class="btn btn-sun" href="mailto:prashanthkathiresan@gmail.com">
+        <a class="btn btn-sun btn-lead" href="#featured">Explore projects
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        <a class="btn" href="mailto:prashanthkathiresan@gmail.com">
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v12H3z M3 6l9 7 9-7"/></svg>Email me</a>
         <a class="btn" href="Prashanth-Kathiresan-Resume.pdf" download>
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v11 M7 10l5 5 5-5 M5 20h14"/></svg>Résumé</a>
@@ -62,6 +72,36 @@
     <div class="copy">
       <h2>Minutes, found on the shop floor</h2>
       <p class="intro">The fixture you see here indexes like a horizontal machining center. Every face it turns is a setup someone no longer has to do. Here's what that looks like in numbers.</p>
+    </div>
+  </section>
+
+  <section class="stage work" id="featured" data-stage="1" aria-labelledby="featured-title">
+    <div class="copy wide">
+      <h2 id="featured-title">Start with these three</h2>
+      <p class="intro">One kaizen told step by step, and two full case studies. Each opens with the problem and ends with the result.</p>
+      <ul class="featured" role="list">
+        <li class="feature">
+          <h3><a href="#kaizen-story">Setup, from 18% to 7% of job hours</a></h3>
+          <p class="challenge">Nobody measured setup the same way, so nobody could cut it.</p>
+          <p class="outcome"><s>18%</s> <b>7%</b><small>of job hours</small></p>
+          <ul class="methods" role="list"><li>Standard work</li><li>CIMCO prove-out</li><li>Operator training</li></ul>
+          <p class="go" aria-hidden="true">Read the story <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
+        </li>
+        <li class="feature">
+          <h3><a href="kpi-dashboard.html">One KPI model, two plants</a></h3>
+          <p class="challenge">Two plants on two ERPs, and no single view for the monthly review.</p>
+          <p class="outcome"><b>111</b><small>KPIs, 10 departments</small></p>
+          <ul class="methods" role="list"><li>Power BI and DAX</li><li>Epicor and E2 SQL</li><li>Monthly snapshot</li></ul>
+          <p class="go" aria-hidden="true">Open the case study <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
+        </li>
+        <li class="feature">
+          <h3><a href="qms-restructure.html">Two sites, one ISO 9001 system</a></h3>
+          <p class="challenge">Procedures scattered across folders, with no line from a file to an ISO clause.</p>
+          <p class="outcome"><b>706</b><small>files mapped to a clause</small></p>
+          <ul class="methods" role="list"><li>ISO 9001:2015</li><li>Gap analysis</li><li>Document control</li></ul>
+          <p class="go" aria-hidden="true">Open the case study <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -190,7 +230,7 @@
           <p>Interviewed operators to map how work orders really moved, redesigned the flow into five signed-off stages from Sales to Production Manager, and standardized the Job Traveler across Tecumseh and Fremont.</p>
         </article>
         <article>
-          <h3>350X build schedule</h3>
+          <h3>NPD build schedule</h3>
           <p class="meta">Planned backward from the factory acceptance test</p>
           <p>Scheduled the build backward from the FAT date with weekend and overtime what-if scenarios, automated daily BOM releases and executive status emails, and tracked FAT readiness.</p>
         </article>
@@ -210,7 +250,7 @@
         </article>
         <article>
           <h3>Plant KPI dashboard</h3>
-          <p>About <b>50 KPIs</b> in Power BI across Machine Shop, Assembly and Aftersales, built from Epicor and E2 data, plus hand-off KPIs for the Fremont site.</p>
+          <p><b>111 KPIs</b> in Power BI across 10 departments, from Machine Shop and Assembly to Aftersales, built from Epicor and E2 data, plus hand-off KPIs for the Fremont site.</p>
           <p class="kpis"><span>Out of Sequence %</span><span>True Queue Hours</span></p>
         </article>
         <article>
@@ -240,16 +280,6 @@
         <li><b>OSHA</b> safety audits, and cross-training SOPs that cut training time 10%</li>
       </ul>
 
-      <h3 class="path-title">The path here</h3>
-      <ol class="path">
-        <li><span>2012–16</span><p><b>PSG Polytechnic</b> · diploma and 1,900 hours on lathes, mills, foundry and FANUC CNC</p></li>
-        <li><span>2014–17</span><p><b>Internships</b> · RAMM Precision (collets, wire EDM), Flow Link Systems (value stream mapping, +7%), UTM Malaysia (CFD)</p></li>
-        <li><span>2016–19</span><p><b>KPR Institute</b> · BE Mechanical, Baja SAE captain, SAE club president</p></li>
-        <li><span>2019–21</span><p><b>Harvest Hi-Tech</b> · Product Engineer: cycle time −20%, CAD errors −31%, reliability +9%</p></li>
-        <li><span>2022–24</span><p><b>Western Michigan University</b> · MS Industrial Engineering, and student supervisor at the dining center</p></li>
-        <li><span>2023–24</span><p><b>Uniloy</b> (blow-molding machinery) · Quality Engineer</p></li>
-        <li><span>2024–now</span><p><b>Uniloy</b> · Continuous Improvement Engineer</p></li>
-      </ol>
     </div>
   </section>
 
@@ -363,7 +393,7 @@
   </section>
 
   <!-- 5 · CONTACT -->
-  <section class="stage contact" data-stage="5">
+  <section class="stage contact" id="about" data-stage="5">
     <div class="copy wide">
       <h2>What I work with</h2>
       <dl class="kit">
@@ -374,6 +404,16 @@
         <div><dt>Data</dt><dd>Power BI, Power Query, Power Automate, SQL, Python, C#, Excel VBA, Minitab</dd></div>
         <div><dt>Design</dt><dd>SolidWorks, Fusion 360, ANSYS, GOM Inspect, Geomagic Design X, Epicor and E2 ERP</dd></div>
       </dl>
+      <h3 class="path-title">The path here</h3>
+      <ol class="path">
+        <li><span>2012–16</span><p><b>PSG Polytechnic</b> · diploma and 1,900 hours on lathes, mills, foundry and FANUC CNC</p></li>
+        <li><span>2014–17</span><p><b>Internships</b> · RAMM Precision (collets, wire EDM), Flow Link Systems (value stream mapping, +7%), UTM Malaysia (CFD)</p></li>
+        <li><span>2016–19</span><p><b>KPR Institute</b> · BE Mechanical, Baja SAE captain, SAE club president</p></li>
+        <li><span>2019–21</span><p><b>Harvest Hi-Tech</b> · Product Engineer: cycle time −20%, CAD errors −31%, reliability +9%</p></li>
+        <li><span>2022–24</span><p><b>Western Michigan University</b> · MS Industrial Engineering, and student supervisor at the dining center</p></li>
+        <li><span>2023–24</span><p><b>Uniloy</b> (blow-molding machinery) · Quality Engineer</p></li>
+        <li><span>2024–now</span><p><b>Uniloy</b> · Continuous Improvement Engineer</p></li>
+      </ol>
     </div>
   </section>
 
@@ -398,7 +438,7 @@
 <script src="js/vendor/gsap.min.js" defer></script>
 <script src="js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="js/story.js?v=1" defer></script>
-<script src="js/site.js?v=5" defer></script>
+<script src="js/site.js?v=6" defer></script>
 <script type="module" src="js/scene.js?v=13"></script>
 </body>
 </html>

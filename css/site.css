@@ -70,16 +70,37 @@ html { scrollbar-color: rgb(255 246 232 / .35) #0b1430; }
   background: linear-gradient(90deg, rgb(6 6 16 / .72) 0, rgb(6 6 16 / .5) 34%, rgb(6 6 16 / .12) 52%, transparent 64%); }
 main { position: relative; z-index: 1; }
 
-/* ---------- Quick view link (one-page summary) ---------- */
-.quick-link {
-  position: fixed; z-index: 6; top: 1rem; left: var(--gutter);
-  display: inline-flex; align-items: center; gap: .45rem; min-height: 40px; padding: .45rem .9rem;
-  border-radius: 999px; border: 1px solid var(--line); background: rgb(12 12 28 / .82);
-  color: var(--text); font-weight: 650; font-size: .88rem; text-decoration: none;
-  transition: border-color .25s, color .25s;
+/* ---------- Top bar: name, main sections, quick view ---------- */
+.topbar {
+  position: fixed; z-index: 6; top: 0; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: .75rem var(--gutter);
+  pointer-events: none;                 /* only the name and the pill take clicks; the 3D stays draggable around them */
 }
-.quick-link svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
-.quick-link:hover { border-color: var(--sun); color: var(--sun); }
+.topbar > * { pointer-events: auto; }
+.mark {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 .25rem;
+  font-weight: 800; font-stretch: 112%; font-size: 1rem; letter-spacing: -.01em; text-decoration: none; color: var(--text);
+  text-shadow: 0 1px 10px rgb(6 6 16 / .6);
+}
+.mark:hover { color: var(--sun); }
+.mark-short { display: none; }
+.topnav {
+  display: flex; align-items: center; gap: .15rem; padding: .25rem;
+  border-radius: 999px; border: 1px solid var(--line); background: rgb(12 12 28 / .82);
+}
+.topnav a {
+  display: inline-flex; align-items: center; gap: .45rem; min-height: 40px; padding: .4rem .9rem;
+  border-radius: 999px; color: var(--text-2); font-weight: 650; font-size: .9rem; text-decoration: none;
+  transition: color .2s, background-color .2s;
+}
+.topnav a:hover { color: var(--text); background: rgb(255 246 232 / .08); }
+.topnav a[aria-current="true"] { color: var(--text); background: rgb(255 246 232 / .1); box-shadow: inset 0 0 0 1px rgb(255 200 87 / .55); }
+.topnav a:focus-visible { outline-offset: 1px; }
+.topnav .quick-link { margin-left: .2rem; border: 1px solid var(--line); color: var(--text); }
+.topnav .quick-link:hover { border-color: var(--sun); color: var(--sun); background: none; }
+.quick-link svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; flex: none; }
+[id] { scroll-margin-top: 4.5rem; }
 
 /* ---------- Section rail ---------- */
 .rail {
@@ -105,6 +126,7 @@ main { position: relative; z-index: 1; }
   padding: clamp(5rem, 10vh, 8rem) var(--gutter);
 }
 .copy { max-width: 34rem; }
+.hero .copy { max-width: 40rem; }   /* room for four hero actions on one line; lede and sub keep their own measure */
 .copy.wide { max-width: 46rem; padding: 2rem 2.2rem 2.2rem; border-radius: 22px; background: rgb(10 10 26 / .84); border: 1px solid var(--line);  }
 .copy.center { max-width: 50rem; margin: 0 auto; text-align: center; }
 
@@ -198,6 +220,27 @@ strong { color: var(--text); font-weight: 650; }
 .pm h3, .dash h3 { font-size: 1.2rem; }
 .pm .meta { margin: .3rem 0 0; font-family: var(--mono); font-size: .75rem; color: var(--text-3); }
 .pm p:last-child, .dash p { margin: .6rem 0 0; color: var(--text-2); font-size: .98rem; }
+
+/* ---------- Featured projects: three cards, the whole card is the link ---------- */
+.featured { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6rem 1.5rem; }
+.feature { position: relative; display: flex; flex-direction: column; border-top: 2px solid var(--sun); padding-top: .9rem; }
+.feature h3 { font-size: 1.15rem; line-height: 1.2; }
+.feature h3 a { text-decoration: none; }
+.feature h3 a::after { content: ""; position: absolute; inset: -.5rem -.6rem; border-radius: 12px; }   /* stretches the link over the card */
+.feature:hover h3 a { color: var(--sun); }
+.feature:focus-within { outline: 2px solid var(--sun); outline-offset: .6rem; border-radius: 4px; }
+.feature h3 a:focus-visible { outline: none; }
+.feature .challenge { margin: .55rem 0 0; color: var(--text-2); font-size: .95rem; line-height: 1.45; }
+.feature .outcome { margin: .9rem 0 0; display: flex; align-items: baseline; flex-wrap: wrap; gap: .1rem .45rem; }
+.feature .outcome b { font-size: 1.9rem; font-weight: 800; font-stretch: 112%; line-height: 1; color: var(--sun); font-variant-numeric: tabular-nums; }
+.feature .outcome s { font-size: 1.1rem; font-weight: 600; color: var(--text-3); text-decoration-color: var(--sun); text-decoration-thickness: 2px; }
+.feature .outcome small { flex-basis: 100%; font-family: var(--mono); font-size: .72rem; color: var(--text-3); }
+.methods { list-style: none; margin: .85rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .35rem; }
+.methods li { padding: .2rem .55rem; border: 1px solid var(--line); border-radius: 999px; font-size: .78rem; color: var(--text-2); }
+.feature .go { margin: auto 0 0; padding-top: 1rem; display: inline-flex; align-items: center; gap: .4rem; font-family: var(--mono); font-size: .75rem; color: var(--sun); }
+.feature .go svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .25s var(--ease); }
+.feature:hover .go svg { transform: translateX(3px); }
+@media (prefers-reduced-motion: reduce) { .feature:hover .go svg { transform: none; } }
 .pm b, .dash b { color: var(--text); }
 .kpis { display: flex; flex-wrap: wrap; gap: .4rem; }
 .kpis span { font-family: var(--mono); font-size: .75rem; color: var(--text); padding: .25rem .6rem; border: 1px solid var(--line); border-radius: 999px; }
@@ -321,7 +364,25 @@ strong { color: var(--text); font-weight: 650; }
   .path li { grid-template-columns: 4.6rem 1fr; }
   .kit div { grid-template-columns: 1fr; gap: .2rem; }
   .hint { left: 1.25rem; bottom: 1.5rem; }
-  .quick-link { top: .75rem; left: auto; right: .75rem; }
+  .topbar { padding: .5rem .75rem; gap: .5rem; }
+  .mark-full { display: none; }
+  .mark-short { display: inline; }
+  .mark { min-width: 44px; justify-content: center; }
+  .topnav a { min-height: 44px; padding: .4rem .7rem; font-size: .88rem; }
+  .topnav .quick-link { width: 44px; padding: 0; justify-content: center; }
+  .topnav .quick-link span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .featured { grid-template-columns: 1fr; gap: 2rem; }
+  .hero .actions { flex-wrap: wrap; }
+  .hero .actions .btn-lead { flex-basis: 100%; }
   .actions .btn { flex: 1 1 auto; justify-content: center; }
   .final .foot { position: static; margin-top: 3rem; flex-direction: column; gap: .3rem; }
+}
+
+/* ---------- The narrowest phones (320–360px) ---------- */
+@media (max-width: 360px) {
+  .topbar { padding: .5rem .5rem; gap: .25rem; }
+  .topnav a { padding: .4rem .55rem; }
+  .stage { padding-left: 1rem; padding-right: 1rem; }
+  h2.big { font-size: 2.3rem; }
+  .copy.center .actions .btn { min-width: 0; overflow-wrap: anywhere; }
 }
