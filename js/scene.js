@@ -70,7 +70,6 @@ function brushedSteel(color = '#c9ced4', rough = 0.32, env = 0.8) {
   return new THREE.MeshPhysicalMaterial({ color, metalness: 1, roughness: rough, anisotropy: 0.7, envMapIntensity: env });
 }
 const blackOxide = new THREE.MeshPhysicalMaterial({ color: '#1b1c1f', metalness: 0.9, roughness: 0.45 });
-const rubber = new THREE.MeshStandardMaterial({ color: '#141414', roughness: 0.92, metalness: 0 });
 
 // =====================================================================
 // SET 0 · Conceptual connected factory (Blender model, assets/models/connected-factory.glb)

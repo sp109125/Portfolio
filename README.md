@@ -1,6 +1,6 @@
 # Prashanth Kathiresan · Portfolio
 
-A one-page, photo-real 3D portfolio. Scrolling crossfades between five real-scale scenes lit by real-world HDR photos: meshing steel gears, a tombstone fixture in a machine shop, the Baja car on a dirt road, Pentaview's star globe, and a sunset sea with a scanned cliff, a sailboat and a plane, where the sun sets as you reach the contact section. Plain HTML, CSS and JavaScript, with no build step.
+A one-page, photo-real 3D portfolio. Scrolling crossfades between five real-scale scenes lit by real-world HDR photos: a conceptual connected factory with clickable hotspots, a tombstone fixture in a machine shop, the Baja car on a dirt road, Pentaview's star globe, and a sunset sea with a scanned cliff, a sailboat and a plane, where the sun sets as you reach the contact section. Plain HTML, CSS and JavaScript, with no build step.
 
 Live (once GitHub Pages is on): https://sp109125.github.io/Portfolio/
 
@@ -48,11 +48,11 @@ Upload the new PDF with **Add file → Upload files**, named exactly `Prashanth-
 - File names are case-sensitive on GitHub Pages.
 - If you add a custom domain, update the `og:url` and `og:image` lines at the top of `index.html`.
 
-## Hybrid with Concept C (branch `redesign-hybrid`)
+## Homepage sections from the Concept C redesign
 
-The current site stays the base (look, 3D scroll story, Baja, Pentaview, Off the clock, Contact), with these Concept C pieces added:
+The site keeps its look and 3D scroll story, with these pieces from the Concept C plan:
 
-- **Hero:** Concept C wording and three metrics. The opening 3D set is now a conceptual connected factory (`assets/models/connected-factory.glb`, built in Blender) instead of the gears, with six hotspot buttons that open a short panel and link to the matching work.
+- **Hero:** Concept C wording and three metrics. The opening 3D set is now a conceptual connected factory (`assets/models/connected-factory.glb`, built in Blender) with six hotspot buttons that open a short panel and link to the matching work.
 - **Results:** result-type tags (measured, annualized estimate, avoided cost, capacity potential) on each card.
 - **Work explorer:** Concept C's expertise tabs and project library merged into one section; the discipline buttons filter 18 projects (`?filter=mfg|auto|intel|quality`).
 - **About:** short intro with fold-out Career, Education, and Credentials and tools.

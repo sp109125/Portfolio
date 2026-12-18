@@ -12,8 +12,8 @@ Five real-scale sets (metres), each with its own environment light, rendered int
 
 | Stage | Section | Set |
 | --- | --- | --- |
-| 0 | Hero | 36T + 14T meshing gears (8 mm module), brushed anisotropic steel and bronze, machine-shop reflections on a dark ground |
-| 1 | Work | Tombstone on an HMC pallet with 32 aluminum parts and toe clamps; indexes 90° every 3 s while the spindle plunges; ground-projected `machine_shop_02` |
+| 0 | Hero, featured work, results | Conceptual connected factory (Blender, `connected-factory.glb`, baked AO): two CNC cells, tombstone fixture, machine gateway, ERP rack, analytics desk and quality bench joined by cyan data lines; six HTML hotspots open a panel linking to the matching work; machine-shop reflections |
+| 1 | Kaizen story, Work explorer | Tombstone on an HMC pallet with 32 aluminum parts and toe clamps; indexes 90° every 3 s while the spindle plunges; ground-projected `machine_shop_02` |
 | 2 | Baja | Car 51: the real 2019 frame from SolidWorks (`baja-chassis.glb`) in powder-coated blue 4130, painted A-arms, red coil-overs, knobby tyres, engine and CVT; ground-projected `aarfontein_dirt_road` with matched sun shadow |
 | 3 | Pentaview | 1,189 HDR stars and 220 gold arcs on a 2.6 m globe |
 | 4–5 | Off the clock → contact | Preetham sky, ocean.mjs Gerstner sea with sky-cube haze and planar reflections, scanned cliff and boulders, a 12 m sloop riding the wave heights, a high-wing plane with nav lights; the sun drops from 5° to −7° |
@@ -21,7 +21,7 @@ Five real-scale sets (metres), each with its own environment light, rendered int
 ## Color
 
 - Text `#fff6e8` warm white; secondary at 80% and 64% alpha.
-- One accent, `--sun` `#ffc857`: numbers, active dots, primary buttons, the gear's toolpath, the hiker.
+- One accent, `--sun` `#ffc857`: numbers, active dots, primary buttons, the hiker. Cyan `#38BDF8` marks data only: the factory's data lines, data hotspots and the Automation and Intelligence filters.
 - Panels: `rgb(10 10 30 / .4)` with backdrop blur, 18px radius, 1px warm-white hairline.
 
 ## Type
