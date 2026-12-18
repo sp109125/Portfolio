@@ -2,7 +2,7 @@
    Five real-scale sets, each with its own environment light, rendered in
    linear HDR and crossfaded as you scroll, then bloom and ACES tone mapping.
 
-   set 0  gears        studio HDRI (Poly Haven, CC0), brushed anisotropic steel
+   set 0  factory      conceptual connected factory (Blender), machine shop HDRI, hotspots
    set 1  tombstone    machine shop HDRI, ground-projected, real shadows
    set 2  Baja car     dirt road HDRI, ground-projected, real shadows
    set 3  Pentaview    star globe in deep space, bloom
@@ -38,6 +38,8 @@ renderer.shadowMap.type = THREE.PCFShadowMap;
 const pmrem = new THREE.PMREMGenerator(renderer);
 const hdr = new HDRLoader().setDataType(THREE.FloatType);
 const texLoader = new THREE.TextureLoader();
+// baked AO maps from Blender: glTF UVs, so no flip
+const loadAO = url => texLoader.loadAsync(url).then(t => { t.flipY = false; t.anisotropy = 4; return t; });
 const gltf = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 const fallbackEnv = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
 
@@ -71,59 +73,169 @@ const blackOxide = new THREE.MeshPhysicalMaterial({ color: '#1b1c1f', metalness:
 const rubber = new THREE.MeshStandardMaterial({ color: '#141414', roughness: 0.92, metalness: 0 });
 
 // =====================================================================
-// SET 0 · Two meshing gears in a photo studio
+// SET 0 · Conceptual connected factory (Blender model, assets/models/connected-factory.glb)
+//         CNC cell, fixture, machine gateway, ERP rack, analytics desk and quality bench,
+//         joined by cyan data lines. Six HTML hotspot buttons follow the objects on screen.
 // =====================================================================
-const S0 = makeSet({ fov: 30, target: [0, 0.02, 0], dist: 1.4, yaw: 0.55, pitch: 0.42, exposure: 0.8 });
-S0.shift = 0.3; S0.lift = 0.34;
+const S0 = makeSet({ fov: 22, target: [0.15, 0.55, -0.15], dist: 19.5, yaw: 0.785, pitch: 0.55, exposure: 1.15, minPitch: 0.3, maxPitch: 0.85 });
+S0.shift = 0.16; S0.lift = 0.2; S0.narrowScale = 1.9;   // phones: pull back so the whole cell fits the narrow frame
 {
   const { scene } = S0;
-  scene.background = new THREE.Color('#0c0b20');
-  function gearGeometry(teeth, module, width, bore) {
-    const rp = (teeth * module) / 2, ra = rp + module, rd = rp - 1.25 * module;
-    const s = new THREE.Shape();
-    const w = (Math.PI * 2) / teeth;
-    for (let i = 0; i < teeth; i++) {
-      const a = i * w;
-      const pts = [[a - w * 0.25, rd], [a - w * 0.17, rp * 0.995], [a - w * 0.09, ra], [a + w * 0.09, ra], [a + w * 0.17, rp * 0.995], [a + w * 0.25, rd]];
-      pts.forEach(([ang, r], k) => { const x = Math.cos(ang) * r, y = Math.sin(ang) * r; (i === 0 && k === 0) ? s.moveTo(x, y) : s.lineTo(x, y); });
-      for (let j = 1; j < 4; j++) { const ang = a + w * 0.25 + (w * 0.5 * j) / 4; s.lineTo(Math.cos(ang) * rd, Math.sin(ang) * rd); }
-    }
-    s.closePath();
-    const h = new THREE.Path(); h.absarc(0, 0, bore, 0, Math.PI * 2, true); s.holes.push(h);
-    if (teeth > 20) for (let i = 0; i < 5; i++) {
-      const a = (i / 5) * Math.PI * 2, p = new THREE.Path();
-      p.absarc(Math.cos(a) * rp * 0.55, Math.sin(a) * rp * 0.55, rp * 0.17, 0, Math.PI * 2, true); s.holes.push(p);
-    }
-    const g = new THREE.ExtrudeGeometry(s, { depth: width, bevelEnabled: true, bevelThickness: module * 0.18, bevelSize: module * 0.15, bevelSegments: 3, curveSegments: 32 });
-    g.translate(0, 0, -width / 2);
-    g.computeVertexNormals();
-    return g;
-  }
-  const m = 0.008;                                   // 8 mm module
-  const big = new THREE.Mesh(gearGeometry(36, m, 0.05, 0.03), brushedSteel('#c2c7cd', 0.3, 1.0));
-  const pinion = new THREE.Mesh(gearGeometry(14, m, 0.06, 0.018), brushedSteel('#b39a6c', 0.3, 1.0));
-  const cd = ((36 + 14) * m) / 2;
-  pinion.position.x = cd;
-  const shaftMat = brushedSteel('#cfd3d8', 0.18, 1.0);
-  const shaftA = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.22, 48), shaftMat); shaftA.rotation.x = Math.PI / 2;
-  const shaftB = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.24, 48), shaftMat); shaftB.rotation.x = Math.PI / 2; shaftB.position.x = cd;
-  const rig = new THREE.Group(); rig.add(big, pinion, shaftA, shaftB);
-  rig.position.x = -cd * 0.28;
-  rig.rotation.set(-0.15, 0, 0.05);
-  [big, pinion, shaftA, shaftB].forEach(o => { o.castShadow = true; });
-  scene.add(rig);
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(4, 4), new THREE.ShadowMaterial({ opacity: 0.55 }));
-  floor.rotation.x = -Math.PI / 2; floor.position.y = -0.21; floor.receiveShadow = true; scene.add(floor);
-  const key = new THREE.DirectionalLight('#fff1e0', 0.6); key.position.set(0.6, 1.4, 0.8); key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024); Object.assign(key.shadow.camera, { left: -0.6, right: 0.6, top: 0.6, bottom: -0.6, near: 0.1, far: 4 }); key.shadow.radius = 6; key.shadow.bias = -0.0004;
-  scene.add(key);
-  let spin = 0;
-  S0.update = (dt) => {
-    spin += dt * (reduce ? 0 : 0.35);
-    big.rotation.z = spin;
-    pinion.rotation.z = -spin * (36 / 14) + Math.PI / 14;
+  scene.background = new THREE.Color('#0d0e20');
+  scene.environmentIntensity = 0.9;
+  const key = new THREE.DirectionalLight('#fff1e0', 3); key.position.set(-4, 9, 5); key.castShadow = true;
+  key.shadow.mapSize.set(2048, 2048); Object.assign(key.shadow.camera, { left: -4.5, right: 4.5, top: 4.5, bottom: -4.5, near: 0.5, far: 25 });
+  key.shadow.bias = -0.0004; key.shadow.normalBias = 0.02;
+  const rim = new THREE.DirectionalLight('#7cc8ff', 0.5); rim.position.set(6, 3, -6);
+  scene.add(key, rim);
+
+  const CYAN = new THREE.Color('#38BDF8'), AMBER = new THREE.Color('#F59E0B');
+  // What each hotspot means and where it leads. No invented values.
+  const HOT = {
+    cnc: { node: 'cnc_cell', tone: 'amber', kicker: 'Manufacturing & CI', title: 'CNC machining cell', body: 'Standard setup work and CIMCO prove-out took setup from 18% to 7% of job hours.', href: '#kaizen-story', link: 'Read the setup kaizen' },
+    fixture: { node: 'fixture', tone: 'amber', kicker: 'Engineering', title: 'Pallet and tombstone fixture', body: 'Redesigned fixturing took setup from 25 to 3 minutes, and is now standard on five machines.', href: '#p-fixturing', link: 'See the project' },
+    gateway: { node: 'gateway', tone: 'cyan', kicker: 'Data & Automation', title: 'Machine gateway', body: 'C# collectors read the FANUC controls and Python reads the Haas machines: utilization and lights-out hours on seven CNCs.', href: 'kpi-dashboard.html#monitoring', link: 'See the machine monitoring' },
+    erp: { node: 'erp_node', tone: 'cyan', kicker: 'Data & Automation', title: 'ERP data node', body: 'Epicor BAQs and native SQL on E2 feed one monthly snapshot across two plants.', href: 'kpi-dashboard.html#pipeline', link: 'See the data pipeline' },
+    analytics: { node: 'analytics', tone: 'cyan', kicker: 'Intelligence', title: 'Analytics station', body: 'One Power BI model with 111 KPIs across 10 departments for the monthly review.', href: 'kpi-dashboard.html', link: 'Open the KPI case study' },
+    quality: { node: 'quality_station', tone: 'cyan', kicker: 'Quality & Projects', title: 'Quality station', body: 'ISO 9001:2015 in 8 months, then 706 files mapped to a process and clause across two sites.', href: 'qms-restructure.html', link: 'Open the QMS case study' },
   };
-  S0.load = () => loadEnv('assets/hdr/machine-shop.hdr', S0);
+  const NODE_TO_KEY = Object.fromEntries(Object.entries(HOT).map(([k, v]) => [v.node, k]));
+
+  function factoryMaterial(src, ao) {
+    const std = o => new THREE.MeshStandardMaterial({ aoMap: ao, ...o });
+    switch (src.name) {
+      case 'paint_dark': return std({ color: '#2b333c', metalness: 0.35, roughness: 0.5 });
+      case 'paint_light': return std({ color: '#76818e', metalness: 0.3, roughness: 0.45 });
+      case 'steel_brushed': return std({ color: '#b8bfc7', metalness: 1, roughness: 0.32 });
+      case 'rubber': return std({ color: '#121417', metalness: 0, roughness: 0.9 });
+      case 'platform': return std({ color: '#161b26', metalness: 0.25, roughness: 0.62 });
+      case 'glass': return new THREE.MeshPhysicalMaterial({ color: '#a9c3d6', metalness: 0, roughness: 0.06, transparent: true, opacity: 0.22, depthWrite: false });
+      case 'emissive_cyan': return new THREE.MeshStandardMaterial({ color: '#0a2230', emissive: CYAN, emissiveIntensity: 1.3, roughness: 0.4 });
+      case 'emissive_amber': return new THREE.MeshStandardMaterial({ color: '#2a1a05', emissive: AMBER, emissiveIntensity: 1.2, roughness: 0.4 });
+      default: { const m = src.clone(); if (ao && 'aoMap' in m) m.aoMap = ao; return m; }
+    }
+  }
+
+  const objects = {}, anchors = {}, pulses = [];
+  let root = null;
+  S0.load = () => Promise.all([
+    loadEnv('assets/hdr/machine-shop.hdr', S0),
+    gltf.loadAsync('assets/models/connected-factory.glb'),
+    loadAO('assets/models/connected-factory-ao.webp').catch(() => null),
+  ]).then(([, g, ao]) => {
+    root = g.scene;
+    root.children.forEach(top => {
+      const cache = new Map(), entry = { mats: [] };
+      objects[top.name] = entry;
+      top.traverse(o => {
+        if (!o.isMesh) return;
+        const src = o.material;
+        if (!cache.has(src)) {
+          const m = factoryMaterial(src, ao);
+          m.userData.base = m.emissive ? m.emissive.clone() : null;
+          m.userData.baseI = m.emissiveIntensity ?? 0;
+          if (src.name === 'emissive_cyan') pulses.push(m);
+          cache.set(src, m); entry.mats.push(m);
+        }
+        o.material = cache.get(src);
+        const glow = src.name === 'glass' || src.name.startsWith('emissive_');
+        o.castShadow = !glow; o.receiveShadow = true;
+      });
+    });
+    Object.keys(HOT).forEach(k => { const n = root.getObjectByName('hotspot_' + k); if (n) anchors[k] = n; });
+    // the fixture and gateway sit close from this view; lift the fixture marker so the 44 px targets don't overlap
+    if (anchors.fixture) anchors.fixture.position.y += 0.35;
+    scene.add(root);
+    hud.init();
+  });
+
+  let t0 = 0;
+  S0.update = (dt) => {
+    t0 += reduce ? 0 : dt;
+    pulses.forEach((m, i) => { m.emissiveIntensity = m.userData.baseI * (0.85 + 0.15 * Math.sin(t0 * 0.9 + i)); });
+  };
+
+  // ---------- Hotspots: real buttons placed over the canvas, plus a non-modal panel ----------
+  const hud = {
+    wrap: document.getElementById('hotspots'), panel: document.getElementById('hotspot-panel'),
+    buttons: [], active: null, shown: false, heroIn: true, ready: false,
+    init() {
+      if (!this.wrap) return;
+      this.buttons = Array.from(this.wrap.querySelectorAll('[data-hotspot]'));
+      this.buttons.forEach(b => {
+        const h = HOT[b.dataset.hotspot];
+        if (!h || !anchors[b.dataset.hotspot]) { b.hidden = true; return; }
+        b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', 'hotspot-panel');
+        b.addEventListener('click', e => this.select(b.dataset.hotspot, e.detail === 0));
+      });
+      document.getElementById('hp-close')?.addEventListener('click', () => this.close(true));
+      document.addEventListener('keydown', e => {
+        if (e.key !== 'Escape' || !this.active) return;
+        this.close(this.panel.contains(document.activeElement) || this.buttons.includes(document.activeElement));
+      });
+      const hero = document.getElementById('top');
+      new IntersectionObserver(([e]) => { this.heroIn = e.intersectionRatio > 0.45; }, { threshold: [0, 0.45, 1] }).observe(hero);
+      this.ready = true;
+    },
+    highlight(k, on) {
+      const h = HOT[k], obj = h && objects[h.node]; if (!obj) return;
+      obj.mats.forEach(m => {
+        if (!m.emissive || m.name.startsWith('emissive_')) return;
+        if (on) { m.emissive.copy(h.tone === 'amber' ? AMBER : CYAN); m.emissiveIntensity = 0.16; }
+        else { m.emissive.copy(m.userData.base); m.emissiveIntensity = m.userData.baseI; }
+      });
+    },
+    select(k, fromKeyboard) {
+      if (this.active === k) { this.close(true); return; }
+      if (this.active) this.highlight(this.active, false);
+      this.active = k; this.highlight(k, true);
+      const h = HOT[k], p = this.panel;
+      this.buttons.forEach(b => b.setAttribute('aria-expanded', String(b.dataset.hotspot === k)));
+      p.dataset.tone = h.tone;
+      p.querySelector('#hp-kicker').textContent = h.kicker;
+      p.querySelector('#hp-title').textContent = h.title;
+      p.querySelector('#hp-body').textContent = h.body;
+      const a = p.querySelector('#hp-link'); a.href = h.href; a.textContent = h.link;
+      p.hidden = false;
+      if (fromKeyboard) p.querySelector('#hp-title').focus();
+    },
+    close(restore) {
+      if (!this.active) return;
+      const was = this.active;
+      this.highlight(was, false); this.active = null;
+      this.buttons.forEach(b => b.setAttribute('aria-expanded', 'false'));
+      this.panel.hidden = true;
+      if (restore) this.buttons.find(b => b.dataset.hotspot === was)?.focus();
+    },
+    // called every frame after rendering
+    place(camera, visible) {
+      if (!this.ready) return;
+      const show = visible && this.heroIn && !narrow;
+      if (show !== this.shown) {
+        this.shown = show; this.wrap.hidden = !show;
+        if (!show) this.close(false);
+      }
+      if (!show) return;
+      const w = canvas.clientWidth, h = canvas.clientHeight, v = new THREE.Vector3();
+      this.buttons.forEach(b => {
+        const a = anchors[b.dataset.hotspot]; if (!a) return;
+        a.getWorldPosition(v).project(camera);
+        const x = (v.x * 0.5 + 0.5) * w, y = (-v.y * 0.5 + 0.5) * h;
+        b.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px)`;
+        b.dataset.hidden = String(x < 24 || x > innerWidth - 24 || y < 70 || y > innerHeight - 24);
+      });
+    },
+    // clicking the 3D object itself opens the same panel
+    pick(e, camera) {
+      if (!this.shown || !root) return;
+      const r = canvas.getBoundingClientRect(), ndc = new THREE.Vector2((e.clientX - r.left) / r.width * 2 - 1, -((e.clientY - r.top) / r.height) * 2 + 1);
+      const ray = new THREE.Raycaster(); ray.setFromCamera(ndc, camera);
+      const hit = ray.intersectObject(root, true)[0]; if (!hit) return;
+      let o = hit.object; while (o && o.parent !== root) o = o.parent;
+      const k = o && NODE_TO_KEY[o.name]; if (k) this.select(k, false);
+    },
+  };
+  S0.hud = hud;
 }
 
 // =====================================================================
@@ -274,7 +386,6 @@ S2.shift = 0.22;
   catcher.rotation.x = -Math.PI / 2; catcher.position.y = 0.002; catcher.receiveShadow = true; scene.add(catcher);
   S2.update = (dt, t) => { car.position.y = reduce ? 0 : Math.sin(t * 2.2) * 0.003; };
   // ambient occlusion baked in Blender (Cycles, 0.12 m reach) onto each model's own UVs; glTF UVs are not flipped
-  const loadAO = url => texLoader.loadAsync(url).then(t => { t.flipY = false; t.anisotropy = 4; return t; });
   S2.load = () => Promise.all([
     loadEnv('assets/hdr/dirt-road.hdr', S2),
     Promise.all([gltf.loadAsync('assets/models/baja-chassis.glb'), loadAO('assets/models/baja-chassis-ao.webp')]).then(([g, ao]) => {
@@ -590,6 +701,14 @@ window.addEventListener('pointermove', e => {
   set.pitch = THREE.MathUtils.clamp(set.pitch + dy * 0.003, set.minPitch, set.maxPitch);
 });
 window.addEventListener('pointerup', () => { dragging = false; document.body.style.cursor = ''; });
+// a click (not a drag) on a factory object opens its hotspot panel
+let downX = 0, downY = 0;
+window.addEventListener('pointerdown', e => { downX = e.clientX; downY = e.clientY; }, true);
+window.addEventListener('click', e => {
+  if (Math.hypot(e.clientX - downX, e.clientY - downY) > 6) return;
+  if (e.target.closest('a, button, input, summary, .copy, .hotspot-panel, .topbar, .results, .featured')) return;
+  S0.hud.pick(e, S0.camera);
+});
 
 let lastW = 0, lastH = 0;
 function resize() {
@@ -627,7 +746,7 @@ function placeCamera(set, dt, active) {
     tilt.y += (pointer.y - tilt.y) * Math.min(1, dt * 2.5);
   }
   const yaw = set.yaw + tilt.x * 0.12, pitch = THREE.MathUtils.clamp(set.pitch + tilt.y * 0.05, set.minPitch, set.maxPitch);
-  const c = set.camera, d = set.dist * (narrow ? 1.25 : 1);
+  const c = set.camera, d = set.dist * (narrow ? (set.narrowScale ?? 1.25) : 1);
   c.position.set(set.target.x + Math.sin(yaw) * Math.cos(pitch) * d, set.target.y + Math.sin(pitch) * d + set.height, set.target.z + Math.cos(yaw) * Math.cos(pitch) * d);
   c.lookAt(set.target);
   c.updateMatrixWorld();
@@ -696,6 +815,7 @@ function loop() {
   mix.uniforms.uTime.value = t % 10;
   renderer.setRenderTarget(null);
   composer.render(dt);
+  S0.hud.place(S0.camera, S0.loaded && stageF < 0.35);
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);

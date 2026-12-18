@@ -3,18 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prashanth Kathiresan · Continuous Improvement Engineer</title>
+<title>Prashanth Kathiresan · Engineering &amp; Operations</title>
+<link rel="canonical" href="https://sp109125.github.io/Portfolio/">
 <meta name="description" content="Continuous Improvement Engineer in Michigan. Setup cut from 25 to 3 minutes, ISO 9001 in 8 months, machine monitoring built in-house. Builder of Pentaview. Guitar, hiking, sailing, skydiving, and learning to fly.">
 <meta name="theme-color" content="#17163a">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Prashanth Kathiresan · Continuous Improvement Engineer">
-<meta property="og:description" content="I make factories faster, then build the data to prove it. Scroll through it in 3D.">
+<meta property="og:description" content="I make factories faster, then build the data that proves it.">
 <meta property="og:url" content="https://sp109125.github.io/Portfolio/">
-<meta property="og:image" content="https://sp109125.github.io/Portfolio/images/og.png">
+<meta property="og:image" content="https://sp109125.github.io/Portfolio/images/og-factory.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=14">
+<link rel="stylesheet" href="css/site.css?v=15">
 <link rel="stylesheet" href="css/story.css?v=2">
 <script>document.documentElement.classList.add('js');</script>
 <script type="importmap">{ "imports": { "three": "./js/vendor/three.min.js" } }</script>
@@ -25,6 +26,22 @@
 
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="scrim" aria-hidden="true"></div>
+<div class="hotspots" id="hotspots" hidden>
+  <button type="button" class="hotspot" data-hotspot="cnc"><span class="hotspot-tip">CNC machining cell</span></button>
+  <button type="button" class="hotspot" data-hotspot="fixture"><span class="hotspot-tip">Fixture and workpiece</span></button>
+  <button type="button" class="hotspot" data-hotspot="gateway"><span class="hotspot-tip">Machine gateway</span></button>
+  <button type="button" class="hotspot" data-hotspot="erp"><span class="hotspot-tip">ERP data node</span></button>
+  <button type="button" class="hotspot" data-hotspot="analytics"><span class="hotspot-tip">Analytics station</span></button>
+  <button type="button" class="hotspot" data-hotspot="quality"><span class="hotspot-tip">Quality station</span></button>
+  <p class="scene-label">Conceptual connected factory</p>
+</div>
+<aside class="hotspot-panel" id="hotspot-panel" hidden aria-labelledby="hp-title">
+  <p class="hp-kicker" id="hp-kicker"></p>
+  <h2 class="hp-title" id="hp-title" tabindex="-1"></h2>
+  <p class="hp-body" id="hp-body"></p>
+  <a class="hp-link" id="hp-link" href="#"></a>
+  <button type="button" class="hp-close" id="hp-close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="sr-only">Close</span></button>
+</aside>
 
 <header class="topbar">
   <a class="mark" href="#top" aria-label="Prashanth Kathiresan, back to the top"><span class="mark-full">Prashanth Kathiresan</span><span class="mark-short" aria-hidden="true">PK</span></a>
@@ -50,32 +67,26 @@
   <!-- 0 · HERO -->
   <section class="stage hero" id="top" data-stage="0">
     <div class="copy">
-      <p class="hello">Hi, I'm</p>
-      <h1>Prashanth<br>Kathiresan</h1>
-      <p class="lede">I make factories faster, then build the data that proves it.</p>
-      <p class="sub">Continuous Improvement Engineer at Uniloy · MS Industrial Engineering · Adrian, Michigan</p>
+      <p class="hello eyebrow">Prashanth Kathiresan / Engineering &amp; Operations</p>
+      <h1 class="statement">I make factories faster, then build the data that proves it.</h1>
+      <p class="sub">Connecting manufacturing engineering, automation, and data intelligence to deliver measurable operational improvements.</p>
       <div class="actions">
-        <a class="btn btn-sun btn-lead" href="#featured">Explore projects
+        <a class="btn btn-sun btn-lead" href="#work">Explore My Work
           <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
-        <a class="btn" href="mailto:prashanthkathiresan@gmail.com">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v12H3z M3 6l9 7 9-7"/></svg>Email me</a>
-        <a class="btn" href="Prashanth-Kathiresan-Resume.pdf" download>
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v11 M7 10l5 5 5-5 M5 20h14"/></svg>Résumé</a>
-        <a class="btn btn-ghost" href="https://www.linkedin.com/in/prashanth-kathiresan/">LinkedIn</a>
+        <a class="btn" href="quick.html">Quick Overview</a>
+        <a class="btn btn-ghost" href="Prashanth-Kathiresan-Resume.pdf" download>Résumé (PDF)</a>
       </div>
+      <dl class="hero-metrics">
+        <div><dt>setup-time reduction, 25 to 3 min</dt><dd>88%</dd></div>
+        <div><dt>operational KPIs in Power BI</dt><dd>111</dd></div>
+        <div><dt>CNC machines connected</dt><dd>7</dd></div>
+      </dl>
     </div>
     <p class="hint hint-drag"><span class="dot"></span>Drag to look around · scroll to travel</p>
   </section>
 
-  <!-- 1 · WORK -->
-  <section class="stage work" id="work" data-stage="1">
-    <div class="copy">
-      <h2>Minutes, found on the shop floor</h2>
-      <p class="intro">The fixture you see here indexes like a horizontal machining center. Every face it turns is a setup someone no longer has to do. Here's what that looks like in numbers.</p>
-    </div>
-  </section>
-
-  <section class="stage work" id="featured" data-stage="1" aria-labelledby="featured-title">
+  <!-- 1 · WORK: featured and results sit on the factory; the kaizen and explorer on the tombstone -->
+  <section class="stage work" id="work" data-stage="0" aria-labelledby="featured-title">
     <div class="copy wide">
       <h2 id="featured-title">Start with these three</h2>
       <p class="intro">One kaizen told step by step, and two full case studies. Each opens with the problem and ends with the result.</p>
@@ -87,7 +98,8 @@
           <ul class="methods" role="list"><li>Standard work</li><li>CIMCO prove-out</li><li>Operator training</li></ul>
           <p class="go" aria-hidden="true">Read the story <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
         </li>
-        <li class="feature">
+        <li class="feature feature-img">
+          <figure class="feature-media"><img src="images/kpi-dash-preview.webp" width="1024" height="675" loading="lazy" decoding="async" alt="The KPI dashboard demo from the case study: department tabs, KPI tiles and a monthly utilization chart, built with sample data."><figcaption>Sample data</figcaption></figure>
           <h3><a href="kpi-dashboard.html">One KPI model, two plants</a></h3>
           <p class="challenge">Two plants on two ERPs, and no single view for the monthly review.</p>
           <p class="outcome"><b>111</b><small>KPIs, 10 departments</small></p>
@@ -105,12 +117,17 @@
     </div>
   </section>
 
-  <section class="stage work" data-stage="1">
+  <section class="stage work stack" id="impact" data-stage="0" aria-labelledby="impact-title">
+    <div class="copy">
+      <h2 id="impact-title">Outcomes, with the context behind them</h2>
+      <p class="intro">Each figure says what kind of result it is. Measured changes, annualized estimates, avoided costs and capacity potential are labelled separately.</p>
+    </div>
     <div class="results">
       <article class="result">
         <p class="tag">Fixturing kaizen</p>
         <p class="ba"><s>25</s> <b data-count="3">3</b><small>min setup</small></p>
         <p>Redesigned pallet and tombstone fixturing. Setup down 88%, now standard on five machines, about <strong>$120K a year</strong> in labor.</p>
+        <p class="kinds"><span>Measured</span><span class="est">$ annualized estimate</span></p>
         <details class="how"><summary>How I did it</summary>
           <p>I redesigned the fixturing for pallet and tombstone loading, which took setup from 25 minutes to 3. The design became the standard and now runs on five machines.</p>
         </details>
@@ -119,6 +136,7 @@
         <p class="tag">Setup kaizen</p>
         <p class="ba"><s>18%</s> <b data-count="7" data-suffix="%">7%</b><small>of job hours</small></p>
         <p>Setup fell from 18% to 7% of total job hours, opening capacity for about <strong>$1M in revenue</strong>.</p>
+        <p class="kinds"><span>Measured</span><span class="est">$ capacity potential</span></p>
         <details class="how"><summary>How I did it</summary>
           <p><b>Problem:</b> the floor had no common definition of setup time, so nobody could measure it.</p>
           <p><b>Measure:</b> I standardized the setup procedure, trained operators, and tracked prove-out time separately. The data showed programs weren't being proved out in the CIMCO simulator.</p>
@@ -129,6 +147,7 @@
         <p class="tag">Time study</p>
         <p class="ba"><b data-count="44" data-prefix="−" data-suffix="%">−44%</b><small>machining time</small></p>
         <p>9.65 hours cut from a Haas job, about <strong>$90K a year</strong> in labor.</p>
+        <p class="kinds"><span>Time study</span><span class="est">$ annualized estimate</span></p>
         <details class="how"><summary>How I did it</summary>
           <p>I compared the old and new Haas processes in a time study, which showed a 9.65-hour (44%) cut in machining time on the job.</p>
         </details>
@@ -137,6 +156,7 @@
         <p class="tag">Built, not bought</p>
         <p class="ba"><b data-count="7">7</b><small>CNCs monitored</small></p>
         <p>An in-house machine-monitoring dashboard instead of commercial systems quoted at <strong>$40K a year</strong>.</p>
+        <p class="kinds"><span>Count</span><span class="est">$ avoided cost</span></p>
         <details class="how"><summary>How I did it</summary>
           <p>I wrote data collectors in C# for the FANUC controls and Python for the Haas machines. They log utilization and lights-out hours on seven CNCs and feed the Operational Excellence dashboard.</p>
         </details>
@@ -145,6 +165,7 @@
         <p class="tag">Quality system</p>
         <p class="ba"><b data-count="8">8</b><small>months to ISO 9001</small></p>
         <p>Project-managed Uniloy's ISO 9001:2015 certification from gap analysis to certificate.</p>
+        <p class="kinds"><span>Project duration</span></p>
         <details class="how"><summary>How I did it</summary>
           <p>I evaluated the current processes, ran the gap analysis, wrote and reviewed the procedures, and built the QMS: procedure and form templates, the Document Change Request process, and training in TrainTrack so everyone learned the new procedures. As CI Engineer I later closed the audit findings that helped Uniloy pass its first external ISO audit.</p>
         </details>
@@ -153,6 +174,7 @@
         <p class="tag">Quality fixes</p>
         <p class="ba"><b data-count="165" data-prefix="−$" data-suffix="K">−$165K</b><small>rework cost</small></p>
         <p>Traced recurring supplier defects to wrong ERP master data and fixed the data.</p>
+        <p class="kinds"><span>Reported reduction</span></p>
         <details class="how"><summary>Also in quality</summary>
           <p>Helped clear a <b>$320K</b> Material Review Board backlog by speeding up decisions and corrective actions. Moved NCR and RMA tracking from Excel into the ERP for <b>30% faster</b> resolution. Built the supplier assessment program from scratch, and validated reverse-engineered parts with GOM Inspect, Geomagic Design X and Cp/Cpk studies.</p>
         </details>
@@ -194,92 +216,66 @@
     </div>
   </section>
 
-  <section class="stage work" data-stage="1">
-    <div class="copy wide">
-      <h2>Projects I've run</h2>
-      <p class="intro">Capital equipment, new-product builds and cross-site process changes, each run with a charter, a schedule and tracked action items.</p>
-      <div class="pm">
-        <article>
-          <h3>$3M mold shop upgrade</h3>
-          <p class="meta">Niigata machining centers + Haas 5-axis</p>
-          <p>Wrote the charter and timeline, ran weekly meetings, and tracked <b>58 action items</b> across CAD, CAM and production. Before the machines arrived I found the crane vendor, collected layouts, verified floor space, confirmed the quote, and kept space and electrical ready until installation was scheduled.</p>
-        </article>
-        <article>
-          <h3>Open-house machine build</h3>
-          <p class="meta">New product, built and commissioned to a fixed date</p>
-          <p>Planned the layout, assigned space, water, air and electrical work to each department, supervised two builders, tracked parts to the schedule and expedited the late ones. <b>Commissioned on time with zero faults.</b></p>
-        </article>
-        <article>
-          <h3>Two sites, one ISO 9001 QMS</h3>
-          <p class="meta">Quality system restructure · both sites</p>
-          <p>Rebuilt each site's QMS around ISO 9001:2015: <b>255</b> procedures reviewed, <b>330</b> gaps ranked by risk, <b>706</b> files mapped to a process and clause, a searchable portal per site, and <b>59</b> requests to align both into one company standard. <a href="qms-restructure.html">Read the case study</a></p>
-        </article>
-        <article>
-          <h3>ISO 9001:2015 in 8 months</h3>
-          <p class="meta">Uniloy's first certification</p>
-          <p>Gap analysis, procedures, document control, training and audit readiness, run as one project with a fixed deadline.</p>
-        </article>
-        <article>
-          <h3>Stage-gate for new products</h3>
-          <p class="meta">Gates 0–7 across six functions</p>
-          <p>Built an eight-gate framework with milestones and KPIs for Quality, Engineering, Planning, Purchasing, Cost and Build, plus 2D drawing reviews that caught missing drawings and GD&amp;T gaps before release.</p>
-        </article>
-        <article>
-          <h3>Fremont work-order flow</h3>
-          <p class="meta">Two sites, one process</p>
-          <p>Interviewed operators to map how work orders really moved, redesigned the flow into five signed-off stages from Sales to Production Manager, and standardized the Job Traveler across Tecumseh and Fremont.</p>
-        </article>
-        <article>
-          <h3>NPD build schedule</h3>
-          <p class="meta">Planned backward from the factory acceptance test</p>
-          <p>Scheduled the build backward from the FAT date with weekend and overtime what-if scenarios, automated daily BOM releases and executive status emails, and tracked FAT readiness.</p>
-        </article>
+  <section class="stage work" id="explorer" data-stage="1" aria-labelledby="explorer-title">
+    <div class="copy wide explorer">
+      <p class="tagline">Connected expertise · project library</p>
+      <h2 id="explorer-title">From the machine to the monthly review</h2>
+      <div class="ex-filters" role="group" aria-label="Show projects by discipline" hidden>
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-filter="mfg" aria-pressed="false">Manufacturing</button>
+        <button type="button" class="chip" data-filter="auto" aria-pressed="false">Automation</button>
+        <button type="button" class="chip" data-filter="intel" aria-pressed="false">Intelligence</button>
+        <button type="button" class="chip" data-filter="quality" aria-pressed="false">Quality &amp; Projects</button>
       </div>
-    </div>
-  </section>
 
-  <section class="stage work" data-stage="1">
-    <div class="copy wide">
-      <h2>Dashboards and data</h2>
-      <p class="intro">Dashboards that show where the time goes, built from the machine controls, Epicor and E2.</p>
-      <div class="dash">
-        <article>
-          <h3>Operational Excellence dashboard</h3>
-          <p>Machine data straight from the controls: C# collectors for FANUC, Python for Haas, tracking utilization and lights-out hours on 7 CNCs.</p>
-          <p class="kpis"><span>Utilization</span><span>Lights-out hours</span></p>
-        </article>
-        <article>
-          <h3>Plant KPI dashboard</h3>
-          <p><b>111 KPIs</b> in Power BI across 10 departments, from Machine Shop and Assembly to Aftersales, built from Epicor and E2 data, plus hand-off KPIs for the Fremont site.</p>
-          <p class="kpis"><span>Out of Sequence %</span><span>True Queue Hours</span></p>
-        </article>
-        <article>
-          <h3>Project tracker</h3>
-          <p>A Power BI project tracker with automated reminders in Power Automate cut missed deadlines by <b>40%</b>.</p>
-          <p class="kpis"><span>Power BI</span><span>Power Automate</span></p>
-        </article>
-        <article>
-          <h3>Capacity board</h3>
-          <p>A visual capacity board with daily stand-ups to track jobs and WIP on the floor, alongside first-piece inspection with in-process probing and a final CMM check.</p>
-          <p class="kpis"><span>Jobs</span><span>WIP</span></p>
-        </article>
+      <div class="ex-intros">
+        <div class="ex-intro" data-for="all">
+          <p>Four disciplines, one thread: change the floor, connect the machines, model the data, and keep the fix fixed. Pick one to see how it works and the projects behind it.</p>
+        </div>
+        <div class="ex-intro" data-for="mfg">
+          <h3 class="ex-title">Manufacturing</h3>
+          <ol class="flow" role="list"><li>Baseline</li><li>Root cause</li><li>Redesign</li><li>Validate</li></ol>
+          <p>Measure the floor the same way everywhere, find where the minutes go, change the fixture or the method, then prove the change held.</p>
+        </div>
+        <div class="ex-intro" data-for="auto">
+          <h3 class="ex-title">Automation</h3>
+          <ol class="flow" role="list"><li>FANUC / Haas</li><li>Collectors</li><li>Pipeline</li><li>Monitoring</li></ol>
+          <p>Read the controls directly: C# collectors for FANUC, Python for Haas. They log utilization and lights-out hours on seven CNCs and feed the Operational Excellence dashboard.</p>
+        </div>
+        <div class="ex-intro" data-for="intel">
+          <h3 class="ex-title">Intelligence</h3>
+          <ol class="flow" role="list"><li>Epicor / E2</li><li>Data model</li><li>DAX</li><li>Dashboards</li></ol>
+          <p>Two ERPs, one model: Epicor BAQs and native SQL on E2 land in a monthly snapshot, and DAX turns them into 111 KPIs across 10 departments.</p>
+        </div>
+        <div class="ex-intro" data-for="quality">
+          <h3 class="ex-title">Quality &amp; Projects</h3>
+          <ol class="flow" role="list"><li>Gap analysis</li><li>Procedures</li><li>Document control</li><li>Audit</li></ol>
+          <p>ISO 9001, CAPA, MRB and supplier audits are how a fix stays fixed, and every capital project runs with a charter, a schedule and tracked action items.</p>
+        </div>
       </div>
-      <div class="actions"><a class="btn btn-sun" href="kpi-dashboard.html">Open the KPI dashboard case study
-        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-      <p class="tools"><b>Tools:</b> Power BI (DAX, Power Query M, TMDL), SQL (Epicor BAQs, and native SQL on the E2 database), Power Automate, Python, C#, Excel VBA, Minitab, FANUC and Haas controller data.</p>
-    </div>
-  </section>
 
-  <section class="stage work" data-stage="1">
-    <div class="copy wide">
-      <h2>More on the floor</h2>
-      <ul class="ticks">
-        <li><b>$25K</b> Industry 4.0 grant, plus state TechCred funding to train employees</li>
-        <li><b>−11%</b> operating cost from 5S, visual boards and Gemba walks</li>
-        <li><b>−12%</b> warranty claims through corrective and preventive actions</li>
-        <li><b>OSHA</b> safety audits, and cross-training SOPs that cut training time 10%</li>
+      <p class="ex-count" id="ex-count" aria-live="polite"></p>
+      <ul class="lib" id="lib" role="list">
+        <li class="lib-item" id="p-fixturing" data-cat="mfg"><h3>Pallet and tombstone fixturing</h3><p class="problem">Setups on pallet and tombstone loads took 25 minutes.</p><p class="res">25 → 3 min setup, now standard on five machines</p><p class="techs">Fixture design · SolidWorks</p></li>
+        <li class="lib-item" data-cat="mfg"><h3><a href="#kaizen-story">Setup kaizen</a></h3><p class="problem">No common definition of setup time, so it couldn't be measured.</p><p class="res">Setup from 18% to 7% of job hours</p><p class="techs">Standard work · CIMCO · Training</p></li>
+        <li class="lib-item" data-cat="mfg"><h3>Haas process time study</h3><p class="problem">One Haas job was taking far longer than it should.</p><p class="res">9.65 h (44%) less machining time</p><p class="techs">Time study · CAM</p></li>
+        <li class="lib-item" data-cat="mfg"><h3>5S, visual boards and Gemba walks</h3><p class="problem">Waste that nobody on the floor could see day to day.</p><p class="res">−11% operating cost</p><p class="techs">5S · Visual management · Gemba</p></li>
+        <li class="lib-item" data-cat="mfg"><h3>Capacity board and first-piece inspection</h3><p class="problem">Jobs and WIP on the floor had no shared daily view.</p><p class="res">Daily stand-ups on a visual board, with in-process probing and a final CMM check</p><p class="techs">Visual management · CMM</p></li>
+        <li class="lib-item" data-cat="auto"><h3><a href="kpi-dashboard.html#monitoring">Machine monitoring</a></h3><p class="problem">Commercial monitoring was quoted at $40K a year.</p><p class="res">Seven CNCs logging utilization and lights-out hours</p><p class="techs">C# · Python · FANUC · Haas</p></li>
+        <li class="lib-item" data-cat="auto"><h3>Industry 4.0 grant and TechCred training</h3><p class="problem">Funding to modernize equipment and train people.</p><p class="res">$25K Industry 4.0 grant, plus state TechCred funding</p><p class="techs">Grant writing · Training plans</p></li>
+        <li class="lib-item" data-cat="intel"><h3><a href="kpi-dashboard.html">Plant KPI model</a></h3><p class="problem">Two plants, two ERPs, no single monthly view.</p><p class="res">111 KPIs across 10 departments</p><p class="techs">Power BI · DAX · SQL</p></li>
+        <li class="lib-item" data-cat="intel"><h3>Project tracker with automated reminders</h3><p class="problem">Deadlines slipped without anyone noticing in time.</p><p class="res">40% fewer missed deadlines</p><p class="techs">Power BI · Power Automate</p></li>
+        <li class="lib-item" data-cat="quality"><h3><a href="qms-restructure.html">ISO 9001:2015 in 8 months</a></h3><p class="problem">The company's first certification, against a fixed deadline.</p><p class="res">Certified; audit findings later closed for the first external audit</p><p class="techs">ISO 9001 · Document control · TrainTrack</p></li>
+        <li class="lib-item" data-cat="quality"><h3><a href="qms-restructure.html">Two sites, one ISO 9001 QMS</a></h3><p class="problem">No line from a file to an ISO clause, at either site.</p><p class="res">255 procedures reviewed, 330 gaps ranked, 706 files mapped</p><p class="techs">ISO 9001 · Gap analysis · Portals</p></li>
+        <li class="lib-item" data-cat="quality"><h3>Supplier quality and MRB</h3><p class="problem">Recurring supplier defects and a $320K MRB backlog.</p><p class="res">−$165K rework; NCR and RMA tracking moved into the ERP, 30% faster resolution</p><p class="techs">ERP master data · GOM Inspect · Cp/Cpk</p></li>
+        <li class="lib-item" data-cat="quality"><h3>Corrective and preventive actions</h3><p class="problem">Warranty claims repeating for known causes.</p><p class="res">−12% warranty claims; OSHA audits and cross-training SOPs that cut training time 10%</p><p class="techs">CAPA · 8D · FMEA</p></li>
+        <li class="lib-item" data-cat="quality"><h3>$3M mold shop upgrade</h3><p class="problem">Niigata machining centers and a Haas 5-axis to install without stopping the shop.</p><p class="res">Charter, timeline and 58 tracked action items across CAD, CAM and production</p><p class="techs">Project management · Capital equipment</p></li>
+        <li class="lib-item" data-cat="quality"><h3>Open-house machine build</h3><p class="problem">A new product to build and commission to a fixed date.</p><p class="res">Commissioned on time with zero faults</p><p class="techs">Layout · Scheduling · Expediting</p></li>
+        <li class="lib-item" data-cat="quality"><h3>Stage-gate for new products</h3><p class="problem">New products released with missing drawings and GD&amp;T gaps.</p><p class="res">Gates 0–7 with milestones and KPIs across six functions</p><p class="techs">Stage-gate · Drawing review</p></li>
+        <li class="lib-item" data-cat="quality"><h3>Fremont work-order flow</h3><p class="problem">Work orders moved differently at each site.</p><p class="res">Five signed-off stages and one Job Traveler across two sites</p><p class="techs">Process mapping · Standard work</p></li>
+        <li class="lib-item" data-cat="quality"><h3>NPD build schedule</h3><p class="problem">A build that had to land on the factory acceptance test date.</p><p class="res">Backward schedule with what-ifs, automated daily BOM releases and status emails</p><p class="techs">Scheduling · Automation</p></li>
       </ul>
-
+      <p class="tools"><b>Tools:</b> Power BI (DAX, Power Query M, TMDL), SQL (Epicor BAQs, and native SQL on the E2 database), Power Automate, Python, C#, Excel VBA, Minitab, FANUC and Haas controller data.</p>
     </div>
   </section>
 
@@ -393,27 +389,41 @@
   </section>
 
   <!-- 5 · CONTACT -->
-  <section class="stage contact" id="about" data-stage="5">
-    <div class="copy wide">
-      <h2>What I work with</h2>
-      <dl class="kit">
-        <div><dt>Shop floor</dt><dd>CNC machining, fixturing, setup reduction, DFM, layout and capacity planning, CIMCO, TIG welding</dd></div>
-        <div><dt>Projects</dt><dd>Charters, schedules and action tracking, capital equipment, stage-gate NPD, facility layout, cross-site process design</dd></div>
-        <div><dt>Improvement</dt><dd>Lean Six Sigma Green Belt, kaizen, VSM, 5S, Gemba, FMEA, 8D, SPC, Cp/Cpk</dd></div>
-        <div><dt>Quality</dt><dd>ISO 9001:2015 Internal Auditor, QMS, CAPA, MRB, supplier audits, OSHA 30</dd></div>
-        <div><dt>Data</dt><dd>Power BI, Power Query, Power Automate, SQL, Python, C#, Excel VBA, Minitab</dd></div>
-        <div><dt>Design</dt><dd>SolidWorks, Fusion 360, ANSYS, GOM Inspect, Geomagic Design X, Epicor and E2 ERP</dd></div>
-      </dl>
-      <h3 class="path-title">The path here</h3>
-      <ol class="path">
-        <li><span>2012–16</span><p><b>PSG Polytechnic</b> · diploma and 1,900 hours on lathes, mills, foundry and FANUC CNC</p></li>
-        <li><span>2014–17</span><p><b>Internships</b> · RAMM Precision (collets, wire EDM), Flow Link Systems (value stream mapping, +7%), UTM Malaysia (CFD)</p></li>
-        <li><span>2016–19</span><p><b>KPR Institute</b> · BE Mechanical, Baja SAE captain, SAE club president</p></li>
-        <li><span>2019–21</span><p><b>Harvest Hi-Tech</b> · Product Engineer: cycle time −20%, CAD errors −31%, reliability +9%</p></li>
-        <li><span>2022–24</span><p><b>Western Michigan University</b> · MS Industrial Engineering, and student supervisor at the dining center</p></li>
-        <li><span>2023–24</span><p><b>Uniloy</b> (blow-molding machinery) · Quality Engineer</p></li>
-        <li><span>2024–now</span><p><b>Uniloy</b> · Continuous Improvement Engineer</p></li>
-      </ol>
+  <section class="stage contact" id="about" data-stage="5" aria-labelledby="about-title">
+    <div class="copy wide about">
+      <h2 id="about-title">Machinist's hands, engineer's notebook, analyst's laptop</h2>
+      <div class="about-body">
+        <p class="about-lede">I started on lathes, mills and FANUC controls, studied mechanical and then industrial engineering, and now work as a Continuous Improvement Engineer at Uniloy, a blow-molding machinery maker in Michigan. My work runs from the fixture on the pallet to the query behind the monthly review, and I like being able to prove a change with data I built myself.</p>
+        <details class="fold">
+          <summary>Career</summary>
+          <ol class="path" role="list">
+            <li><span>2024–now</span><p><b>Uniloy</b> · Continuous Improvement Engineer</p></li>
+            <li><span>2023–24</span><p><b>Uniloy</b> · Quality Engineer</p></li>
+            <li><span>2019–21</span><p><b>Harvest Hi-Tech</b> · Product Engineer: cycle time −20%, CAD errors −31%, reliability +9%</p></li>
+            <li><span>2014–17</span><p><b>Internships</b> · RAMM Precision (collets, wire EDM), Flow Link Systems (value stream mapping, +7%), UTM Malaysia (CFD)</p></li>
+          </ol>
+        </details>
+        <details class="fold">
+          <summary>Education</summary>
+          <ol class="path" role="list">
+            <li><span>2022–24</span><p><b>Western Michigan University</b> · MS Industrial Engineering, and student supervisor at the dining center</p></li>
+            <li><span>2016–19</span><p><b>KPR Institute</b> · BE Mechanical, Baja SAE captain, SAE club president</p></li>
+            <li><span>2012–16</span><p><b>PSG Polytechnic</b> · diploma and 1,900 hours on lathes, mills, foundry and FANUC CNC</p></li>
+          </ol>
+        </details>
+        <details class="fold">
+          <summary>Credentials and tools</summary>
+          <dl class="kit">
+            <div><dt>Credentials</dt><dd>Lean Six Sigma Green Belt, ISO 9001:2015 Internal Auditor, OSHA 30</dd></div>
+            <div><dt>Shop floor</dt><dd>CNC machining, fixturing, setup reduction, DFM, layout and capacity planning, CIMCO, TIG welding</dd></div>
+            <div><dt>Projects</dt><dd>Charters, schedules and action tracking, capital equipment, stage-gate NPD, facility layout, cross-site process design</dd></div>
+            <div><dt>Improvement</dt><dd>Kaizen, VSM, 5S, Gemba, FMEA, 8D, SPC, Cp/Cpk</dd></div>
+            <div><dt>Quality</dt><dd>QMS, CAPA, MRB, supplier audits</dd></div>
+            <div><dt>Data</dt><dd>Power BI, Power Query, Power Automate, SQL, Python, C#, Excel VBA, Minitab</dd></div>
+            <div><dt>Design</dt><dd>SolidWorks, Fusion 360, ANSYS, GOM Inspect, Geomagic Design X, Epicor and E2 ERP</dd></div>
+          </dl>
+        </details>
+      </div>
     </div>
   </section>
 
@@ -438,7 +448,7 @@
 <script src="js/vendor/gsap.min.js" defer></script>
 <script src="js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="js/story.js?v=1" defer></script>
-<script src="js/site.js?v=6" defer></script>
-<script type="module" src="js/scene.js?v=13"></script>
+<script src="js/site.js?v=7" defer></script>
+<script type="module" src="js/scene.js?v=14"></script>
 </body>
 </html>

@@ -47,3 +47,13 @@ Upload the new PDF with **Add file → Upload files**, named exactly `Prashanth-
 
 - File names are case-sensitive on GitHub Pages.
 - If you add a custom domain, update the `og:url` and `og:image` lines at the top of `index.html`.
+
+## Hybrid with Concept C (branch `redesign-hybrid`)
+
+The current site stays the base (look, 3D scroll story, Baja, Pentaview, Off the clock, Contact), with these Concept C pieces added:
+
+- **Hero:** Concept C wording and three metrics. The opening 3D set is now a conceptual connected factory (`assets/models/connected-factory.glb`, built in Blender) instead of the gears, with six hotspot buttons that open a short panel and link to the matching work.
+- **Results:** result-type tags (measured, annualized estimate, avoided cost, capacity potential) on each card.
+- **Work explorer:** Concept C's expertise tabs and project library merged into one section; the discipline buttons filter 18 projects (`?filter=mfg|auto|intel|quality`).
+- **About:** short intro with fold-out Career, Education, and Credentials and tools.
+- Smoke tests: `python3 -m http.server 8765` then `node tests/smoke.mjs`.

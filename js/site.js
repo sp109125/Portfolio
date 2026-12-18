@@ -38,9 +38,12 @@
       entries.forEach(function (e) {
         if (!e.isIntersecting) return;
         var s = +e.target.getAttribute('data-stage');
-        dots.forEach(function (d, i) { d.classList.toggle('is-on', i === s); });
-        // top bar: Work covers the shop-floor stage; About and Contact are their own sections
-        var here = s === 1 ? 'work' : (e.target.id === 'about' || e.target.id === 'contact') ? e.target.id : '';
+        // featured work and results share the factory with the hero, but belong to Work
+        var isWork = s === 1 || (s === 0 && e.target.id !== 'top');
+        var dot = isWork ? 1 : s;
+        dots.forEach(function (d, i) { d.classList.toggle('is-on', i === dot); });
+        // top bar: Work covers the work sections; About and Contact are their own sections
+        var here = isWork ? 'work' : (e.target.id === 'about' || e.target.id === 'contact') ? e.target.id : '';
         navLinks.forEach(function (a) {
           if (a.getAttribute('data-nav') === here) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
         });
@@ -125,4 +128,35 @@
   if (strum) strum.addEventListener('click', function () {
     chord.forEach(function (f, i) { pluck(f, i * 0.035, 0.22); setTimeout(function () { ring(strings[i]); }, i * 35); });
   });
+
+  // ---- Work explorer: discipline buttons filter the project library; ?filter= makes a view shareable ----
+  var exBar = document.querySelector('.ex-filters');
+  if (exBar) {
+    var exItems = Array.prototype.slice.call(document.querySelectorAll('.lib-item'));
+    var exIntros = Array.prototype.slice.call(document.querySelectorAll('.ex-intro'));
+    var exCount = document.getElementById('ex-count');
+    var exNames = { all: '', mfg: 'Manufacturing', auto: 'Automation', intel: 'Intelligence', quality: 'Quality & Projects' };
+    var applyFilter = function (f, push) {
+      if (!(f in exNames)) f = 'all';
+      var shown = 0;
+      exItems.forEach(function (it) { var on = f === 'all' || it.dataset.cat === f; it.hidden = !on; if (on) shown++; });
+      exIntros.forEach(function (el) { el.hidden = el.dataset.for !== f; });
+      exBar.querySelectorAll('[data-filter]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.filter === f)); });
+      exCount.textContent = 'Showing ' + shown + ' of ' + exItems.length + ' projects' + (f === 'all' ? '' : ' · ' + exNames[f]);
+      if (push) {
+        var url = new URL(window.location.href);
+        if (f === 'all') url.searchParams.delete('filter'); else url.searchParams.set('filter', f);
+        history.replaceState(null, '', url);
+      }
+    };
+    exBar.hidden = false;
+    exBar.addEventListener('click', function (e) { var b = e.target.closest('[data-filter]'); if (b) applyFilter(b.dataset.filter, true); });
+    applyFilter(new URLSearchParams(window.location.search).get('filter') || 'all', false);
+    // a link to one project (e.g. from a factory hotspot) clears the filter so the project is visible
+    document.addEventListener('click', function (e) {
+      var a = e.target.closest('a[href^="#p-"]');
+      var target = a && document.querySelector(a.getAttribute('href'));
+      if (target && target.hidden) applyFilter('all', true);
+    }, true);
+  }
 })();
