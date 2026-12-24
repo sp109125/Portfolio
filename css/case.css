@@ -34,7 +34,7 @@ main { max-width: 1120px; margin: 0 auto; padding: 0 var(--gutter) 5rem; }
 .scale li:first-child { border-left: 0; padding-left: 0; }
 .scale b { display: block; font-size: clamp(1.8rem, 1.2rem + 1.6vw, 2.6rem); font-weight: 800; font-stretch: 110%; line-height: 1; color: var(--sun); }
 .scale span { display: block; margin-top: .35rem; font-family: var(--mono); font-size: .75rem; color: var(--text-2); }
-.role-facts { display: grid; grid-template-columns: 1.8fr 1fr 1.2fr 1.4fr; gap: 1rem 2rem; margin: 1.6rem 0 0; }
+.role-facts { display: grid; grid-template-columns: 1.6fr 1.3fr 1fr 1.1fr 1.3fr; gap: 1rem 1.6rem; margin: 1.6rem 0 0; }
 .role-facts dt { font-family: var(--mono); font-size: .75rem; color: var(--sun); }
 .role-facts dd { margin: .25rem 0 0; color: var(--text-2); font-size: .98rem; }
 .sample-note { display: flex; gap: .6rem; align-items: flex-start; margin: 1.6rem 0 0; padding: .85rem 1rem; border-radius: 12px; background: rgb(255 200 87 / .08); border: 1px solid rgb(255 200 87 / .3); color: var(--text-2); font-size: .95rem; max-width: 60rem; }

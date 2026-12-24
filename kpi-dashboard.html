@@ -13,7 +13,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css?v=17">
-<link rel="stylesheet" href="css/case.css?v=9">
+<link rel="stylesheet" href="css/case.css?v=10">
 </head>
 <body class="case">
 <a class="skip" href="#main">Skip to the case study</a>
@@ -41,7 +41,8 @@
       <li><b>~130</b><span>DAX measures</span></li>
     </ul>
     <dl class="role-facts">
-      <div><dt>My role</dt><dd>Built the model, the DAX and the monthly snapshot, and wrote the machine-data collectors</dd></div>
+      <div><dt>My role</dt><dd>Built all of it: the data pulls, the model, the DAX, the monthly snapshot and the machine-data collectors</dd></div>
+      <div><dt>Team</dt><dd>Just me. IT gave me access to the systems</dd></div>
       <div><dt>Used by</dt><dd>The leadership team, every month</dd></div>
       <div><dt>Scope</dt><dd>Two plants on two ERPs</dd></div>
       <div><dt>Timeline</dt><dd>About a year, as a side project next to my main work</dd></div>
@@ -78,7 +79,7 @@
   <section class="case-sec" id="pipeline">
     <h2>From two ERPs to one leadership review</h2>
     <ol class="flow">
-      <li><b>Sources</b><span>Site A: Epicor ERP through its REST API and BAQs, plus tracker workbooks.<br>Site B: the E2 shop system's SQL database, a helpdesk and payroll.</span></li>
+      <li><b>Sources</b><span>Site A: Epicor ERP through API requests I set up, plus tracker workbooks.<br>Site B: SQL I wrote against the E2 shop system's database, plus a helpdesk and payroll.</span></li>
       <li><b>Power BI model</b><span>Star and snowflake schema around one shared date table with working days and holidays, so one slicer filters both sites.</span></li>
       <li><b>One definition per KPI</b><span>Where the two ERPs record the same thing differently, the measure absorbs the difference and the difference is documented.</span></li>
       <li><b>Monthly DAX snapshot</b><span>A single DAX query exports every KPI with its month value, YTD by type, unit, direction and target.</span></li>
