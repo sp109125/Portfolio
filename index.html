@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prashanth Kathiresan · Continuous Improvement Engineer</title>
+<link rel="canonical" href="https://sp109125.github.io/Portfolio/">
+<meta name="description" content="Continuous Improvement Engineer in Michigan. Setup cut from 25 to 3 minutes, ISO 9001 in 8 months, machine monitoring built in-house and one Power BI model for two plants.">
+<meta name="theme-color" content="#17163a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Prashanth Kathiresan · Continuous Improvement Engineer">
+<meta property="og:description" content="I make factories faster, then build the data that proves it.">
+<meta property="og:url" content="https://sp109125.github.io/Portfolio/">
+<meta property="og:image" content="https://sp109125.github.io/Portfolio/images/og-factory.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/site.css?v=17">
+<link rel="stylesheet" href="css/story.css?v=3">
+<script>document.documentElement.classList.add('js');</script>
+<script type="importmap">{ "imports": { "three": "./js/vendor/three.min.js" } }</script>
+<script type="application/ld+json">
+{ "@context": "https://schema.org", "@type": "Person",
+  "name": "Prashanth Kathiresan", "jobTitle": "Continuous Improvement Engineer",
+  "worksFor": { "@type": "Organization", "name": "Uniloy" },
+  "alumniOf": [ { "@type": "CollegeOrUniversity", "name": "Western Michigan University" }, { "@type": "CollegeOrUniversity", "name": "Anna University" } ],
+  "url": "https://sp109125.github.io/Portfolio/",
+  "sameAs": [ "https://www.linkedin.com/in/prashanth-kathiresan/" ] }
+</script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+
+<div id="stills" aria-hidden="true"><picture>
+  <source media="(max-width: 900px)" srcset="assets/stills/phone-0.webp">
+  <img src="assets/stills/desk-0.webp" alt="" fetchpriority="high" decoding="async">
+</picture></div>
+<canvas id="scene" aria-hidden="true"></canvas>
+<div class="scrim" aria-hidden="true"></div>
+<div class="hotspots" id="hotspots" hidden>
+  <button type="button" class="hotspot" data-hotspot="cnc"><span class="hotspot-tip">CNC machining cell</span></button>
+  <button type="button" class="hotspot" data-hotspot="fixture"><span class="hotspot-tip">Fixture and workpiece</span></button>
+  <button type="button" class="hotspot" data-hotspot="gateway"><span class="hotspot-tip">Machine gateway</span></button>
+  <button type="button" class="hotspot" data-hotspot="erp"><span class="hotspot-tip">ERP data node</span></button>
+  <button type="button" class="hotspot" data-hotspot="analytics"><span class="hotspot-tip">Analytics station</span></button>
+  <button type="button" class="hotspot" data-hotspot="quality"><span class="hotspot-tip">Quality station</span></button>
+  <p class="scene-label">Conceptual connected factory</p>
+</div>
+<aside class="hotspot-panel" id="hotspot-panel" hidden aria-labelledby="hp-title">
+  <p class="hp-kicker" id="hp-kicker"></p>
+  <h2 class="hp-title" id="hp-title" tabindex="-1"></h2>
+  <p class="hp-body" id="hp-body"></p>
+  <a class="hp-link" id="hp-link" href="#"></a>
+  <button type="button" class="hp-close" id="hp-close"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg><span class="sr-only">Close</span></button>
+</aside>
+
+<header class="topbar">
+  <a class="mark" href="#top" aria-label="Prashanth Kathiresan, back to the top"><span class="mark-full">Prashanth Kathiresan</span><span class="mark-short" aria-hidden="true">PK</span></a>
+  <nav class="topnav" aria-label="Main">
+    <a href="#work" data-nav="work">Work</a>
+    <a href="#about" data-nav="about">About</a>
+    <a href="#contact" data-nav="contact">Contact</a>
+    <a class="quick-link" href="quick.html" aria-label="Quick view: the whole portfolio on one page"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z M14 4v5h5 M8 13h8 M8 17h6"/></svg><span>Quick view</span></a>
+  </nav>
+</header>
+
+<nav class="rail" aria-label="Sections">
+  <a href="#top"><span>Start</span></a>
+  <a href="#work"><span>Work</span></a>
+  <a href="#baja"><span>Baja</span></a>
+  <a href="#pentaview"><span>Pentaview</span></a>
+  <a href="#hobbies"><span>Off the clock</span></a>
+  <a href="#contact"><span>Contact</span></a>
+</nav>
+
+<main>
+
+  <!-- 0 · HERO -->
+  <section class="stage hero" id="top" data-stage="0">
+    <div class="copy">
+      <p class="hello eyebrow">Continuous Improvement Engineer · Uniloy</p>
+      <h1 class="statement">I make factories faster, then build the data that proves it.</h1>
+      <p class="sub">Connecting manufacturing engineering, automation, and data intelligence to deliver measurable operational improvements.</p>
+      <div class="actions">
+        <a class="btn btn-sun btn-lead" href="#work">Explore My Work
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></a>
+        <a class="btn" href="quick.html">Quick Overview</a>
+      </div>
+      <dl class="hero-metrics">
+        <div><dt>setup-time reduction, 25 to 3 min</dt><dd>88%</dd></div>
+        <div><dt>operational KPIs in Power BI</dt><dd>111</dd></div>
+        <div><dt>CNC machines connected</dt><dd>7</dd></div>
+      </dl>
+    </div>
+    <p class="hint hint-drag"><span class="dot"></span>Drag to look around · scroll to travel</p>
+  </section>
+
+  <!-- 1 · WORK: featured and results sit on the factory; the kaizen and explorer on the tombstone -->
+  <section class="stage work" id="work" data-stage="0" aria-labelledby="featured-title">
+    <div class="copy wide">
+      <h2 id="featured-title">Start with these three</h2>
+      <p class="intro">One kaizen told step by step, and two full case studies. Each opens with the problem and ends with the result.</p>
+      <ul class="featured" role="list">
+        <li class="feature">
+          <h3><a href="#kaizen-story">Setup, from 18% to 7% of job hours</a></h3>
+          <p class="challenge">Nobody measured setup the same way, so nobody could cut it.</p>
+          <p class="outcome"><s>18%</s> <b>7%</b><small>of job hours</small></p>
+          <ul class="methods" role="list"><li>Standard work</li><li>CIMCO prove-out</li><li>Operator training</li></ul>
+          <p class="go" aria-hidden="true">Read the story <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
+        </li>
+        <li class="feature feature-img">
+          <figure class="feature-media"><img src="images/kpi-dash-preview.webp?v=2" width="1024" height="676" loading="lazy" decoding="async" alt="The KPI dashboard demo from the case study: department tabs, KPI tiles and a monthly utilization chart, built with sample data."><figcaption>Sample data</figcaption></figure>
+          <h3><a href="kpi-dashboard.html">One KPI model, two plants</a></h3>
+          <p class="challenge">Two plants on two ERPs, and no single view for the monthly review.</p>
+          <p class="outcome"><b>111</b><small>KPIs, 10 departments</small></p>
+          <ul class="methods" role="list"><li>Power BI and DAX</li><li>Epicor and E2 SQL</li><li>Monthly snapshot</li></ul>
+          <p class="go" aria-hidden="true">Open the case study <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
+        </li>
+        <li class="feature">
+          <h3><a href="qms-restructure.html">Two sites, one ISO 9001 system</a></h3>
+          <p class="challenge">Procedures scattered across folders, with no line from a file to an ISO clause.</p>
+          <p class="outcome"><b>706</b><small>files mapped to a clause</small></p>
+          <ul class="methods" role="list"><li>ISO 9001:2015</li><li>Gap analysis</li><li>Document control</li></ul>
+          <p class="go" aria-hidden="true">Open the case study <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="stage work stack" id="impact" data-stage="0" aria-labelledby="impact-title">
+    <div class="copy">
+      <h2 id="impact-title">Outcomes, with the context behind them</h2>
+      <p class="intro">Each figure says what kind of result it is. Measured changes, annualized estimates, avoided costs and capacity potential are labelled separately.</p>
+    </div>
+    <div class="results">
+      <article class="result" id="p-fixturing">
+        <p class="tag">Fixturing kaizen</p>
+        <p class="ba"><s>25</s> <b data-count="3">3</b><small>min setup</small></p>
+        <p>Redesigned pallet and tombstone fixturing. Setup down 88%, now standard on five machines, about <strong>$120K a year</strong> in labor.</p>
+        <p class="kinds"><span>Measured</span><span class="est">$ annualized estimate</span></p>
+        <details class="how"><summary>How I did it</summary>
+          <p>I redesigned the fixturing for pallet and tombstone loading, which took setup from 25 minutes to 3. The design became the standard and now runs on five machines.</p>
+        </details>
+      </article>
+      <article class="result">
+        <p class="tag">Setup kaizen</p>
+        <p class="ba"><s>18%</s> <b data-count="7" data-suffix="%">7%</b><small>of job hours</small></p>
+        <p>Setup fell from 18% to 7% of total job hours, opening capacity for about <strong>$1M in revenue</strong>.</p>
+        <p class="kinds"><span>Measured</span><span class="est">$ capacity potential</span></p>
+        <p class="more"><a href="#kaizen-story">See the four steps</a></p>
+      </article>
+      <article class="result">
+        <p class="tag">Time study</p>
+        <p class="ba"><b data-count="44" data-prefix="−" data-suffix="%">−44%</b><small>machining time</small></p>
+        <p>9.65 hours cut from a Haas job, about <strong>$90K a year</strong> in labor.</p>
+        <p class="kinds"><span>Time study</span><span class="est">$ annualized estimate</span></p>
+        <details class="how"><summary>How I did it</summary>
+          <p>I compared the old and new Haas processes in a time study, which showed a 9.65-hour (44%) cut in machining time on the job.</p>
+        </details>
+      </article>
+      <article class="result">
+        <p class="tag">Built, not bought</p>
+        <p class="ba"><b data-count="7">7</b><small>CNCs monitored</small></p>
+        <p>An in-house machine-monitoring dashboard instead of commercial systems quoted at <strong>$40K a year</strong>.</p>
+        <p class="kinds"><span>Count</span><span class="est">$ avoided cost</span></p>
+        <details class="how"><summary>How I did it</summary>
+          <p>I wrote data collectors in C# for the FANUC controls and Python for the Haas machines. They log utilization and lights-out hours on seven CNCs and feed the Operational Excellence dashboard.</p>
+        </details>
+      </article>
+      <article class="result">
+        <p class="tag">Quality system</p>
+        <p class="ba"><b data-count="8">8</b><small>months to ISO 9001</small></p>
+        <p>Project-managed Uniloy's ISO 9001:2015 certification from gap analysis to certificate.</p>
+        <p class="kinds"><span>Project duration</span></p>
+        <details class="how"><summary>How I did it</summary>
+          <p>I evaluated the current processes, ran the gap analysis, wrote and reviewed the procedures, and built the QMS: procedure and form templates, the Document Change Request process, and training in TrainTrack so everyone learned the new procedures. As CI Engineer I later closed the audit findings that helped Uniloy pass its first external ISO audit.</p>
+        </details>
+      </article>
+      <article class="result">
+        <p class="tag">Quality fixes</p>
+        <p class="ba"><b data-count="165" data-prefix="−$" data-suffix="K">−$165K</b><small>rework cost</small></p>
+        <p>Traced recurring supplier defects to wrong ERP master data and fixed the data.</p>
+        <p class="kinds"><span>Reported reduction</span></p>
+        <details class="how"><summary>Also in quality</summary>
+          <p>Helped clear a <b>$320K</b> Material Review Board backlog by speeding up decisions and corrective actions. Moved NCR and RMA tracking from Excel into the ERP for <b>30% faster</b> resolution. Built the supplier assessment program from scratch, and validated reverse-engineered parts with GOM Inspect, Geomagic Design X and Cp/Cpk studies. Also ran CAPA for repeat warranty claims, OSHA audits and cross-training SOPs.</p>
+        </details>
+      </article>
+    </div>
+  </section>
+
+  <section class="story" data-stage="1" id="kaizen-story" aria-labelledby="kz-title">
+    <div class="story-pin">
+      <div class="story-inner">
+        <div class="story-head"><p class="tagline">One kaizen, step by step</p><h2 id="kz-title">How setup went from 18% to 7% of job hours</h2></div>
+        <div class="story-body">
+          <ol class="story-steps">
+            <li class="story-step"><span class="n">Step 1 of 4</span><h3>Nobody measured setup the same way</h3><p>The floor had no common definition of setup time, so it couldn't be measured, let alone improved.</p></li>
+            <li class="story-step"><span class="n">Step 2 of 4</span><h3>Measure it</h3><p>I standardized the setup procedure, trained operators and tracked prove-out time separately. Setup was <b>18% of all job hours</b>, and the data showed programs weren't being proved out in the CIMCO simulator.</p></li>
+            <li class="story-step"><span class="n">Step 3 of 4</span><h3>Fix the cause, not the symptom</h3><p>Prove-out moved off the machine and into the simulator, and every job got the information an operator needs to set up right the first time.</p></li>
+            <li class="story-step"><span class="n">Step 4 of 4</span><h3>The result</h3><p>Setup fell to <b>7% of job hours</b>. The hours it freed opened capacity for about <b>$1M in revenue</b>.</p></li>
+          </ol>
+          <div class="story-visual kz" data-step="0" aria-hidden="true">
+            <div class="kz-big"><b data-count-steps="18,18,18,7" data-suffix="%">18%</b><span>of job hours spent on setup</span></div>
+            <div>
+              <div class="kz-label"><span>One job's hours</span><span>setup · rest of the job</span></div>
+              <div class="kz-bar"><div class="kz-setup">setup</div><div class="kz-run">rest of the job</div><div class="kz-unknown">setup = ?</div></div>
+            </div>
+            <div class="kz-detail">
+            <p class="kz-note"><b>Finding:</b> prove-out was happening on the machine, not in the simulator.</p>
+            <ul class="kz-fix">
+              <li style="--i:0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>One standard setup procedure, with operators trained on it</li>
+              <li style="--i:1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>CIMCO prove-out before the program reaches the machine</li>
+              <li style="--i:2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>Fixture setup with before and after photos for every operation in the CAM layout</li>
+              <li style="--i:3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 10 17.5 19 7"/></svg>A sign-off sheet for every setup</li>
+            </ul>
+            </div>
+            <p class="kz-result">≈ <b>$1M</b> of revenue capacity opened</p>
+          </div>
+        </div>
+        <div class="story-progress" aria-hidden="true"><i></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage work" id="explorer" data-stage="1" aria-labelledby="explorer-title">
+    <div class="copy wide explorer">
+      <p class="tagline">More projects</p>
+      <h2 id="explorer-title">From the machine to the monthly review</h2>
+      <div class="ex-filters" role="group" aria-label="Show projects by discipline" hidden>
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="chip" data-filter="mfg" aria-pressed="false">Manufacturing</button>
+        <button type="button" class="chip" data-filter="auto" aria-pressed="false">Automation</button>
+        <button type="button" class="chip" data-filter="intel" aria-pressed="false">Intelligence</button>
+        <button type="button" class="chip" data-filter="quality" aria-pressed="false">Quality &amp; Projects</button>
+      </div>
+
+      <div class="ex-intros">
+        <div class="ex-intro" data-for="all">
+          <p>Four disciplines, one thread: change the floor, connect the machines, model the data, and keep the fix fixed. Pick one to see how it works and more of the projects behind it.</p>
+        </div>
+        <div class="ex-intro" data-for="mfg">
+          <h3 class="ex-title">Manufacturing</h3>
+          <ol class="flow" role="list"><li>Baseline</li><li>Root cause</li><li>Redesign</li><li>Validate</li></ol>
+          <p>Measure the floor the same way everywhere, find where the minutes go, change the fixture or the method, then prove the change held.</p>
+        </div>
+        <div class="ex-intro" data-for="auto">
+          <h3 class="ex-title">Automation</h3>
+          <ol class="flow" role="list"><li>FANUC / Haas</li><li>Collectors</li><li>Pipeline</li><li>Monitoring</li></ol>
+          <p>Read the controls directly: C# collectors for FANUC, Python for Haas. They log utilization and lights-out hours on seven CNCs and feed the Operational Excellence dashboard.</p>
+        </div>
+        <div class="ex-intro" data-for="intel">
+          <h3 class="ex-title">Intelligence</h3>
+          <ol class="flow" role="list"><li>Epicor / E2</li><li>Data model</li><li>DAX</li><li>Dashboards</li></ol>
+          <p>Two ERPs, one model: Epicor BAQs and native SQL on E2 land in a monthly snapshot, and DAX turns them into 111 KPIs across 10 departments.</p>
+        </div>
+        <div class="ex-intro" data-for="quality">
+          <h3 class="ex-title">Quality &amp; Projects</h3>
+          <ol class="flow" role="list"><li>Gap analysis</li><li>Procedures</li><li>Document control</li><li>Audit</li></ol>
+          <p>ISO 9001, CAPA, MRB and supplier audits are how a fix stays fixed, and every capital project runs with a charter, a schedule and tracked action items.</p>
+        </div>
+      </div>
+
+      <p class="ex-count" id="ex-count" aria-live="polite"></p>
+      <ul class="lib" id="lib" role="list">
+        <li class="lib-item" data-cat="mfg"><h3>5S, visual boards and Gemba walks</h3><p class="problem">Waste that nobody on the floor could see day to day.</p><p class="res">5S and visual boards, checked on Gemba walks</p><p class="techs">5S · Visual management · Gemba</p></li>
+        <li class="lib-item" data-cat="mfg"><h3>Capacity board and first-piece inspection</h3><p class="problem">Jobs and WIP on the floor had no shared daily view.</p><p class="res">Daily stand-ups on a visual board, with in-process probing and a final CMM check</p><p class="techs">Visual management · CMM</p></li>
+        <li class="lib-item" data-cat="auto"><h3>Industry 4.0 grant and TechCred training</h3><p class="problem">Funding to modernize equipment and train people.</p><p class="res">$25K Industry 4.0 grant, plus state TechCred funding</p><p class="techs">Grant writing · Training plans</p></li>
+        <li class="lib-item" data-cat="intel"><h3><a href="kpi-dashboard.html">Plant KPI model</a></h3><p class="problem">Two plants, two ERPs, no single monthly view.</p><p class="res">111 KPIs across 10 departments</p><p class="techs">Power BI · DAX · SQL</p></li>
+        <li class="lib-item" data-cat="intel"><h3>Project tracker with automated reminders</h3><p class="problem">Deadlines slipped without anyone noticing in time.</p><p class="res">Power BI tracker with automatic Power Automate reminders</p><p class="techs">Power BI · Power Automate</p></li>
+        <li class="lib-item" data-cat="quality"><h3>$3M mold shop upgrade</h3><p class="problem">Niigata machining centers and a Haas 5-axis to install without stopping the shop.</p><p class="res">Charter, timeline and 58 tracked action items across CAD, CAM and production</p><p class="techs">Project management · Capital equipment</p></li>
+        <li class="lib-item" data-cat="quality"><h3>Open-house machine build</h3><p class="problem">A new product to build and commission to a fixed date.</p><p class="res">Commissioned on time with zero faults</p><p class="techs">Layout · Scheduling · Expediting</p></li>
+        <li class="lib-item" data-cat="quality"><h3>Stage-gate for new products</h3><p class="problem">New products released with missing drawings and GD&amp;T gaps.</p><p class="res">Gates 0–7 with milestones and KPIs across six functions</p><p class="techs">Stage-gate · Drawing review</p></li>
+        <li class="lib-item" data-cat="quality"><h3>Two-site work-order flow</h3><p class="problem">Work orders moved differently at each site.</p><p class="res">Five signed-off stages and one Job Traveler across two sites</p><p class="techs">Process mapping · Standard work</p></li>
+        <li class="lib-item" data-cat="auto"><h3>NPD build schedule</h3><p class="problem">A build that had to land on the factory acceptance test date.</p><p class="res">Backward schedule with what-ifs, automated daily BOM releases and status emails</p><p class="techs">Scheduling · Automation</p></li>
+      </ul>
+      <p class="tools"><b>Tools:</b> Power BI (DAX, Power Query M, TMDL), SQL (Epicor BAQs, and native SQL on the E2 database), Power Automate, Python, C#, Excel VBA, Minitab, FANUC and Haas controller data.</p>
+    </div>
+  </section>
+
+  <!-- 2 · BAJA -->
+  <section class="stage baja" id="baja" data-stage="2">
+    <div class="copy">
+      <h2>I used to build race cars</h2>
+      <p class="intro">Baja SAE: design, build and race a single-seat 305&nbsp;cc off-roader against teams from all over India. I was a design engineer, CAE engineer, TIG welder, driver, and then captain of a 25-person team.</p>
+      <table class="mini">
+        <caption class="sr-only">Baja SAE India results</caption>
+        <tbody>
+          <tr><th scope="row">2019 · Captain</th><td><b>49</b> overall · <b>8</b> Rock Crawl · <b>10</b> Cost</td></tr>
+          <tr><th scope="row">2018 · Vice captain</th><td><b>52</b> overall · <b>4</b> Sled Pull</td></tr>
+          <tr><th scope="row">2020 · Mentor</th><td>Guided the next team</td></tr>
+        </tbody>
+      </table>
+      <p class="small-print">Also published: <a href="https://doi.org/10.1063/5.0000044">steering knuckle design and optimization for all-terrain vehicles</a>, AIP Conference Proceedings, 2020. That knuckle ran on our Baja car.</p>
+    </div>
+  </section>
+
+  <section class="stage baja" data-stage="2">
+    <div class="cards" aria-label="Team Arjuna cars">
+      <figure class="card">
+        <img src="images/baja-2018-car45.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Team Arjuna's black car number 45, with red shocks and gold suspension arms, on the grid at Baja SAE India 2018.">
+        <figcaption><b>45</b> 2018</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="images/baja-2019-car51.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Team Arjuna's car number 51, with a blue roll cage and white firewall, on the grid at Baja SAE India 2019.">
+        <figcaption><b>51</b> 2019</figcaption>
+      </figure>
+      <figure class="card">
+        <img src="images/baja-2020-car40.webp" width="800" height="1000" loading="lazy" decoding="async" alt="Team Arjuna's car number 40 throwing mud on the course at Baja SAE India 2020.">
+        <figcaption><b>40</b> 2020</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 3 · PENTAVIEW -->
+  <section class="stage penta" id="pentaview" data-stage="3">
+    <div class="copy">
+      <p class="tagline">Side project</p>
+      <h2>I built Pentaview</h2>
+      <p class="intro">A free Bible study site: one story, five ways to see it. Open any chapter and its places appear on a live map, alongside cross-references, people, a timeline and the original Greek and Hebrew.</p>
+      <ul class="feats">
+        <li><b>Explore</b> any chapter on a live map</li>
+        <li><b>Journeys</b> of Abraham, the Exodus, Jesus and Paul in 2D or 3D</li>
+        <li><b>Constellation</b>: the whole Bible as a night sky, like the spinning globe here</li>
+        <li><b>Timeline</b> from Creation to today</li>
+        <li><b>1,100+</b> languages, no ads, no accounts</li>
+      </ul>
+      <a class="shot" href="https://pentaview.org/">
+        <img src="images/pentaview.webp" width="960" height="600" loading="lazy" decoding="async" alt="The Pentaview homepage: 'one story, five ways to see it', with a search box and a 3D tour of the Bible's timeline.">
+        <span class="btn btn-sun">Visit pentaview.org
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 17 17 7 M9 7h8v8"/></svg></span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 4 · HOBBIES -->
+  <section class="stage hobbies" id="hobbies" data-stage="4">
+    <div class="copy">
+      <h2>Off the clock</h2>
+      <p class="intro">Away from the shop floor you'll find me on a trail, on the water, in a cockpit, jumping out of one, or holding a guitar. Out there: a catamaran on the water and a plane on its circuit overhead. Keep scrolling and the sun goes down.</p>
+    </div>
+  </section>
+
+  <section class="stage hobbies" data-stage="4">
+    <div class="hobby-grid">
+      <article class="hobby guitar">
+        <img class="hobby-photo" src="images/hobby-guitar.webp" width="800" height="1000" loading="lazy" decoding="async"
+             alt="Prashanth in a burgundy suit, playing an acoustic guitar on a mossy log in an autumn forest.">
+        <div class="guitar-play">
+          <h3>Guitar</h3>
+          <p>Go on, play it. Drag or tap across the strings.</p>
+          <div class="fretboard" role="group" aria-label="Playable guitar strings">
+            <button class="string" data-f="82.41"  aria-label="Low E string"><i></i></button>
+            <button class="string" data-f="110.00" aria-label="A string"><i></i></button>
+            <button class="string" data-f="146.83" aria-label="D string"><i></i></button>
+            <button class="string" data-f="196.00" aria-label="G string"><i></i></button>
+            <button class="string" data-f="246.94" aria-label="B string"><i></i></button>
+            <button class="string" data-f="329.63" aria-label="High E string"><i></i></button>
+          </div>
+          <button class="btn btn-small strum">Strum a chord</button>
+        </div>
+      </article>
+      <article class="hobby with-photo">
+        <img class="hobby-photo" src="images/hobby-sailing.webp" width="960" height="720" loading="lazy" decoding="async"
+             alt="Prashanth in a blue life jacket sailing a small catamaran with a blue, green and yellow sail, one hull lifting out of the water.">
+        <h3>Sailing</h3>
+        <p>A beach catamaran, a good breeze and one hull flying. That's the boat out on the bay up there.</p>
+      </article>
+      <article class="hobby with-photo">
+        <img class="hobby-photo" src="images/hobby-flying.webp" width="960" height="720" loading="lazy" decoding="async"
+             alt="Prashanth wearing a headset at the controls of a high-wing training plane, farmland below.">
+        <h3>Flying</h3>
+        <p>Training toward my <strong>Private Pilot License</strong>. The plane on its circuit overhead is the goal.</p>
+      </article>
+      <article class="hobby with-photo">
+        <img class="hobby-photo" src="images/hobby-hiking.webp" width="960" height="720" loading="lazy" decoding="async"
+             alt="Prashanth with a hiking pack on a snowy ridge, mountains and storm clouds behind him.">
+        <h3>Hiking</h3>
+        <p>Snow, switchbacks and summit views.</p>
+      </article>
+      <article class="hobby with-photo">
+        <img class="hobby-photo" src="images/hobby-skydiving.webp" width="960" height="720" loading="lazy" decoding="async"
+             alt="A tandem skydive in freefall high above Palm Jumeirah and the Dubai coastline.">
+        <h3>Skydiving</h3>
+        <p>A tandem jump over Palm Jumeirah, Dubai.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- 5 · CONTACT -->
+  <section class="stage contact" id="about" data-stage="4" aria-labelledby="about-title">
+    <div class="copy wide about">
+      <h2 id="about-title">Machinist's hands, engineer's notebook, analyst's laptop</h2>
+      <div class="about-body">
+        <p class="about-lede">I started on lathes, mills and FANUC controls, studied mechanical and then industrial engineering, and now work as a Continuous Improvement Engineer at Uniloy, a blow-molding machinery maker in Michigan. My work runs from the fixture on the pallet to the query behind the monthly review, and I like being able to prove a change with data I built myself.</p>
+        <details class="fold">
+          <summary>Career</summary>
+          <ol class="path" role="list">
+            <li><span>2024–now</span><p><b>Uniloy</b> · Continuous Improvement Engineer</p></li>
+            <li><span>2023–24</span><p><b>Uniloy</b> · Quality Engineer</p></li>
+            <li><span>2019–21</span><p><b>Harvest Hi-Tech</b> · Product Engineer: cycle time −20%, CAD errors −31%, reliability +9%</p></li>
+            <li><span>2014–17</span><p><b>Internships</b> · RAMM Precision (collets, wire EDM), Flow Link Systems (value stream mapping, +7%), UTM Malaysia (CFD)</p></li>
+          </ol>
+        </details>
+        <details class="fold">
+          <summary>Education</summary>
+          <ol class="path" role="list">
+            <li><span>2022–24</span><p><b>Western Michigan University</b> · MS Industrial Engineering, and student supervisor at the dining center</p></li>
+            <li><span>2016–19</span><p><b>KPR Institute</b> · BE Mechanical, Baja SAE captain, SAE club president</p></li>
+            <li><span>2012–16</span><p><b>PSG Polytechnic</b> · diploma and 1,900 hours on lathes, mills, foundry and FANUC CNC</p></li>
+          </ol>
+        </details>
+        <details class="fold">
+          <summary>Credentials and tools</summary>
+          <dl class="kit">
+            <div><dt>Credentials</dt><dd>Lean Six Sigma Green Belt, ISO 9001:2015 Internal Auditor, OSHA 30</dd></div>
+            <div><dt>Shop floor</dt><dd>CNC machining, fixturing, setup reduction, DFM, layout and capacity planning, CIMCO, TIG welding</dd></div>
+            <div><dt>Projects</dt><dd>Charters, schedules and action tracking, capital equipment, stage-gate NPD, facility layout, cross-site process design</dd></div>
+            <div><dt>Improvement</dt><dd>Kaizen, VSM, 5S, Gemba, FMEA, 8D, SPC, Cp/Cpk</dd></div>
+            <div><dt>Quality</dt><dd>QMS, CAPA, MRB, supplier audits</dd></div>
+            <div><dt>Data</dt><dd>Power BI, Power Query, Power Automate, SQL, Python, C#, Excel VBA, Minitab</dd></div>
+            <div><dt>Design</dt><dd>SolidWorks, Fusion 360, ANSYS, GOM Inspect, Geomagic Design X, Epicor and E2 ERP</dd></div>
+          </dl>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="stage contact final" id="contact" data-stage="5">
+    <div class="copy center">
+      <h2 class="big">Let's make something<br>run faster.</h2>
+      <p class="intro">Always happy to connect with folks in manufacturing, Industry 4.0 and operational excellence. Email is the fastest way to reach me.</p>
+      <div class="actions">
+        <a class="btn btn-sun" href="mailto:prashanthkathiresan@gmail.com">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18v12H3z M3 6l9 7 9-7"/></svg>prashanthkathiresan@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/prashanth-kathiresan/">LinkedIn</a>
+      </div>
+    </div>
+    <footer class="foot">
+      <span>© 2026 Prashanth Kathiresan</span>
+      <span>3D in Three.js · HDRIs and scans from Poly Haven (CC0)</span>
+    </footer>
+  </section>
+</main>
+
+<script src="js/story.js?v=2" defer></script>
+<script src="js/site.js?v=8" defer></script>
+<script src="js/stage.js?v=1" defer></script>
+</body>
+</html>

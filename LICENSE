@@ -1,0 +1,11 @@
+Copyright (c) 2026 Prashanth Kathiresan. All rights reserved.
+
+The text, photos, case studies, 3D models of the Baja car and the site's own
+code may be viewed here but not reused without permission.
+
+Third-party parts keep their own licenses:
+- Three.js and its add-ons (js/vendor/three*.js): MIT
+- ocean.mjs (js/vendor/ocean.mjs, from mengto/skills): MIT
+- GSAP and ScrollTrigger (js/vendor/gsap.min.js, ScrollTrigger.min.js): GSAP Standard License
+- Archivo and Martian Mono (assets/fonts): SIL Open Font License
+- HDR maps, cliff and boulder scans (assets/hdr, assets/models) from Poly Haven: CC0
